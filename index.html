@@ -244,7 +244,7 @@ function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout
 
 /* ===== Būsena (localStorage) ===== */
 const KEY=T.key;
-const fresh=()=>({cards:{},done:{},custom:[],rate:.9,voice:'',theme:'auto',hideLt:false,streak:{last:'',n:0},xp:{},stage:0,stageStart:'',goals:{},daily:{},last:{},hist:{},sg:{},doneD:{},test:{},gram:{},gq:{},gstep:{}});
+const fresh=()=>({cards:{},done:{},custom:[],rate:.9,voice:'',theme:'auto',hideLt:false,streak:{last:'',n:0},xp:{},stage:0,stageStart:'',goals:{},daily:{},last:{},hist:{},sg:{},doneD:{},test:{},gram:{},gq:{},gstep:{},notes:{}});
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw));
   else{const o=JSON.parse(localStorage.getItem(AR?'lenku-kalba-v1':'arabu-kalba-v1')||'null');if(o){S.theme=o.theme||'auto';S.rate=o.rate||S.rate}}}catch(e){} // naujas kursas perima išvaizdą ir greitį
@@ -297,7 +297,7 @@ function card(pl){return S.cards[pl]}
 function addCard(pl,lid){if(!S.cards[pl])S.cards[pl]={b:0,due:Date.now(),l:lid,ok:0,bad:0,t:Date.now()}}
 /* g: 0 nežinojau, 1 beveik, 2 žinau.
    o.cap – iki kurio lygio žodį gali pakelti užduotis (pasirinkimas tik iki 1, toliau kelia tik įrašytas atsakymas);
-   o.drop – kiek lygių numeta klaida: įprastai 2, papildomame kartojime 1, antra klaida toje pačioje sesijoje 0 */
+   o.drop – kiek lygių numeta klaida: įprastai 2; papildomame kartojime ir antra klaida toje pačioje sesijoje – 0 */
 function grade(pl,g,lid,o={}){
   addCard(pl,lid);const c=S.cards[pl];
   if(g===0){c.b=Math.max(0,c.b-(o.drop??2));c.due=Date.now()+5*60e3;c.bad++}
@@ -324,7 +324,7 @@ function updBadge(){const n=dueCards().length,b=$('dueBadge');b.hidden=!n;b.text
 let PLV=[];
 function loadVoices(){if(!('speechSynthesis' in window))return;PLV=speechSynthesis.getVoices().filter(v=>T.voiceRe.test(v.lang));
   if(AR)PLV.sort((a,b)=>(/EG/i.test(b.lang)-/EG/i.test(a.lang))||(b.localService-a.localService))} // egiptietiški balsai pirmi
-if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=()=>{loadVoices();if(VIEW.tab==='settings'&&!EX&&!RV)render()}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=()=>{loadVoices();if((VIEW.tab==='settings'||VIEW.tab==='review')&&!EX&&!RV)render()}}
 /* Pašnekovų lytis dialoguose: m – vyras, f – moteris */
 const PL_SPK={Ania:'f',Ola:'f',Klientka:'f',Pani:'f',B:'f',Tomek:'m',Jonas:'m',Kelner:'m',Klient:'m',Sprzedawca:'m',Turysta:'m',A:'m',Kasjerka:'f',Lekarz:'m',Recepcjonistka:'f',Sprzedawczyni:'f'};
 const SPK=AR?AR_COURSE.spk:PL_SPK;
@@ -674,6 +674,33 @@ function buildEx(l){
   if(CAN_HEAR&&lines.length)hard.push(dictItem(pick(lines)));
   return [...easy,...shuffle(mid),...hard];
 }
+/* ===== Skaičių diktantas: skaičių žodžiai (gryni skaičiavimai, be DOM) ===== */
+const PL_N1=['zero','jeden','dwa','trzy','cztery','pięć','sześć','siedem','osiem','dziewięć','dziesięć','jedenaście','dwanaście','trzynaście','czternaście','piętnaście','szesnaście','siedemnaście','osiemnaście','dziewiętnaście'];
+const PL_N10=['','','dwadzieścia','trzydzieści','czterdzieści','pięćdziesiąt','sześćdziesiąt','siedemdziesiąt','osiemdziesiąt','dziewięćdziesiąt'];
+const PL_N100=['','sto','dwieście','trzysta','czterysta','pięćset','sześćset','siedemset','osiemset','dziewięćset'];
+function numPl(n){if(n===0)return PL_N1[0];const p=[],h=Math.floor(n/100),r=n%100;if(h)p.push(PL_N100[h]);
+  if(r>=20){p.push(PL_N10[Math.floor(r/10)]);if(r%10)p.push(PL_N1[r%10])}else if(r)p.push(PL_N1[r]);return p.join(' ')}
+function zlPl(n){const l=n%10,t=n%100;return n===1?'złoty':l>=2&&l<=4&&!(t>=12&&t<=14)?'złote':'złotych'}
+const AR_N1=[['sifr','صفر'],['waahid','واحد'],['itneen','اتنين'],['talaata','تلاتة'],["arba'a",'أربعة'],['khamsa','خمسة'],['sitta','ستة'],["sab'a",'سبعة'],['tamanya','تمانية'],["tis'a",'تسعة'],["'ashara",'عشرة'],['hidaashar','حداشر'],['itnaashar','اتناشر'],['talattaashar','تلتاشر'],["arba'taashar",'أربعتاشر'],['khamastaashar','خمستاشر'],['sittaashar','ستاشر'],["saba'taashar",'سبعتاشر'],['tamantaashar','تمنتاشر'],["tisa'taashar",'تسعتاشر']];
+const AR_N10=[0,0,["'ishriin",'عشرين'],['talatiin','تلاتين'],["arbi'iin",'أربعين'],['khamsiin','خمسين'],['sittiin','ستين'],["sab'iin",'سبعين'],['tamaniin','تمانين'],["tis'iin",'تسعين']];
+const AR_N100=[0,['miyya','مية'],['miteen','ميتين'],['tultumiyya','تلتمية'],["rub'umiyya",'ربعمية'],['khumsumiyya','خمسمية'],['suttumiyya','ستمية'],["sub'umiyya",'سبعمية'],['tumnumiyya','تمنمية'],["tus'umiyya",'تسعمية']];
+function numAr(n){if(n===0)return {tr:AR_N1[0][0],ar:AR_N1[0][1]};const p=[],h=Math.floor(n/100),r=n%100; // 25 = „penki ir dvidešimt“: vienetai, w, dešimtys
+  if(h)p.push(AR_N100[h]);if(r>=20){if(r%10)p.push(AR_N1[r%10]);p.push(AR_N10[Math.floor(r/10)])}else if(r)p.push(AR_N1[r]);
+  return {tr:p.map(x=>x[0]).join(' w '),ar:p[0][1]+p.slice(1).map(x=>' و'+x[1]).join('')}}
+/* Ką sako balsas ir ką rodom po atsakymo: price – su valiuta; ar – arabiškas raštas (balsui), tr – transliteracija */
+function numSay(n,price){if(!AR)return {say:numPl(n)+(price?' '+zlPl(n):''),show:numPl(n)+(price?' '+zlPl(n):'')};
+  const a=numAr(n);return {say:a.ar+(price?' جنيه':''),show:a.ar+(price?' جنيه':'')+' · '+a.tr+(price?' gineeh':'')}}
+const NUM_L=AR?['a4','a5']:['l4','l12']; // pamokos: skaičiai; didesni skaičiai ir kainos
+const NUM_R=[['0–10',0,10],['11–99',11,99],['100–999',100,999],['Kainos',1,999,1]];
+const numOpen=r=>!!S.done[NUM_L[0]]&&(r===0||!!S.done[NUM_L[1]]);
+function buildNum(r){const [,lo0,hi,price]=NUM_R[r],lo=price&&AR?11:lo0,used=new Set(),items=[];
+  while(items.length<10&&used.size<hi-lo+1){const n=price?(Math.random()<.5?lo+Math.floor(Math.random()*(Math.max(lo,99)-lo+1)):100+Math.floor(Math.random()*900)):lo+Math.floor(Math.random()*(hi-lo+1));
+    if(used.has(n))continue;used.add(n);const s=numSay(n,price);items.push({t:'numd',n,price:!!price,say:s.say,lt:s.show,right:String(n)})}
+  return items}
+function startNum(r){startEx({id:'num',t:'Skaičių diktantas · '+NUM_R[r][0],words:[],range:r},buildNum(r))}
+/* Sunkūs žodžiai: ≥4 klaidos ir dar neišmokti; tik žodžiai (ne sakinių kortelės), daugiausia klaidų pirma */
+function hardWords(){const I=index();return Object.entries(S.cards).filter(([k,c])=>c.bad>=4&&c.b<KNOWN_BOX&&I.words.has(k)&&!I.words.get(k).s).sort((a,b)=>b[1].bad-a[1].bad).map(([k])=>k)}
+function setNote(k,v){v=String(v).trim();if(v)S.notes[k]=v;else delete S.notes[k];save()}
 function buildMixed(keys){
   const pool=allWords();const items=[];
   shuffle(keys.filter(k=>index().words.has(k))).slice(0,12).forEach(k=>{const w=pool.find(x=>x.pl===k);if(!w)return;const c=card(k)||{b:0};
@@ -726,6 +753,9 @@ function renderEx(){
   else if(it.t==='dict'){h+=`<p class="qsub">Diktantas: parašyk, ką girdi</p><button class="say bigsay" data-say="${esc(it.say)}" data-g="${it.g||''}" aria-label="Klausyti">${SAY_ICON}</button>
     <p class="qsub" style="font-size:.85rem">Bakstelėk du kartus – lėčiau</p>${inputBox()}${PK()}
     <button class="btn primary wide" id="chk">Tikrinti</button><button class="btn small" id="dunno" style="align-self:center">Nežinau</button>`}
+  else if(it.t==='numd'){h+=`<p class="qsub">${it.price?'Kaina':'Skaičius'}: parašyk, ką girdi</p><button class="say bigsay" data-say="${esc(it.say)}" aria-label="Klausyti">${SAY_ICON}</button>
+    <p class="qsub" style="font-size:.85rem">Bakstelėk du kartus – lėčiau</p><input class="ans" id="ans" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Skaičius skaitmenimis…">
+    <button class="btn primary wide" id="chk">Tikrinti</button><button class="btn small" id="dunno" style="align-self:center">Nežinau</button>`}
   else if(it.t==='role'){h+=`<p class="qsub">🎭 Tu esi <b>${who(it.sp)}</b>. Atsakyk ${T.inLang}${SR?' – parašyk arba pasakyk':''}</p><div class="dlg">
     ${it.prev?`<div class="bub" data-say="${esc(it.prev[1])}" data-g="${SPK[it.prev[0]]||''}"><div class="who">${esc(it.prev[0])}</div><div class="pl">${tw(it.prev[1])}</div><div class="lt">${esc(it.prev[2])}</div></div>`:''}
     <div class="bub r"><div class="who">${esc(it.sp)} (tu)</div><div class="pl">${esc(it.lt)}</div></div></div>
@@ -742,6 +772,7 @@ function renderEx(){
   $('exX').onclick=()=>{EX=null;render()};
   if($('gtl'))$('gtl').onclick=e=>{e.preventDefault();const t=it.step;EX=null;VIEW={tab:'lessons',step:t};render();scrollTo(0,0)};
   if(it.t==='mc'&&it.dir==='pl'||it.t==='listen')setTimeout(()=>speak(it.w.pl),150);
+  if(it.t==='numd')setTimeout(()=>speak(it.say),150);
   if(it.t==='lmc'||it.t==='dict')setTimeout(()=>speak(it.say,{g:it.g}),150);
   if(it.t==='role'&&it.prev)setTimeout(()=>speak(it.prev[1],{g:SPK[it.prev[0]]}),150);
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(EX.answered)return;const o=it.opts[+b.dataset.o];
@@ -772,6 +803,9 @@ function renderEx(){
       if(s===2||spoken&&s===1)answer(true,it.say);else if(s===1)answer(true,it.say,T.almostSent);else answer(false,it.say)};
     $('chk').onclick=()=>go(false);a.onkeydown=e=>{if(e.key==='Enter')go(false)};$('dunno').onclick=()=>{if(!EX.answered)answer(false,it.say)};
     bindMic(a,it.say,go)}
+  if(it.t==='numd'){const a=$('ans');a.focus();
+    const go=()=>{if(EX.answered)return;const v=a.value.replace(/\s/g,'');if(!v)return;answer(/^\d+$/.test(v)&&+v===it.n,it.right)};
+    $('chk').onclick=go;a.onkeydown=e=>{if(e.key==='Enter')go()};$('dunno').onclick=()=>{if(!EX.answered)answer(false,it.right)}}
   if(it.t==='order'){const draw=()=>{$('built').innerHTML=EX.state.map((ti,j)=>`<button class="tile" data-b="${j}">${esc(it.tiles[ti])}</button>`).join('');
       app.querySelectorAll('#pool .tile').forEach(b=>b.classList.toggle('used',EX.state.includes(+b.dataset.t)));
       app.querySelectorAll('#built .tile').forEach(b=>b.onclick=()=>{if(EX.answered)return;EX.state.splice(+b.dataset.b,1);draw()})};
@@ -810,7 +844,7 @@ function finishEx(){EX.done=true;const vals=Object.values(EX.first),pct=Math.rou
   else if(id==='gday')markT('gr');
   else if(id.startsWith('st:')){const t=id.slice(3);S.gstep[t]=Math.max(S.gstep[t]||0,pct);markT('gr')}
   else if(id.startsWith('g:')){const t=id.slice(2);S.gram[t]=Math.max(S.gram[t]||0,pct);markT('gr')}
-  else{markT('ex');if(id!=='mix'){S.last[id]=pct;(S.hist[id]=S.hist[id]||[]).push({d:dkey(),p:pct});EX.l.words.forEach(w=>addCard(w[0],id));
+  else{markT('ex');if(id!=='mix'&&id!=='num'){S.last[id]=pct;(S.hist[id]=S.hist[id]||[]).push({d:dkey(),p:pct});EX.l.words.forEach(w=>addCard(w[0],id));
     if(pct>=80){if(!S.done[id])S.doneD[id]=dkey();S.done[id]=Math.max(S.done[id]||0,pct);
       if(id!=='custom')lessonSents(EX.l).forEach(x=>addCard(x.pl,id))}}} // išmokus pamoką, į kartojimą patenka ir dialogo sakiniai
   markDay(EX.ok)}
@@ -820,13 +854,13 @@ function renderExEnd(){const l=EX.l,pct=EX.pct,id=l.id,role=EX.mode==='role';
     :id.startsWith('st:')?(pct>=80?(nextStep()?'Žingsnis įveiktas! Kitas žingsnis jau laukia.':'Žingsnis įveiktas!'):'Žingsniui reikia 80%. Dar kartą perskaityk taisyklę ir bandyk vėl.')
     :id.startsWith('g:')?(pct>=80?'Tema išmokta.':'Temai reikia 80%. Dar kartą perskaityk paaiškinimą ir bandyk vėl.')
     :id==='gday'?'Užduotys grįš pagal tai, kaip sekėsi: suklydus – rytoj, mokant – vis rečiau.'
-    :id==='mix'?'':`Pamokos žodžiai įtraukti į kartojimą${pct>=80?', o dialogo sakiniai – į sakinių korteles':''}. ${pct<80?'Pamoka laikoma išmokta nuo 80%.':''}`;
+    :id==='mix'||id==='num'?'':`Pamokos žodžiai įtraukti į kartojimą${pct>=80?', o dialogo sakiniai – į sakinių korteles':''}. ${pct<80?'Pamoka laikoma išmokta nuo 80%.':''}`;
   app.innerHTML=`<div class="head" style="text-align:center;padding-top:30px"><span class="eyebrow">${esc(role?l.t+' · vaidmenys':l.t)}</span><h1>${pct>=90?T.e90:pct>=70?T.e70:'Dar pasimankštink 💪'}</h1></div>
   <div class="stats"><div class="stat"><b>${pct}%</b><small>iš pirmo karto</small></div><div class="stat"><b>${EX.ok}</b><small>teisingai</small></div><div class="stat"><b>${streakNow()}</b><small>dienų iš eilės</small></div></div>
   ${note?`<p class="muted" style="text-align:center">${esc(note)}</p>`:''}
   <button class="btn primary wide" id="again">Dar kartą</button><button class="btn wide" id="out">Baigti</button>`;
   const sp=EX.sp;
-  $('again').onclick=()=>role?startRole(l,sp):id==='test'?startEx(l,buildTest(l.si)):id==='gday'?startEx(l,gramDaily()):id.startsWith('st:')?startEx(l,buildStep(stepById(id.slice(3)))):id.startsWith('g:')?startEx(l,buildGram(topicById(id.slice(2)))):startEx(l,id==='mix'?buildMixed(Object.keys(S.cards)):null);
+  $('again').onclick=()=>role?startRole(l,sp):id==='test'?startEx(l,buildTest(l.si)):id==='gday'?startEx(l,gramDaily()):id.startsWith('st:')?startEx(l,buildStep(stepById(id.slice(3)))):id.startsWith('g:')?startEx(l,buildGram(topicById(id.slice(2)))):id==='num'?startNum(l.range):startEx(l,id==='mix'?buildMixed(l.keys||Object.keys(S.cards)):null);
   $('out').onclick=()=>{EX=null;render();scrollTo(0,0)};
 }
 /* ===== Kartojimas (kortelės) ===== */
@@ -834,6 +868,7 @@ function renderReview(){
   const due=dueCards(),total=Object.keys(S.cards).length;
   const soon=Object.values(S.cards).filter(c=>c.due>Date.now()&&c.due<Date.now()+DAY).length;
   const boxes=[0,0,0];Object.values(S.cards).forEach(c=>boxes[c.b<1?0:c.b<KNOWN_BOX?1:2]++);
+  const hard=hardWords(),numOn=CAN_HEAR&&PLV.length&&numOpen(0);
   app.innerHTML=`<div class="head"><span class="eyebrow">Kartojimas su intervalais</span><h1>Kartoti</h1>
    <p class="muted">Čia kartojami visų jau išmoktų pamokų žodžiai ir dialogų sakiniai. Kuriuos žinai, grįžta vis rečiau: po 1, 2, 4, 8, 16… dienų. Kuriuos pamiršti, grįžta greitai. Atsakymą visada pateiki pats: rašai arba sakai.</p></div>
   <div class="stats"><div class="stat"><b>${boxes[0]}</b><small>nauji / sunkūs</small></div><div class="stat"><b>${boxes[1]}</b><small>mokausi</small></div><div class="stat"><b>${boxes[2]}</b><small>moku</small></div></div>
@@ -841,7 +876,18 @@ function renderReview(){
   ${due.length?`<button class="btn primary wide" id="rv">Kartoti dabar (${Math.max(due.length,Math.min(RV_MIN,total))} žodž.)</button>${due.length<RV_MIN&&total>due.length?`<p class="muted" style="font-size:.88rem;margin-top:-4px">${due.length} laiku kartotini + silpniausi iš jau matytų${PLV.length?' (juos išgirsi ir įrašysi)':''}</p>`:''}`:`<div class="card"><b>Šiandien viskas pakartota ✓</b><p class="muted">${total?`Rytoj laukia ${soon} žodž.`:'Pradėk nuo pamokos: jos žodžiai atsiras čia.'}</p></div>`}
   ${!due.length&&total>=5?`<button class="btn primary wide" id="rv">Papildomas kartojimas (${Math.min(RV_MIN,total)} žodž.)</button>`:''}
   ${gramPool().length?`<button class="btn wide" id="gday">Gramatikos kartojimas${gramDue().length?` (${Math.min(gramDue().length,G_DAY)} laiku)`:''}</button>`:''}
-  ${total>=4?`<button class="btn wide" id="mix">Treniruotė iš visų žodžių</button>`:''}`;
+  ${total>=4?`<button class="btn wide" id="mix">Treniruotė iš visų žodžių</button>`:''}
+  ${numOn?VIEW.numPick?`<div class="card"><b>Skaičių diktantas</b><p class="muted" style="font-size:.9rem">10 skaičių: išgirsti ir parašyk skaitmenimis. Pasirink sritį:</p><div class="opts">${NUM_R.map((x,i)=>`<button class="opt" data-num="${i}" ${numOpen(i)?'':'disabled'}>${x[0]}${numOpen(i)?'':`<br><small class="muted">atsidaro po pamokos „${esc(lessonById(NUM_L[1]).t)}“</small>`}</button>`).join('')}</div></div>`:`<button class="btn wide" id="numd">🔢 Skaičių diktantas</button>`:''}
+  ${hard.length?`<details class="card" id="hard"><summary>Sunkūs žodžiai (${hard.length})</summary>
+   <p class="muted" style="font-size:.9rem">Čia žodžiai, kuriuose suklydai bent 4 kartus ir kurių dar neišmokai. Parašyk sau užuominą, kaip juos įsiminti.</p>
+   <button class="btn primary wide" id="hardx">Treniruoti sunkius žodžius</button>
+   <div class="stack" style="margin-top:10px">${hard.slice(0,30).map(k=>{const w=wordInfo(k),c=S.cards[k];return `<div class="stack" style="border-top:1px solid var(--line);padding-top:8px">
+    <div class="w">${sayBtn(w.pl)}<div class="tx"><div class="pl">${tw(w.pl)}</div><div class="lt">${esc(w.lt)}</div><div class="muted" style="font-size:.85rem">klaidų: ${c.bad} · teisingai: ${c.ok}</div></div></div>
+    ${ctxBlock(w)}<input class="ans" data-note="${esc(k)}" autocomplete="off" maxlength="200" placeholder="Mano užuomina, kaip įsiminti…" value="${esc(S.notes[k]||'')}"></div>`}).join('')}</div></details>`:''}`;
+  if($('numd'))$('numd').onclick=()=>{VIEW.numPick=true;render()};
+  app.querySelectorAll('[data-num]').forEach(b=>b.onclick=()=>{VIEW.numPick=false;startNum(+b.dataset.num)});
+  app.querySelectorAll('[data-note]').forEach(i=>i.onchange=()=>setNote(i.dataset.note,i.value));
+  if($('hardx'))$('hardx').onclick=()=>startEx({id:'mix',t:'Sunkūs žodžiai',words:[],keys:hard},buildMixed(hard));
   if($('gday'))$('gday').onclick=()=>startEx({id:'gday',t:'Gramatikos kartojimas',words:[]},gramDaily());
   if($('rv'))$('rv').onclick=startReview;
   if($('mix'))$('mix').onclick=()=>startEx({id:'mix',t:'Treniruotė',words:[]},buildMixed(Object.keys(S.cards)));
@@ -861,9 +907,10 @@ function ambAr(k){if(!AR)return false;if(!AMB){AMB=new Map();const I=index();for
 function rvDir(k){const c=card(k)||{b:0},w=wordInfo(k),hear=PLV.length&&!ambAr(k);
   if(w&&w.s)return (c.b<2||RV.extra.has(k))&&hear&&!(RV.again.has(k)&&RV.i>=RV.base)?'dict':'spl';
   if(RV.again.has(k)&&RV.i>=RV.base)return 'pl';if(RV.extra.has(k)&&hear)return 'hear';return c.b>=2?'pl':'lt'}
-/* Klaida numeta 2 lygius, papildomame kartojime 1, o antra to paties žodžio klaida sesijoje lygio nebemažina.
+/* Klaida numeta 2 lygius. Papildomame kartojime (žodžiui dar ne laikas) klaida lygio nemažina, tik grąžina žodį į eilę:
+   teisingas atsakymas ten lygio nekelia, todėl ir klaida neturi bausti. Antra to paties žodžio klaida sesijoje lygio nebemažina.
    Suklydus žodis grįžta sesijos gale, bet teisingas pakartojimas lygio nebekelia */
-function rvFinish(k,g){const drop=RV.lapsed.has(k)?0:RV.extra.has(k)?1:2;if(g===0)RV.lapsed.add(k);
+function rvFinish(k,g){const drop=RV.lapsed.has(k)||RV.extra.has(k)?0:2;if(g===0)RV.lapsed.add(k);
   const c=S.cards[k];
   if(g>0&&RV.lapsed.has(k)&&c){c.ok++;c.due=dueAfter(1)} // šioje sesijoje jau suklysta: pakartojimas (atsakymą ką tik matei) lygio nekelia, žodis grįžta rytoj
   else grade(k,g,undefined,{drop});RV.n++;if(g===2)RV.ok=(RV.ok||0)+1;if(g===0&&!RV.again.has(k)){RV.again.add(k);RV.q.push(k)}save()}
@@ -909,6 +956,7 @@ function renderRv(){
       ${R.g===1?`<span>${dir==='lt'?'Nedidelė rašybos klaida.':T.almostRv}</span>`:''}
       <div class="row">${sayBtn(w.pl).replace('class="say ','data-g="'+(w.s?SPK[w.sp]||'':'')+'" class="say ')}<span><b>${!AR&&R.g<2&&!R.skip&&dir!=='lt'?diffHtml(R.v,w.pl):tw(w.pl)}</b> · ${esc(w.lt)}</span></div>
       ${w.s?'':ctxBlock(w)}
+      ${S.notes[k]?`<div class="muted" style="font-size:.9rem">💡 ${esc(S.notes[k])}</div>`:''}
       ${R.g===0&&!R.skip&&(dir==='lt'||dir==='spl'||dir==='pl')?`<button class="btn small" id="iwas" style="align-self:flex-start">Mano atsakymas irgi teisingas</button>`:''}
       <button class="btn primary wide" id="next">Toliau</button></div>`
    :`<div class="row"><button class="btn primary" id="chk" style="flex:1">Tikrinti</button>${dir==='spl'||dir==='pl'?micBtn():''}</div><button class="btn small" id="dunno" style="align-self:center">Nežinau</button>`}`;

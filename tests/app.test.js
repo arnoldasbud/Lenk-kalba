@@ -117,3 +117,46 @@ for (const [name, A, ar] of [['lenkų', PL, false], ['arabų', AR, true]]) {
     }
   });
 }
+
+test('numPl ir zlPl (skaičių diktantas)', () => {
+  const w = { 0: 'zero', 7: 'siedem', 12: 'dwanaście', 21: 'dwadzieścia jeden', 22: 'dwadzieścia dwa', 100: 'sto', 112: 'sto dwanaście', 115: 'sto piętnaście', 345: 'trzysta czterdzieści pięć', 999: 'dziewięćset dziewięćdziesiąt dziewięć' };
+  for (const [n, s] of Object.entries(w)) assert.equal(PL.numPl(+n), s);
+  const z = { 1: 'złoty', 2: 'złote', 4: 'złote', 5: 'złotych', 12: 'złotych', 21: 'złotych', 22: 'złote', 112: 'złotych', 101: 'złotych', 104: 'złote', 999: 'złotych' };
+  for (const [n, s] of Object.entries(z)) assert.equal(PL.zlPl(+n), s, n);
+  assert.equal(PL.numSay(22, true).say, 'dwadzieścia dwa złote');
+});
+
+test('numAr (skaičių diktantas)', () => {
+  const a = n => AR.numAr(n);
+  assert.deepEqual(a(0), { tr: 'sifr', ar: 'صفر' });
+  assert.deepEqual(a(7), { tr: "sab'a", ar: 'سبعة' });
+  assert.deepEqual(a(12), { tr: 'itnaashar', ar: 'اتناشر' });
+  assert.deepEqual(a(25), { tr: "khamsa w 'ishriin", ar: 'خمسة وعشرين' });
+  assert.deepEqual(a(30), { tr: 'talatiin', ar: 'تلاتين' });
+  assert.deepEqual(a(100), { tr: 'miyya', ar: 'مية' });
+  assert.deepEqual(a(110), { tr: "miyya w 'ashara", ar: 'مية وعشرة' });
+  assert.deepEqual(a(125), { tr: "miyya w khamsa w 'ishriin", ar: 'مية وخمسة وعشرين' });
+  assert.deepEqual(a(300), { tr: 'tultumiyya', ar: 'تلتمية' });
+  assert.deepEqual(a(999), { tr: "tus'umiyya w tis'a w tis'iin", ar: 'تسعمية وتسعة وتسعين' });
+  assert.equal(AR.numSay(15, true).say, 'خمستاشر جنيه');
+});
+
+test('buildNum: 10 skirtingų skaičių srityje', () => {
+  for (const C of [PL, AR]) for (let r = 0; r < 4; r++) {
+    const it = C.buildNum(r), lo = [0, 11, 100, C === AR ? 11 : 1][r], hi = [10, 99, 999, 999][r];
+    assert.equal(it.length, 10);
+    assert.equal(new Set(it.map(x => x.n)).size, 10);
+    assert.ok(it.every(x => x.n >= lo && x.n <= hi && x.t === 'numd'));
+  }
+});
+
+test('hardWords: ≥4 klaidos, dar neišmoktas, tik žodžiai', () => {
+  const S = PL.S, keep = S.cards;
+  const w = PL.allWords().slice(0, 6).map(x => x.pl);
+  S.cards = {
+    [w[0]]: { b: 0, bad: 4, ok: 1, due: 0 }, [w[1]]: { b: 1, bad: 9, ok: 0, due: 0 }, [w[2]]: { b: 4, bad: 9, ok: 5, due: 0 },
+    [w[3]]: { b: 0, bad: 3, ok: 0, due: 0 }, 'nėra tokio žodžio': { b: 0, bad: 8, ok: 0, due: 0 },
+  };
+  assert.deepEqual(PL.hardWords(), [w[1], w[0]]);
+  S.cards = keep;
+});
