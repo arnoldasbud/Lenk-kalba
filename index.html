@@ -185,10 +185,10 @@ nav.tabs .badge{position:absolute;top:5px;left:calc(50% + 6px);background:var(--
 <script src="data-pl.js"></script><script src="data-ar.js"></script>
 <script>
 "use strict";
-const VERSION='1.12.0';   // ⚠️ keičiant – padidinti čia ir version.json
+const VERSION='1.13.0';   // ⚠️ keičiant – padidinti čia ir version.json
 /* ===== Kursas: lenkų (pl) arba egiptiečių arabų (ar). Kiekvieno kurso pažanga – atskirame localStorage rakte ===== */
 const CKEY='kalba-kursas';
-// Pasirinkimas galioja tik šiam atidarymui (sessionStorage): kiekvieną kartą atidarius appsą – lenkų kalba
+// Pasirinkimas galioja tik šiam atidarymui (sessionStorage): kiekvieną kartą atidarius programėlę – lenkų kalba
 const CID=(()=>{try{return sessionStorage.getItem(CKEY)==='ar'?'ar':'pl'}catch(e){return 'pl'}})();
 const AR=CID==='ar';
 const COURSES=[{id:'pl',flag:'🇵🇱',name:'Lenkų kalba'},{id:'ar',flag:'🇪🇬',name:'Egiptiečių arabų'}];
@@ -204,7 +204,7 @@ const T=AR?AR_COURSE.text:{
   mNames:'Jonas, Tomek…',fNames:'Ola, Ania…',sampleM:'Cześć, mam na imię Jonas.',sampleF:'Cześć, mam na imię Ola.',sample:'Dzień dobry! Jak się masz? Mam na imię Ola.',
   oneVoice:'Telefone yra tik vienas lenkiškas balsas, todėl vyras ir moteris skiriasi tik tonu. Antrą balsą įdiegsi telefono nustatymuose (žr. žemiau).',
   voiceHelp:'<p style="margin-top:6px"><b>iPhone:</b> Nustatymai → Pritaikymas neįgaliesiems → Ištarti turinį → Balsai → Polski → Zosia (moteris), Krzysztof (vyras).</p><p><b>Android:</b> Nustatymai → Sistema → Kalbos → Teksto į kalbą išvestis → Google → ⚙ → Įdiegti balso duomenis → Polski. Ten pasirink balsą. Chrome kartais rodo tik vieną, tada balsą keisk ten.</p>',
-  noVoiceHelp:'<b>Lenkiškas balsas nerastas.</b><p>Android: Nustatymai → Sistema → Kalbos → Teksto į kalbą išvestis → Google variklis → ⚙ → Įdiegti balso duomenis → Polski.</p><p>iPhone: Nustatymai → Pritaikymas neįgaliesiems → Ištarti turinį → Balsai → Polski.</p><p>Tada iš naujo atidaryk appsą.</p>',
+  noVoiceHelp:'<b>Lenkiškas balsas nerastas.</b><p>Android: Nustatymai → Sistema → Kalbos → Teksto į kalbą išvestis → Google variklis → ⚙ → Įdiegti balso duomenis → Polski.</p><p>iPhone: Nustatymai → Pritaikymas neįgaliesiems → Ištarti turinį → Balsai → Polski.</p><p>Tada iš naujo atidaryk programėlę.</p>',
   resources:'<p><a href="https://polski.info/?hl=lt" target="_blank" rel="noopener">polski.info</a>: dialogai, gramatika, žodynas su įrašais (yra lietuviška sąsaja).</p><p><a href="https://forvo.com/languages/pl/" target="_blank" rel="noopener">Forvo</a>: kaip žodį taria lenkai.</p><p><a href="https://www.youtube.com/@EasyPolish" target="_blank" rel="noopener">Easy Polish</a>: gatvės pokalbiai su subtitrais.</p><p><a href="https://pl.wiktionary.org" target="_blank" rel="noopener">Wikisłownik</a>: linksniai ir asmenuotės.</p>',
   customEx:'kanapka = sumuštinis&#10;jak się nazywasz? = kuo tu vardu?'};
 document.title=T.title;if(AR){document.documentElement.dataset.course='ar';document.documentElement.lang='lt';
@@ -315,6 +315,9 @@ function migrate(){const now=Date.now();
     if(ns!==S.stage){S.stage=ns;S.stageStart=dkey()}S.sg={};S.test=S.test||{};S.gram=S.gram||{};S.sched=3}
   if(S.sched<4){S.gstep=S.gstep||{};for(const s of GSTEPS)if((S.gram[s.topic]||0)>=80&&stepReady(s))S.gstep[s.id]=Math.max(S.gstep[s.id]||0,S.gram[s.topic]);S.sched=4} // 1.11: išmokta tema – išmokti jos atsivėrę žingsniai
   if(S.sched<5){if(AR)for(const s of GSTEPS)if(s.it.every(x=>(S.gq[gKey(x)]||{}).b>=1))S.gstep[s.id]=Math.max(S.gstep[s.id]||0,80);S.sched=5} // 1.12: arabų kurso žingsniai sugrupuoti iš naujo – įveiktas tas, kurio visos užduotys jau atsakytos
+  if(S.sched<6){if(AR){const ren={"harr":"haarr","mish harr":"mish haarr","batatis":"bataatis","bakshiish":"ba'shiish","ti'tarah eeh?":"ti'tirih eeh?","'aashit iidak!":"tislam iidak!","mumkin tsallahu?":"mumkin hadd yisallahu?"};
+      for(const o of [S.cards,S.notes||{}])for(const k in ren)if(k in o){if(!(ren[k] in o))o[ren[k]]=o[k];delete o[k]}
+      for(const k of Object.keys(S.gq)){const n=k.replace(/\bharr\b/g,'haarr');if(n!==k){if(!(n in S.gq))S.gq[n]=S.gq[k];delete S.gq[k]}}}S.sched=6} // 1.13: pataisyta kelių arabiškų žodžių transkripcija – pažanga perkeliama naujiems raktams
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function dueCards(){const now=Date.now();return Object.entries(S.cards).filter(([k,c])=>c.due<=now&&wordInfo(k)).sort((a,b)=>a[1].due-b[1].due).map(([k])=>k)}
 function wordInfo(pl){const I=index();return I.words.get(pl)||I.sent.get(pl)}

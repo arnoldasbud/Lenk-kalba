@@ -22,7 +22,7 @@ const PL_LESSONS=[
  <tr><td><b>y</b></td><td>kaip rusų ы</td><td data-say="my">my</td></tr>
  <tr><td><b>ą, ę</b></td><td>nosiniai: on, en</td><td data-say="są, ręka">są, ręka</td></tr>
  </table>
- <p><b>Kirtis</b> beveik visada krinta į priešpaskutinį skiemenį: dzię-<b>KU</b>-ję, prze-pra-<b>SZAM</b>. Žodžio gale <b>ę</b> tariama beveik kaip paprasta e: <i>proszę</i>.</p>`,
+ <p><b>Kirtis</b> beveik visada krinta į priešpaskutinį skiemenį: dzię-<b>KU</b>-ję, prze-<b>PRA</b>-szam. Žodžio gale <b>ę</b> tariama beveik kaip paprasta e: <i>proszę</i>.</p>`,
  words:[["tak","taip"],["nie","ne"],["proszę","prašau"],["dziękuję","ačiū"],["przepraszam","atsiprašau"],["dobrze","gerai"],["woda","vanduo"],["mleko","pienas"],["poproszę","prašyčiau (paduoti)"],["proszę bardzo","prašom (atsakant į ačiū)"]],
  dialog:[["A","Przepraszam!","Atsiprašau!"],["B","Tak?","Taip?"],["A","Poproszę wodę.","Prašyčiau vandens."],["B","Proszę bardzo.","Prašom."],["A","Dziękuję!","Ačiū!"]]},
 
@@ -54,7 +54,7 @@ const PL_LESSONS=[
 
 {id:"l12",t:"Skaičiai iki 1000 ir kainos",d:"11–19, dešimtys, šimtai, kasoje",
  tip:`<p><b>11–19</b> daromi su <b>-naście</b> (kaip lietuvių -lika): jedenaście, dwanaście, trzynaście, czternaście, piętnaście, szesnaście, siedemnaście, osiemnaście, dziewiętnaście.</p>
- <p><b>Dešimtys:</b> dwadzieścia, trzydzieści, czterdzieści (2–4 su -dzieści), pięćdziesiąt, sześćdziesiąt, siedemdziesiąt, osiemdziesiąt, dziewięćdziesiąt (5–9 su -dziesiąt).</p>
+ <p><b>Dešimtys:</b> dwadzieścia, trzydzieści, czterdzieści (20 su -dzieścia, 30 ir 40 su -dzieści), pięćdziesiąt, sześćdziesiąt, siedemdziesiąt, osiemdziesiąt, dziewięćdziesiąt (5–9 su -dziesiąt).</p>
  <p><b>Šimtai:</b> sto, dwieście, trzysta, czterysta, pięćset… Sudėtiniai kaip lietuviškai: <i>czterdzieści pięć</i> = keturiasdešimt penki.</p>
  <p>Pinigai: <i>1 złoty</i>, <i>2–4 złote</i>, <i>5+ złotych</i>. Taip pat <i>grosz / grosze / groszy</i>. Po 22–24, 32–34… vėl <i>złote</i>: <i>dwadzieścia trzy złote</i>.</p>`,
  words:[["jedenaście","vienuolika"],["dwanaście","dvylika"],["piętnaście","penkiolika"],["dziewiętnaście","devyniolika"],["czterdzieści","keturiasdešimt"],["pięćdziesiąt","penkiasdešimt"],["sto","šimtas"],["dwieście","du šimtai"],["tysiąc","tūkstantis"],["grosz","grašis (1/100 zloto)"],["razem","iš viso"],["kartą","kortele (mokėti)"],["gotówką","grynaisiais"],["reszta","grąža"],["paragon","kvitas (čekis)"],["niestety","deja"],["tylko","tik"]],
@@ -68,7 +68,7 @@ const PL_LESSONS=[
  dialog:[["Kelner","Dzień dobry, co dla pana?","Laba diena, ko jums?"],["Klient","Poproszę kawę z mlekiem.","Prašyčiau kavos su pienu."],["Kelner","Coś jeszcze?","Dar ko nors?"],["Klient","I ciastko.","Ir pyragaitį."],["Kelner","Proszę bardzo.","Prašom."],["Klient","Ile płacę?","Kiek mokėti?"],["Kelner","Dwadzieścia złotych.","Dvidešimt zlotų."],["Klient","Proszę. Dziękuję!","Prašom. Ačiū!"]]},
 
 {id:"l6",t:"Parduotuvėje",d:"Maistas, kainos, kur yra",
- tip:`<p>Zlotai keičiasi kaip lietuvių eurai: <i>1 złoty</i>, <i>2–4 złote</i>, <i>5 ir daugiau złotych</i>.</p>
+ tip:`<p>Žodis „zlotas“ keičiasi pagal skaičių: <i>1 złoty</i>, <i>2–4 złote</i>, <i>5 ir daugiau złotych</i> (lietuviškai riba kitur: 2–9 eurai, 10 eurų).</p>
  <p><b>Po lewej</b> = kairėje, <b>po prawej</b> = dešinėje. <b>Obok</b> = šalia (po jo žodis keičiasi kaip kilmininkas: <i>obok mleka</i> = šalia pieno).</p>
  <p><b>Šis, ši, šitas</b>: <i>ten ser</i> (vyr.), <i>ta ryba</i> (mot.), <i>to masło</i> (bevardė giminė).</p>
  <p><b>Atsargiai, netikri draugai:</b> lenkų <i>ten</i> reiškia „šis“, o lietuvių „ten“ lenkiškai yra <i>tam</i>. <i>Sklep</i> – parduotuvė, ne rūsys.</p>`,
@@ -168,6 +168,7 @@ const PL_LESSONS=[
 {id:"l22",t:"Viešbutyje",d:"Rezervacija, kambarys, pusryčiai",
  tip:`<p><i>Mam rezerwację na nazwisko…</i> = Turiu rezervaciją … pavarde.</p>
  <p>Kur? <b>w / na</b> + vietininkas: <i>w pokoju</i> (kambaryje), <i>w łazience</i> (vonioje), <i>na drugim piętrze</i> (antrame aukšte).</p>
+ <p>Atsargiai: Lenkijoje pirmas aukštas vadinamas <i>parter</i>, todėl <i>pierwsze piętro</i> yra lietuviškas antras aukštas.</p>
  <p><i>Czy jest…?</i> = Ar yra…? Neigiamas atsakymas <b>nie ma</b> + kilmininkas: <i>Nie ma ręcznika</i> = Nėra rankšluosčio.</p>`,
  words:[["hotel","viešbutis"],["recepcja","registratūra"],["pokój","kambarys"],["klucz","raktas"],["rezerwacja","rezervacija"],["na nazwisko","... pavarde"],["noc","naktis"],["śniadanie","pusryčiai"],["piętro","aukštas"],["winda","liftas"],["łazienka","vonios kambarys"],["ręcznik","rankšluostis"],["nie ma","nėra"],["od ... do ...","nuo ... iki ..."],["hasło","slaptažodis"]],
  dialog:[["Recepcjonistka","Dobry wieczór. W czym mogę pomóc?","Labas vakaras. Kuo galiu padėti?"],["Jonas","Dobry wieczór. Mam rezerwację na nazwisko Kazlauskas.","Labas vakaras. Turiu rezervaciją Kazlausko pavarde."],["Recepcjonistka","Tak, pokój na dwie noce. Proszę, klucz.","Taip, kambarys dviem naktims. Prašom, raktas."],["Jonas","Na którym piętrze?","Kuriame aukšte?"],["Recepcjonistka","Na trzecim. Winda jest po prawej.","Trečiame. Liftas dešinėje."],["Jonas","O której jest śniadanie?","Kelintą pusryčiai?"],["Recepcjonistka","Od siódmej do dziesiątej.","Nuo septintos iki dešimtos."],["Jonas","A jakie jest hasło do wifi?","O koks wifi slaptažodis?"],["Recepcjonistka","Hasło jest na karcie.","Slaptažodis yra ant kortelės."]]},
@@ -207,7 +208,7 @@ const PL_GRAMMAR=[
  <table class="snd"><tr><td><b>kto?</b></td><td>kas? (žmogus)</td></tr><tr><td><b>co?</b></td><td>kas? ką? (daiktas)</td></tr><tr><td><b>gdzie?</b></td><td>kur? (vieta)</td></tr><tr><td><b>dokąd?</b></td><td>kur? (kryptis)</td></tr><tr><td><b>skąd?</b></td><td>iš kur?</td></tr><tr><td><b>kiedy?</b></td><td>kada?</td></tr><tr><td><b>o której?</b></td><td>kelintą valandą?</td></tr><tr><td><b>ile?</b></td><td>kiek?</td></tr><tr><td><b>jak?</b></td><td>kaip?</td></tr><tr><td><b>jaki? jaka? jakie?</b></td><td>koks? kokia?</td></tr><tr><td><b>dlaczego?</b></td><td>kodėl?</td></tr></table>
  <p>Klausimą „taip / ne“ pradedame <b>czy</b> (ar): <i>Czy to daleko?</i> Šnekamojoje kalboje <i>czy</i> dažnai praleidžiamas, užtenka intonacijos: <i>Mówisz po polsku?</i></p>`},
 {id:"lic",t:"Skaičiai ir žodis po jų",from:"l4",
- ex:`<p>Kaip lietuviškai (vienas euras, du eurai, penki eurai), po skaičiaus žodis keičiasi. Taisyklė lenkų kalboje paprasta:</p>
+ ex:`<p>Kaip lietuviškai (vienas euras, du eurai, dešimt eurų), po skaičiaus žodis keičiasi. Taisyklė lenkų kalboje paprasta:</p>
  <table class="snd"><tr><td><b>1</b></td><td>rok, złoty, grosz</td></tr><tr><td><b>2, 3, 4</b> (ir 22–24, 32–34…)</td><td>lata, złote, grosze</td></tr><tr><td><b>5–21</b> (ir 25–31, 35–41…)</td><td>lat, złotych, groszy</td></tr></table>
  <p>Pavyzdžiai: <i>mam dwa lata</i>, <i>mam pięć lat</i>, <i>dwadzieścia trzy złote</i>, <i>dwanaście złotych</i>.</p>
  <p>Atkreipk dėmesį: 12–14 yra <b>5+</b> grupėje (<i>trzynaście złotych</i>), nes baigiasi -naście.</p>`},
@@ -337,7 +338,7 @@ const PL_GSTEPS=[
  it:[["Poproszę ___.","sok","sok → Prašyčiau sulčių.",["soka","sokiem"]],["Poproszę ___.","ciastko","ciastko → Prašyčiau pyragaičio.",["ciastkę","ciastkiem"]],["Poproszę ___.","piwo","piwo → Prašyčiau alaus.",["piwę","piwem"]],["Poproszę ___.","rachunek","rachunek → Prašyčiau sąskaitos.",["rachunka","rachunku"]],["Poproszę ___ i sok.","kawę","kawa → Prašyčiau kavos ir sulčių.",["kawa","kawie"]]]},
 {id:"bier3",topic:"bier",from:"l8",t:"Ką? Gyvi vyriškosios: brat → brata",
  r:`<p>Vyriškosios giminės <b>gyvi</b> (žmonės, gyvūnai) galininke gauna <b>-a</b>:</p><p><i>brat → Mam brata.</i> <i>syn → Mam syna.</i> <i>pies → Mam psa.</i></p><p>Moteriškieji – kaip žinai: <i>siostra → siostrę</i>.</p>`,
- it:[["Mam ___.","brata","brat → Turiu brolį.",["brat","bratem"]],["Mam ___.","psa","pies → Turiu šunį.",["pies","psem"]],["Mam ___ i córkę.","syna","syn → Turiu sūnų ir dukrą.",["syn","synem"]],["Mam ___.","siostrę","siostra → Turiu seserį.",["siostra","siostry"]],["Masz ___?","brata","brat → Ar turi brolį?",["brat","bratem"]],["Mam syna i ___.","córkę","córka → Turiu sūnų ir dukrą.",["córka","córki"]]]},
+ it:[["Mam ___.","brata","brat → Turiu brolį.",["brat","bratem"]],["Mam ___.","psa","pies → Turiu šunį.",["pies","psem"]],["Mam ___ i córkę.","syna","syn → Turiu sūnų ir dukrą.",["syn","synem"]],["Mam ___.","siostrę","siostra → Turiu seserį.",["siostra","siostrą"]],["Masz ___?","brata","brat → Ar turi brolį?",["brat","bratem"]],["Mam syna i ___.","córkę","córka → Turiu sūnų ir dukrą.",["córka","córką"]]]},
 {id:"bier4",topic:"bier",from:"l17",t:"Ką? Užsisakant restorane",
  r:`<p>Ta pati taisyklė su naujais žodžiais: <b>-a → -ę</b> (<i>zupę, sałatkę</i>), gyvūnas <b>+a</b> (<i>kurczaka</i>), daiktai nekinta.</p><p><i>Pierogi</i> yra daugiskaita ir nekinta: <i>Polecam pierogi.</i></p>`,
  it:[["Poproszę ___.","zupę","zupa → Prašyčiau sriubos.",["zupa","zupą"]],["Poproszę ___.","sałatkę","sałatka → Prašyčiau salotų.",["sałatka","sałatką"]],["Poproszę ___.","kurczaka","kurczak → Prašyčiau vištienos.",["kurczak","kurczakiem"]],["Polecam ___.","pierogi","pierogi → Rekomenduoju pierogus.",["pierogów","pierogami"]],["Poproszę ___ z cytryną.","herbatę","herbata → Prašyčiau arbatos su citrina.",["herbata","herbatą"]]]},
@@ -382,7 +383,7 @@ const PL_GSTEPS=[
  it:[["___ jest zimno.","Zimą","zima → Žiemą šalta.",["Zima","Zimę"]],["___ jest gorąco.","Latem","lato → Vasarą karšta.",["Lato","Lata"]],["___ pada deszcz.","Jesienią","jesień → Rudenį lyja.",["Jesień","Jesieni"]],["___ jest ciepło.","Wiosną","wiosna → Pavasarį šilta.",["Wiosna","Wiosnę"]],["Pada śnieg ___.","zimą","zima → Žiemą sninga.",["zima","zimy"]]]},
 
 {id:"modal1",topic:"modal",from:"l14",t:"Noriu, galiu, privalau: formos",
- r:`<p class="conj"><b>chcieć</b>: chcę, chcesz, chce<br><b>móc</b>: mogę, możesz, może<br><b>musieć</b>: muszę, musisz, musi</p><p>Vėl ta pati logika: aš <b>-ę</b>, tu <b>-sz</b>, jis be galūnės.</p>`,
+ r:`<p class="conj"><b>chcieć</b>: chcę, chcesz, chce<br><b>móc</b>: mogę, możesz, może<br><b>musieć</b>: muszę, musisz, musi</p><p>Vėl ta pati logika: aš <b>-ę</b>, tu <b>-sz</b>, jis – kaip „tu“ be <b>-sz</b>.</p>`,
  it:[["Ja ___ pić.","chcę","chcieć → Aš noriu gerti.",["chce","chcesz"]],["Czy ___ mi pomóc?","możesz","móc → (tu) Ar gali man padėti?",["mogę","może"]],["Teraz nie ___.","mogę","móc → (aš) Dabar negaliu.",["może","możesz"]],["Ona ___ pracować.","musi","musieć → Ji turi dirbti.",["muszę","musisz"]],["Dzisiaj ___ pracować.","muszę","musieć → (aš) Šiandien turiu dirbti.",["musi","musisz"]],["Co ___ zrobić?","chcesz","chcieć → (tu) Ką nori padaryti?",["chcę","chce"]]]},
 {id:"modal2",topic:"modal",from:"l14",t:"Po jų – bendratis (-ć)",
  r:`<p>Po <i>chcę, mogę, muszę</i> antras veiksmažodis lieka bendraties forma su <b>-ć</b> (arba <b>-c</b>):</p><p><i>Chcę kupić.</i> <i>Muszę pracować.</i> <i>Możesz mi pomóc?</i></p>`,
@@ -393,10 +394,10 @@ const PL_GSTEPS=[
  it:[["Co robisz w ___?","sobotę","sobota → Ką veiki šeštadienį?",["sobota","soboty"]],["Do zobaczenia w ___.","środę","środa → Iki trečiadienio.",["środa","środy"]],["Do zobaczenia ___ piątek.","w","Iki penktadienio.",["we","na"]],["Do zobaczenia ___ wtorek.","we","Iki antradienio.",["w","na"]],["Do zobaczenia w ___.","niedzielę","niedziela → Iki sekmadienio.",["niedziela","niedzieli"]],["Pracuję ___ poniedziałek.","w","Dirbu pirmadienį.",["we","na"]]]},
 {id:"kiedy2",topic:"kiedy",from:"l15",t:"Kelintą valandą? o + -ej",
  r:`<p>Kelinta valanda: <i>Jest ósma.</i> Kada? <b>o</b> + galūnė <b>-ej</b>: <i>o ósmej, o dziewiątej, o siódmej</i>.</p><p><i>Wpół do dziewiątej</i> = pusė devynių (8:30).</p>`,
- it:[["Jest ___.","ósma","8:00 → Aštunta valanda.",["ósmej","osiem"]],["Pociąg jest o ___.","dziewiątej","9:00 → Traukinys devintą.",["dziewiąta","dziewięć"]],["Kino jest o ___.","siódmej","7:00 → Kinas septintą.",["siódma","siedem"]],["Jest wpół do ___.","dziewiątej","8:30 → Pusė devynių.",["ósmej","dziewiąta"]],["Autobus jest ___ pięć minut.","za","Autobusas po penkių minučių.",["po","o"]],["Autobus jest o ___.","ósmej","8:00 → Autobusas aštuntą.",["ósma","osiem"]]]},
+ it:[["Jest ___.","ósma","8:00 → Aštunta valanda.",["ósmej","osiem"]],["Pociąg jest o ___.","dziewiątej","9:00 → Traukinys devintą.",["dziewiąta","dziewięć"]],["Film jest o ___.","siódmej","7:00 → Filmas septintą.",["siódma","siedem"]],["Jest wpół do ___.","dziewiątej","8:30 → Pusė devynių.",["ósmej","dziewiąta"]],["Autobus jest ___ pięć minut.","za","Autobusas po penkių minučių.",["po","o"]],["Autobus jest o ___.","ósmej","8:00 → Autobusas aštuntą.",["ósma","osiem"]]]},
 {id:"kiedy3",topic:"kiedy",from:"l22",t:"Nuo … iki: od … do",
  r:`<p><b>od</b> … <b>do</b> = nuo … iki, po jų – kilmininkas: <i>od siódmej do dziesiątej</i>, <i>od poniedziałku do piątku</i>.</p>`,
- it:[["Śniadanie jest od siódmej ___ dziesiątej.","do","Pusryčiai nuo septintos iki dešimtos.",["od","o"]],["Pracuję ___ ósmej do szesnastej.","od","Dirbu nuo aštuntos iki šešioliktos.",["do","o"]],["Pracuję od ___ do piątku.","poniedziałku","poniedziałek → Dirbu nuo pirmadienio iki penktadienio.",["poniedziałek","poniedziałkiem"]],["Śniadanie jest ___ siódmej do dziesiątej.","od","Pusryčiai nuo septintos iki dešimtos.",["do","o"]],["Pracuję od poniedziałku do ___.","piątku","piątek → Dirbu nuo pirmadienio iki penktadienio.",["piątek","piątkiem"]],["Kino jest od siódmej do ___.","dziewiątej","9:00 → Kinas nuo septintos iki devintos.",["dziewiąta","dziewięć"]]]},
+ it:[["Śniadanie jest od siódmej ___ dziesiątej.","do","Pusryčiai nuo septintos iki dešimtos.",["od","o"]],["Pracuję ___ ósmej do szesnastej.","od","Dirbu nuo aštuntos iki šešioliktos.",["do","o"]],["Pracuję od ___ do piątku.","poniedziałku","poniedziałek → Dirbu nuo pirmadienio iki penktadienio.",["poniedziałek","poniedziałkiem"]],["Śniadanie jest ___ siódmej do dziesiątej.","od","Pusryčiai nuo septintos iki dešimtos.",["do","o"]],["Pracuję od poniedziałku do ___.","piątku","piątek → Dirbu nuo pirmadienio iki penktadienio.",["piątek","piątkiem"]],["Film jest od siódmej do ___.","dziewiątej","9:00 → Kinas nuo septintos iki devintos.",["dziewiąta","dziewięć"]]]},
 
 {id:"ruch1",topic:"ruch",from:"l7",t:"Į kairę ar kairėje",
  r:`<p><b>w lewo / w prawo</b> – į kairę / į dešinę (kryptis).<br><b>po lewej / po prawej</b> – kairėje / dešinėje (vieta).</p>`,
@@ -426,7 +427,7 @@ const PL_GSTEPS=[
  it:[["Jutro ___ w pracy.","będę","(aš) Rytoj būsiu darbe.",["będzie","byłem"]],["Co ___ robić w sobotę?","będziesz","(tu) Ką veiksi šeštadienį?",["będę","będzie"]],["Jutro Ola ___ w domu.","będzie","Rytoj Ola bus namie.",["będę","była"]],["Wczoraj byłem w domu, a jutro ___ w biurze.","będę","Vakar buvau namie, o rytoj būsiu biure.",["byłem","jestem"]],["W sobotę ___ pracować.","będę","(aš) Šeštadienį dirbsiu.",["będzie","byłem"]],["Jutro ___ ciepło.","będzie","Rytoj bus šilta.",["było","jest"]]]},
 {id:"przysz2",topic:"przysz",from:"l24",t:"Padarysiu: zrobię, kupię, pojadę",
  r:`<p>Baigtam veiksmui ateityje – priešdėlinis veiksmažodis esamojo laiko forma, kaip lietuvių „padarysiu“: <i>zrobię, kupię, pojadę, zadzwonię</i>.</p><p>Palygink: <i>robię</i> (darau) – <i>zrobię</i> (padarysiu) – <i>zrobiłem</i> (padariau).</p>`,
- it:[["Jutro ___ do ciebie.","zadzwonię","(aš) Rytoj tau paskambinsiu.",["dzwonię","zadzwoniłem"]],["Latem ___ nad morze.","pojadę","(aš) Vasarą nuvažiuosiu prie jūros.",["jadę","pojechałem"]],["Jutro ___ bilet.","kupię","(aš) Rytoj nupirksiu bilietą.",["kupiłem","kupować"]],["Wieczorem ___ kolację.","zrobię","(aš) Vakare pagaminsiu vakarienę.",["robię","zrobiłem"]],["Jutro ___ do Krakowa.","pojadę","(aš) Rytoj nuvažiuosiu į Krakovą.",["jadę","pojechałem"]],["W sobotę ___ nowy telewizor.","kupię","(aš) Šeštadienį nupirksiu naują televizorių.",["kupiłem","kupić"]]]}
+ it:[["Jutro ___ do ciebie.","zadzwonię","(aš) Rytoj tau paskambinsiu.",["zadzwonić","zadzwoniłem"]],["Latem ___ nad morze.","pojadę","(aš) Vasarą nuvažiuosiu prie jūros.",["pojechać","pojechałem"]],["Jutro ___ bilet.","kupię","(aš) Rytoj nupirksiu bilietą.",["kupiłem","kupować"]],["Wieczorem ___ kolację.","zrobię","(aš) Vakare pagaminsiu vakarienę.",["zrobić","zrobiłem"]],["Jutro ___ do Krakowa.","pojadę","(aš) Rytoj nuvažiuosiu į Krakovą.",["pojechać","pojechałem"]],["W sobotę ___ nowy telewizor.","kupię","(aš) Šeštadienį nupirksiu naują televizorių.",["kupiłem","kupić"]]]}
 ];
 /* ===== Etapai: po ~2 savaites, 4 pamokos. Nauja pamoka kas ~2 dienas, tarpuose kartojimas. Pereiti – kai pasiekti tikslai ===== */
 const PL_STAGES=[
