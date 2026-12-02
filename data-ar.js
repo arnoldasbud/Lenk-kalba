@@ -411,7 +411,7 @@ spk:{Ahmedas:'m',Mona:'f',Turistas:'m',Turistė:'f',Praeivis:'m',Gidas:'m',Parda
 text:{key:'arabu-kalba-v1',title:'Arabų kalba (Egiptas)',tts:'ar-EG',voiceRe:/^ar/i,inLang:'arabiškai',
   praise:['Super!','Tamaam!','Mumtaaz!','Teisingai!'],praiseRv:['Tamaam!','Mumtaaz!','Teisingai!'],e90:'Mumtaaz! 🎉',e70:'Kwayyis! 👍',rvDone:'Khalaas! ✓',great:'Mumtaaz!',
   almost:'Beveik! Palygink rašybą.',almostSent:'Beveik! Palygink rašybą.',almostRv:'Palygink rašybą: ilgosios balsės (aa, ii, uu) ir dvigubos raidės.',
-  noVoice:'Telefone nerastas arabiškas balsas. Kaip įdiegti, rasi Nustatymuose.',gramTab:'Raidynas ir gramatika',
+  noVoice:'Telefone nerastas arabiškas balsas. Kaip įdiegti, rasi skiltyje „Daugiau“.',gramTab:'Raidynas ir gramatika',
   finish:'<b>Visi etapai baigti!</b> Dabar gali susikalbėti Egipte: turguje, kavinėje, taksi ir viešbutyje. Toliau kartok korteles, žiūrėk egiptietiškus filmus ar YouTube su subtitrais ir drąsiai kalbėk su vietiniais.',
   mNames:'Ahmedas, padavėjas…',fNames:'Mona, turistė…',sampleM:'أهلاً، اسمي أحمد.',sampleF:'أهلاً، اسمي منى.',sample:'أهلاً وسهلاً! إزيك؟ اسمي منى.',
   oneVoice:'Telefone yra tik vienas arabiškas balsas, todėl vyras ir moteris skiriasi tik tonu.',

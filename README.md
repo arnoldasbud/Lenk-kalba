@@ -2,7 +2,7 @@
 
 Lenkų kalbos programėlė pradedantiesiems lietuviams, nuo nulio iki A1 lygio (CEFR).
 
-**Antras kursas – egiptiečių arabų kalba kelionėms.** Perjungiama mygtuku „Šiandien“ skiltyje arba Nustatymuose → Kursas. Atidarius appsą visada rodoma lenkų kalba. Kiekvieno kurso pažanga saugoma atskirai (`lenku-kalba-v1` ir `arabu-kalba-v1`). Arabų kurse: 16 pamokų, 4 etapai (pasisveikinimai ir skaičiai; kainos, derybos, kioskas, laikas; kavinė, restoranas, maistas; taksi, kelias, viešbutis, vaistinė), ~250 žodžių ir frazių arabiškai su lotyniška transliteracija, dialogai, 13 gramatikos temų ir neprivalomas raidynas (4 temos su skaitymo pratybomis). Rašoma transliteracija (atlaidžiai: be apostrofų, dvigubų raidžių), balsas ir balso atpažinimas ar-EG. Pamokose pastabos apie Tuniso tarmę ir prancūzų kalbą.
+**Antras kursas – egiptiečių arabų kalba kelionėms.** Perjungiama mygtuku „Šiandien“ skiltyje arba skiltyje „Daugiau“ → Kursas. Atidarius appsą visada rodoma lenkų kalba. Kiekvieno kurso pažanga saugoma atskirai (`lenku-kalba-v1` ir `arabu-kalba-v1`). Arabų kurse: 16 pamokų, 4 etapai (pasisveikinimai ir skaičiai; kainos, derybos, kioskas, laikas; kavinė, restoranas, maistas; taksi, kelias, viešbutis, vaistinė), ~250 žodžių ir frazių arabiškai su lotyniška transliteracija, dialogai, 13 gramatikos temų ir neprivalomas raidynas (4 temos su skaitymo pratybomis). Rašoma transliteracija (atlaidžiai: be apostrofų, dvigubų raidžių), balsas ir balso atpažinimas ar-EG. Pamokose pastabos apie Tuniso tarmę ir prancūzų kalbą.
 
 **Kursas:** 24 pamokos, 6 etapai po 4 pamokas (~2 savaitės etapui), ~370 žodžių. Kiekvienoje pamokoje gyvas dialogas, žodžiai, trumpa pastaba ir gramatikos užduotys.
 
@@ -11,6 +11,8 @@ Lenkų kalbos programėlė pradedantiesiems lietuviams, nuo nulio iki A1 lygio (
 **Pratybos:** pasirinkti vertimą, atpažinti iš klausos, suprasti sakinį iš klausos, gramatikos formos, parašyti lenkiškai, sudėlioti sakinį, įrašyti praleistą žodį, diktantas. Vaidmenų žaidimas: atsakai už vieną dialogo pašnekovą raštu arba balsu (balso atpažinimas pl-PL, kur naršyklė palaiko).
 
 **Kartojimas:** žodžiai, dialogų sakiniai ir gramatikos užduotys (kasdienė užduotis „Gramatika“) kartojami su intervalais (1, 2, 4, 8, 16… dienų). Sakinių kortelės: naujos – diktantas, pažįstamos – parašyk ar pasakyk lenkiškai.
+
+**Papildomai:** skaičių ir kainų diktantas (skiltis „Kartoti“, atsiranda išmokus skaičių pamoką): programėlė pasako skaičių, tu įrašai skaitmenimis. Sunkių žodžių sąrašas: žodžiai, kuriuose suklysta 4 ir daugiau kartų, su sakiniu iš dialogo ir vieta savo užuominai. Testai: `npm test` (Node, be priklausomybių).
 
 **Progresija ir tikslai:**
 - nauja pamoka atsiranda ne dažniau kaip kas 2 dienas ir tik pakartojus šiandienos korteles;

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
-/* Vienos kolonos telefono appsas, apačioje 4 skirtukai: Pamokos / Kartoti / Žodynas / Nustatymai */
+/* Vienos kolonos telefono appsas, apačioje 6 skirtukai: Šiandien / Tikslai / Pamokos / Kartoti / Žodynas / Daugiau */
 :root{
   --bg:#F7F2EF; --surface:#FFFFFF; --line:#E3D8D3; --fg:#22181A; --muted:#6E5F62;
   --accent:#B3263A; --accent-ink:#FFFFFF; --soft:#F8E3E5; --ok:#2E7D4F; --okSoft:#DDF0E4; --bad:#B3402A; --badSoft:#F7E0DA;
@@ -199,7 +199,7 @@ const T=AR?AR_COURSE.text:{
   key:'lenku-kalba-v1',title:'Lenkų kalba',tts:'pl-PL',voiceRe:/^pl/i,inLang:'lenkiškai',
   praise:['Super!','Dobrze!','Świetnie!','Teisingai!'],praiseRv:['Dobrze!','Świetnie!','Teisingai!'],e90:'Świetnie! 🎉',e70:'Dobrze! 👍',rvDone:'Gotowe! ✓',great:'Świetnie!',
   almost:'Beveik! Atkreipk dėmesį į raides su ženkliukais: žodžio lygis kyla tik parašius tiksliai.',almostSent:'Beveik! Palygink raides su ženkliukais ir rašybą.',almostRv:'Atkreipk dėmesį į raides su ženkliukais ir rašybą: lygis kyla tik parašius tiksliai.',
-  noVoice:'Telefone nerastas lenkiškas balsas. Kaip įdiegti, rasi Nustatymuose.',gramTab:'Gramatika',
+  noVoice:'Telefone nerastas lenkiškas balsas. Kaip įdiegti, rasi skiltyje „Daugiau“.',gramTab:'Gramatika',
   finish:'<b>Visi etapai baigti!</b> Tai A1 lygis: gali susikalbėti kasdienėse situacijose. Toliau kartok korteles, žiūrėk Easy Polish vaizdo įrašus su subtitrais ir kalbėk su lenkais.',
   mNames:'Jonas, Tomek…',fNames:'Ola, Ania…',sampleM:'Cześć, mam na imię Jonas.',sampleF:'Cześć, mam na imię Ola.',sample:'Dzień dobry! Jak się masz? Mam na imię Ola.',
   oneVoice:'Telefone yra tik vienas lenkiškas balsas, todėl vyras ir moteris skiriasi tik tonu. Antrą balsą įdiegsi telefono nustatymuose (žr. žemiau).',
@@ -392,7 +392,7 @@ function todayLesson(){const L=stage().lessons.map(lessonById),n=nextNew();
   const need=D.filter(l=>exDays(l.id)<2);return (need.length?need:D).slice().sort((a,b)=>lastEx(a.id).localeCompare(lastEx(b.id)))[0]}
 function stageDone(){return stage().lessons.every(id=>S.done[id])}
 function streakDays(){let n=0;const d=new Date(Date.now()-DAY_START*36e5);if(!(S.daily[dkey(d)]||[]).length)d.setDate(d.getDate()-1);while((S.daily[dkey(d)]||[]).length){n++;d.setDate(d.getDate()-1)}return n}
-function stageHead(){const day=Math.min(14,stageDay());return `<div class="head"><span class="eyebrow">${S.stage+1} etapas iš ${STAGES.length} · ${day}-a diena iš 14</span><h1>${esc(stage().t)}</h1><p class="muted">${esc(stage().focus)}</p></div>`}
+function stageHead(){const day=Math.min(14,stageDay());return `<div class="head"><span class="eyebrow">${S.stage+1} etapas iš ${STAGES.length} · ${day}-a diena · etapas trunka apie 2 savaites</span><h1>${esc(stage().t)}</h1><p class="muted">${esc(stage().focus)}</p></div>`}
 function strip(){let h='<div class="strip" aria-label="Etapo 14 dienų">';for(let i=0;i<14;i++){const d=new Date(S.stageStart+"T12:00:00");d.setDate(d.getDate()+i);const k=dkey(d),n=(S.daily[k]||[]).length;
   h+=`<span class="${n>=3?'on':n?'half':''} ${k===dkey()?'today':''}" title="${k}"></span>`}return h+'</div>'}
 function recs(){const out=[],due=dueCards().length,l=todayLesson(),day=stageDay(),today=dkey(),nb=newBlock(),nn=nextNew();
@@ -994,7 +994,7 @@ function renderDict(){
 /* ===== Nustatymai ===== */
 function renderSettings(){
   const has='speechSynthesis' in window;
-  app.innerHTML=`<div class="head"><h1>Nustatymai</h1></div>
+  app.innerHTML=`<div class="head"><h1>Daugiau</h1></div>
   <div class="card stack"><h2>Kursas</h2><div class="row">${COURSES.map(c=>`<button class="btn small ${c.id===CID?'primary':''}" data-crs="${c.id}">${c.flag} ${esc(c.name)}</button>`).join('')}</div><p class="muted" style="font-size:.92rem">Kiekvieno kurso pažanga saugoma atskirai: perjungus nieko neprarasi.</p></div>
   <div class="card stack"><h2>Balsas</h2>
    ${!has?'<p>Ši naršyklė nemoka skaityti balsu.</p>':PLV.length?`<div><label class="lab" for="vc">Žodžiai ir pratybos</label><select id="vc">${PLV.map(v=>`<option ${v===voiceFor()?'selected':''}>${esc(v.name)}</option>`).join('')}</select></div>
