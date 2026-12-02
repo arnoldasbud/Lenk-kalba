@@ -167,6 +167,7 @@ nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-
 nav.tabs button[aria-selected="true"]{color:var(--accent)}
 nav.tabs .badge{position:absolute;top:5px;left:calc(50% + 6px);background:var(--accent);color:var(--accent-ink);border-radius:999px;font-size:.66rem;padding:0 6px;line-height:16px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;z-index:9;max-width:90vw}
+.df{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-color:var(--accent)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -291,7 +292,7 @@ lessons:[
      ["ana ___ 'aayiz, shukran.","mish","Aš nenoriu, ačiū.",["la'","mafiish"],"neg","أنا مش عايز، شكراً."],
      ["ghaali ___!","awi","Labai brangu!",["bass","a'all"],"adj","غالي أوي!"],
      ["di hadiyya ___. (graži)","hilwa","Tai graži dovana.",["hilw","hilwiin"],"adj","دي هدية حلوة."],
-     ["___ kalaam?","aakhir","Paskutinė kaina?",["awwil","a'all"],"ayiz","آخر كلام؟"]]},
+     ["___ kalaam?","aakhir","Paskutinė kaina?",["awwil","a'all"],"adj","آخر كلام؟"]]},
 
 {id:"a7",t:"Kioske",d:"Ar yra? Nėra. Vanduo, ledai, kremas nuo saulės",
  tip:`<p><b>Fiih</b> = yra, ar yra? <b>Mafiish</b> = nėra. Tai vieni naudingiausių žodžių: <i>fiih mayya?</i> – ar yra vandens? <i>mafiish</i> – nėra.</p>
@@ -607,7 +608,7 @@ text:{key:'arabu-kalba-v1',title:'Arabų kalba (Egiptas)',tts:'ar-EG',voiceRe:/^
 </script>
 <script>
 "use strict";
-const VERSION='1.11.1';   // ⚠️ keičiant – padidinti čia ir version.json
+const VERSION='1.12.0';   // ⚠️ keičiant – padidinti čia ir version.json
 /* ===== Kursas: lenkų (pl) arba egiptiečių arabų (ar). Kiekvieno kurso pažanga – atskirame localStorage rakte ===== */
 const CKEY='kalba-kursas';
 // Pasirinkimas galioja tik šiam atidarymui (sessionStorage): kiekvieną kartą atidarius appsą – lenkų kalba
@@ -628,6 +629,7 @@ const PL_LESSONS=[
  <tr><td><b>ś, si</b></td><td>minkštas š</td><td data-say="siostra">siostra</td></tr>
  <tr><td><b>ć, ci</b></td><td>minkštas č</td><td data-say="ciocia">ciocia</td></tr>
  <tr><td><b>ź, zi</b></td><td>minkštas ž</td><td data-say="zima">zima</td></tr>
+ <tr><td><b>dz</b></td><td>dz (kietas)</td><td data-say="dzwon">dzwon</td></tr>
  <tr><td><b>dź, dzi</b></td><td>minkštas dž</td><td data-say="dziękuję">dziękuję</td></tr>
  <tr><td><b>ń, ni</b></td><td>minkštas n</td><td data-say="nie">nie</td></tr>
  <tr><td><b>ł</b></td><td>kaip angl. <i>w</i></td><td data-say="mały">mały</td></tr>
@@ -685,7 +687,8 @@ const PL_LESSONS=[
 {id:"l6",t:"Parduotuvėje",d:"Maistas, kainos, kur yra",
  tip:`<p>Zlotai keičiasi kaip lietuvių eurai: <i>1 złoty</i>, <i>2–4 złote</i>, <i>5 ir daugiau złotych</i>.</p>
  <p><b>Po lewej</b> = kairėje, <b>po prawej</b> = dešinėje. <b>Obok</b> = šalia (po jo žodis keičiasi kaip kilmininkas: <i>obok mleka</i> = šalia pieno).</p>
- <p><b>Šis, ši, šitas</b>: <i>ten ser</i> (vyr.), <i>ta ryba</i> (mot.), <i>to masło</i> (bevardė giminė).</p>`,
+ <p><b>Šis, ši, šitas</b>: <i>ten ser</i> (vyr.), <i>ta ryba</i> (mot.), <i>to masło</i> (bevardė giminė).</p>
+ <p><b>Atsargiai, netikri draugai:</b> lenkų <i>ten</i> reiškia „šis“, o lietuvių „ten“ lenkiškai yra <i>tam</i>. <i>Sklep</i> – parduotuvė, ne rūsys.</p>`,
  words:[["sklep","parduotuvė"],["chleb","duona"],["ser","sūris"],["masło","sviestas"],["jajka","kiaušiniai"],["jabłko","obuolys"],["ziemniaki","bulvės"],["mięso","mėsa"],["ryba","žuvis"],["gdzie jest...?","kur yra...?"],["ile kosztuje?","kiek kainuoja?"],["drogo","brangu"],["tanio","pigu"],["po lewej","kairėje"],["po prawej","dešinėje"],["obok","šalia"],["ten","šis, tas"]],
  dialog:[["Klientka","Przepraszam, gdzie jest chleb?","Atsiprašau, kur yra duona?"],["Sprzedawca","Tam, po lewej.","Ten, kairėje."],["Klientka","A ser?","O sūris?"],["Sprzedawca","Ser jest obok mleka.","Sūris yra šalia pieno."],["Klientka","Ile kosztuje ten ser?","Kiek kainuoja šis sūris?"],["Sprzedawca","Dziesięć złotych.","Dešimt zlotų."],["Klientka","Trochę drogo. Ale dobrze, poproszę.","Truputį brangu. Bet gerai, prašyčiau."]]},
 
@@ -755,7 +758,7 @@ const PL_LESSONS=[
  tip:`<p><b>Boli mnie</b> + kas (vardininkas): <i>Boli mnie głowa</i> = Man skauda galvą (pažodžiui „skauda mane galva“). Daugiskaita: <i>Bolą mnie nogi</i>.</p>
  <p><i>Czuję się dobrze / źle</i> = Jaučiuosi gerai / blogai. Būdvardis pagal lytį: <i>jestem chory</i> (vyras), <i>jestem chora</i> (moteris).</p>
  <p>Pagalbos numeris Lenkijoje, kaip ir Lietuvoje: <b>112</b>.</p>`,
- words:[["lekarz","gydytojas"],["apteka","vaistinė"],["co się dzieje?","kas atsitiko?"],["źle","blogai"],["czuję się","jaučiuosi"],["boli mnie","man skauda"],["głowa","galva"],["gardło","gerklė"],["brzuch","pilvas"],["ząb","dantis"],["gorączka","karščiavimas"],["grypa","gripas"],["tabletka","tabletė"],["trzy razy dziennie","tris kartus per dieną"],["chory","sergantis (vyr.)"]],
+ words:[["lekarz","gydytojas"],["apteka","vaistinė"],["co się dzieje?","kas vyksta? (kas atsitiko?)"],["źle","blogai"],["czuję się","jaučiuosi"],["boli mnie","man skauda"],["głowa","galva"],["gardło","gerklė"],["brzuch","pilvas"],["ząb","dantis"],["gorączka","karščiavimas"],["grypa","gripas"],["tabletka","tabletė"],["trzy razy dziennie","tris kartus per dieną"],["chory","sergantis (vyr.)"]],
  dialog:[["Lekarz","Dzień dobry. Co się dzieje?","Laba diena. Kas atsitiko?"],["Jonas","Źle się czuję. Boli mnie głowa i gardło.","Blogai jaučiuosi. Skauda galvą ir gerklę."],["Lekarz","Ma pan gorączkę?","Ar karščiuojate?"],["Jonas","Tak, trochę. Od wczoraj.","Taip, truputį. Nuo vakar."],["Lekarz","To grypa. Proszę dużo pić i odpoczywać.","Tai gripas. Gerkite daug ir ilsėkitės."],["Lekarz","I tabletka trzy razy dziennie.","Ir tabletė tris kartus per dieną."],["Jonas","Dziękuję bardzo.","Labai ačiū."]]},
 
 {id:"l19",t:"Vakar: būtasis laikas",d:"Buvau, dariau, mačiau",
@@ -770,7 +773,7 @@ const PL_LESSONS=[
  <p><b>Pada deszcz</b> = lyja, <b>pada śnieg</b> = sninga (pažodžiui „krenta lietus, sniegas“).</p>
  <p>Kada? Metų laikai įnagininku: <i>zimą</i> (žiemą), <i>latem</i> (vasarą), <i>wiosną</i>, <i>jesienią</i>. Po neiginio kilmininkas: <i>nie lubię zimy</i> (nemėgstu žiemos).</p>`,
  words:[["pogoda","oras"],["jaka jest pogoda?","koks oras?"],["ciepło","šilta"],["zimno","šalta"],["gorąco","karšta"],["słońce","saulė"],["pada deszcz","lyja"],["pada śnieg","sninga"],["zima","žiema"],["wiosna","pavasaris"],["lato","vasara"],["jesień","ruduo"],["zimą","žiemą"],["latem","vasarą"],["parasol","skėtis"],["znowu","vėl"]],
- dialog:[["Ania","Jaka jest dzisiaj pogoda?","Koks šiandien oras?"],["Tomek","Zimno i pada deszcz.","Šalta ir lyja."],["Ania","Znowu! Wczoraj też padało.","Vėl! Vakar irgi lijo."],["Tomek","Weź parasol!","Pasiimk skėtį!"],["Ania","A jutro?","O rytoj?"],["Tomek","Jutro będzie ciepło i słońce.","Rytoj bus šilta ir saulėta."],["Ania","Super! Lubię lato, nie lubię zimy.","Super! Mėgstu vasarą, nemėgstu žiemos."]]},
+ dialog:[["Ania","Jaka jest dzisiaj pogoda?","Koks šiandien oras?"],["Tomek","Zimno i pada deszcz.","Šalta ir lyja."],["Ania","Znowu! Wczoraj też padało.","Vėl! Vakar irgi lijo."],["Tomek","Weź parasol!","Pasiimk skėtį!"],["Ania","A jutro?","O rytoj?"],["Tomek","Jutro będzie ciepło. Będzie słońce!","Rytoj bus šilta. Švies saulė!"],["Ania","Super! Lubię lato, nie lubię zimy.","Super! Mėgstu vasarą, nemėgstu žiemos."]]},
 
 {id:"l21",t:"Drabužiai ir apsipirkimas",d:"Ieškau, pasimatuoti, per didelis",
  tip:`<p><b>Szukam</b> (ieškau) + kilmininkas, kaip lietuviškai: <i>szukam kurtki</i> (ieškau striukės).</p>
@@ -784,7 +787,7 @@ const PL_LESSONS=[
  <p>Kur? <b>w / na</b> + vietininkas: <i>w pokoju</i> (kambaryje), <i>w łazience</i> (vonioje), <i>na drugim piętrze</i> (antrame aukšte).</p>
  <p><i>Czy jest…?</i> = Ar yra…? Neigiamas atsakymas <b>nie ma</b> + kilmininkas: <i>Nie ma ręcznika</i> = Nėra rankšluosčio.</p>`,
  words:[["hotel","viešbutis"],["recepcja","registratūra"],["pokój","kambarys"],["klucz","raktas"],["rezerwacja","rezervacija"],["na nazwisko","... pavarde"],["noc","naktis"],["śniadanie","pusryčiai"],["piętro","aukštas"],["winda","liftas"],["łazienka","vonios kambarys"],["ręcznik","rankšluostis"],["nie ma","nėra"],["od ... do ...","nuo ... iki ..."],["hasło","slaptažodis"]],
- dialog:[["Recepcjonistka","Dobry wieczór. W czym mogę pomóc?","Labas vakaras. Kuo galiu padėti?"],["Jonas","Dobry wieczór. Mam rezerwację na nazwisko Kazlauskas.","Labas vakaras. Turiu rezervaciją Kazlausko pavarde."],["Recepcjonistka","Tak, pokój na dwie noce. Proszę, klucz.","Taip, kambarys dviem naktims. Prašom, raktas."],["Jonas","Na którym piętrze?","Kuriame aukšte?"],["Recepcjonistka","Na trzecim. Winda jest po prawej.","Trečiame. Liftas dešinėje."],["Jonas","O której jest śniadanie?","Kelintą pusryčiai?"],["Recepcjonistka","Od siódmej do dziesiątej.","Nuo septintos iki dešimtos."],["Jonas","A jakie jest hasło do wifi?","O koks wifi slaptažodis?"]]},
+ dialog:[["Recepcjonistka","Dobry wieczór. W czym mogę pomóc?","Labas vakaras. Kuo galiu padėti?"],["Jonas","Dobry wieczór. Mam rezerwację na nazwisko Kazlauskas.","Labas vakaras. Turiu rezervaciją Kazlausko pavarde."],["Recepcjonistka","Tak, pokój na dwie noce. Proszę, klucz.","Taip, kambarys dviem naktims. Prašom, raktas."],["Jonas","Na którym piętrze?","Kuriame aukšte?"],["Recepcjonistka","Na trzecim. Winda jest po prawej.","Trečiame. Liftas dešinėje."],["Jonas","O której jest śniadanie?","Kelintą pusryčiai?"],["Recepcjonistka","Od siódmej do dziesiątej.","Nuo septintos iki dešimtos."],["Jonas","A jakie jest hasło do wifi?","O koks wifi slaptažodis?"],["Recepcjonistka","Hasło jest na karcie.","Slaptažodis yra ant kortelės."]]},
 
 {id:"l23",t:"Savaitgalis",d:"Nuėjau, nuvažiavau, susitikau",
  tip:`<p>Lenkų veiksmažodžiai turi poras, kaip lietuvių <i>daryti – padaryti</i>: <i>robić – zrobić</i>, <i>jechać – pojechać</i>. Baigtam veiksmui praeityje dažniausiai naudojamas veiksmažodis su priešdėliu.</p>
@@ -798,7 +801,7 @@ const PL_LESSONS=[
  <p class="conj"><b>być</b> ateityje: będę, będziesz, będzie, będziemy, będziecie, będą</p>
  <p>Baigtam veiksmui ateityje – priešdėlinis veiksmažodis esamojo laiko forma, kaip lietuvių „padarysiu“: <i>zrobię</i> (padarysiu), <i>kupię</i> (nupirksiu), <i>pojadę</i> (nuvažiuosiu), <i>zadzwonię</i> (paskambinsiu).</p>`,
  words:[["będę","būsiu"],["będziesz","būsi"],["będzie","bus"],["będziemy","būsime"],["wakacje","atostogos"],["plan","planas"],["miesiąc","mėnuo"],["morze","jūra"],["nad morze","prie jūros (kryptis)"],["pojadę","nuvažiuosiu"],["w przyszłym tygodniu","kitą savaitę"],["za rok","po metų"],["na pewno","tikrai"],["chyba","turbūt"],["zobaczymy","pamatysim"],["nauczyć się","išmokti"]],
- dialog:[["Ola","Jakie masz plany na wakacje?","Kokie tavo atostogų planai?"],["Jonas","Będę w Polsce cały miesiąc!","Visą mėnesį būsiu Lenkijoje!"],["Ola","Super! Co będziesz robić?","Super! Ką veiksi?"],["Jonas","Pojadę do Krakowa i nad morze.","Nuvažiuosiu į Krakovą ir prie jūros."],["Ola","A będziesz mówić po polsku?","O kalbėsi lenkiškai?"],["Jonas","Na pewno! Chcę się dobrze nauczyć.","Tikrai! Noriu gerai išmokti."],["Ola","Brawo! Zadzwoń, jak wrócisz.","Šaunuolis! Paskambink, kai grįši."]]}
+ dialog:[["Ola","Jakie masz plany na wakacje?","Kokie tavo atostogų planai?"],["Jonas","Będę w Polsce cały miesiąc!","Visą mėnesį būsiu Lenkijoje!"],["Ola","Super! Co będziesz robić?","Super! Ką veiksi?"],["Jonas","Pojadę do Krakowa i nad morze.","Nuvažiuosiu į Krakovą ir prie jūros."],["Ola","A będziesz mówić po polsku?","O kalbėsi lenkiškai?"],["Jonas","Na pewno! Chcę się dobrze nauczyć polskiego.","Tikrai! Noriu gerai išmokti lenkų kalbą."],["Ola","Brawo! Zadzwoń, jak wrócisz.","Šaunuolis! Paskambink, kai grįši."]]}
 ];
 
 /* ===== Aktyvaus kurso duomenys ir tekstai ===== */
@@ -806,7 +809,7 @@ const LESSONS=AR?AR_COURSE.lessons:PL_LESSONS;
 const T=AR?AR_COURSE.text:{
   key:'lenku-kalba-v1',title:'Lenkų kalba',tts:'pl-PL',voiceRe:/^pl/i,inLang:'lenkiškai',
   praise:['Super!','Dobrze!','Świetnie!','Teisingai!'],praiseRv:['Dobrze!','Świetnie!','Teisingai!'],e90:'Świetnie! 🎉',e70:'Dobrze! 👍',rvDone:'Gotowe! ✓',great:'Świetnie!',
-  almost:'Beveik! Atkreipk dėmesį į raides su ženkliukais.',almostSent:'Beveik! Palygink raides su ženkliukais ir rašybą.',almostRv:'Atkreipk dėmesį į raides su ženkliukais ir rašybą.',
+  almost:'Beveik! Atkreipk dėmesį į raides su ženkliukais: žodžio lygis kyla tik parašius tiksliai.',almostSent:'Beveik! Palygink raides su ženkliukais ir rašybą.',almostRv:'Atkreipk dėmesį į raides su ženkliukais ir rašybą: lygis kyla tik parašius tiksliai.',
   noVoice:'Telefone nerastas lenkiškas balsas. Kaip įdiegti, rasi Nustatymuose.',gramTab:'Gramatika',
   finish:'<b>Visi etapai baigti!</b> Tai A1 lygis: gali susikalbėti kasdienėse situacijose. Toliau kartok korteles, žiūrėk Easy Polish vaizdo įrašus su subtitrais ir kalbėk su lenkais.',
   mNames:'Jonas, Tomek…',fNames:'Ola, Ania…',sampleM:'Cześć, mam na imię Jonas.',sampleF:'Cześć, mam na imię Ola.',sample:'Dzień dobry! Jak się masz? Mam na imię Ola.',
@@ -824,7 +827,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0];
 const DAY=864e5;
-const today=()=>new Date().toISOString().slice(0,10);
 const PLMAP={'ą':'a','ć':'c','ę':'e','ł':'l','ń':'n','ó':'o','ś':'s','ź':'z','ż':'z'};
 const PUNCT=AR?/[.,!?;:…"„”“()\[\]«»—–؟،]/g:/[.,!?;:…"„”“'()\[\]«»—–]/g; // arabų transliteracijoje apostrofas – garsas (ع, ء)
 const norm=s=>String(s).toLowerCase().replace(PUNCT,' ').replace(/\s+-\s+|\s-|-\s/g,' ').replace(/\s+/g,' ').trim();
@@ -841,6 +843,12 @@ function arOf(s){if(!AR)return '';if(!ARM){ARM=new Map();const put=(k,v)=>{if(v&
 function tw(s){const a=arOf(s);return a?`<span class="ar" lang="ar">${esc(a)}</span><span class="tr">${esc(s)}</span>`:esc(s)}
 /* Arabiško teksto palyginimas (balso atpažinimui): be balsių ženklų, vienodos alifo, ja ir ta marbuta formos */
 const normAr=s=>String(s).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0600-\u06FF ]/g,' ').replace(/[؟،]/g,' ').replace(/\s+/g,' ').trim();
+/* Kur suklysta: teisingame atsakyme pabraukiam žodžio dalį, kuri skiriasi nuo įrašytos */
+function diffHtml(v,t){const A=String(v).trim().split(/\s+/),B=String(t).split(' ');if(A.length!==B.length)return esc(t);
+  return B.map((y,i)=>{const x=A[i];if(norm(x)===norm(y))return esc(y);const a=x.toLowerCase(),b=y.toLowerCase();let p=0,q=0;
+    while(p<a.length&&p<b.length&&a[p]===b[p])p++;while(q<a.length-p&&q<b.length-p&&a[a.length-1-q]===b[b.length-1-q])q++;
+    if(p>=y.length-q){if(p>0)p--;else q=Math.max(0,q-1)}
+    return esc(y.slice(0,p))+'<u class="df">'+esc(y.slice(p,y.length-q))+'</u>'+esc(y.slice(y.length-q))}).join(' ')}
 const SAY_ICON='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" style="stroke:var(--accent)"/></svg>';
 const sayBtn=(t,cls='')=>`<button class="say ${cls}" data-say="${esc(t)}" aria-label="Klausyti">${SAY_ICON}</button>`;
 function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2200)}
@@ -851,12 +859,12 @@ const fresh=()=>({cards:{},done:{},custom:[],rate:.9,voice:'',theme:'auto',hideL
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw));
   else{const o=JSON.parse(localStorage.getItem(AR?'lenku-kalba-v1':'arabu-kalba-v1')||'null');if(o){S.theme=o.theme||'auto';S.rate=o.rate||S.rate}}}catch(e){} // naujas kursas perima išvaizdą ir greitį
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}updBadge()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!save.warned){save.warned=1;toast('Nepavyko išsaugoti pažangos: naršyklės saugykla pilna arba išjungta')}}updBadge()}
 function applyTheme(){if(S.theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=S.theme}
 applyTheme();
 if(!S.stageStart){const d=new Date();S.stageStart=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function markDay(n){const d=today();S.xp[d]=(S.xp[d]||0)+n;if(S.streak.last!==d){const y=new Date(Date.now()-DAY).toISOString().slice(0,10);S.streak.n=S.streak.last===y?S.streak.n+1:1;S.streak.last=d}save()}
-function streakNow(){return streakDays();const d=today(),y=new Date(Date.now()-DAY).toISOString().slice(0,10);return (S.streak.last===d||S.streak.last===y)?S.streak.n:0}
+function markDay(n){const d=dkey();S.xp[d]=(S.xp[d]||0)+n;save()}
+function streakNow(){return streakDays()}
 
 /* ===== Pamokos + savi žodžiai ===== */
 function customLesson(){if(!S.custom.length)return null;return {id:'custom',t:'Mano žodžiai',d:'Tavo pridėti žodžiai',tip:'',words:S.custom,dialog:[]}}
@@ -917,6 +925,7 @@ function migrate(){const now=Date.now();
     const first=ORDER.find(id=>!S.done[id]),ns=first?lessonStage(first):STAGES.length-1;
     if(ns!==S.stage){S.stage=ns;S.stageStart=dkey()}S.sg={};S.test=S.test||{};S.gram=S.gram||{};S.sched=3}
   if(S.sched<4){S.gstep=S.gstep||{};for(const s of GSTEPS)if((S.gram[s.topic]||0)>=80&&stepReady(s))S.gstep[s.id]=Math.max(S.gstep[s.id]||0,S.gram[s.topic]);S.sched=4} // 1.11: išmokta tema – išmokti jos atsivėrę žingsniai
+  if(S.sched<5){if(AR)for(const s of GSTEPS)if(s.it.every(x=>(S.gq[gKey(x)]||{}).b>=1))S.gstep[s.id]=Math.max(S.gstep[s.id]||0,80);S.sched=5} // 1.12: arabų kurso žingsniai sugrupuoti iš naujo – įveiktas tas, kurio visos užduotys jau atsakytos
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function dueCards(){const now=Date.now();return Object.entries(S.cards).filter(([k,c])=>c.due<=now&&wordInfo(k)).sort((a,b)=>a[1].due-b[1].due).map(([k])=>k)}
 function wordInfo(pl){const I=index();return I.words.get(pl)||I.sent.get(pl)}
@@ -930,6 +939,9 @@ if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=()=
 /* Pašnekovų lytis dialoguose: m – vyras, f – moteris */
 const PL_SPK={Ania:'f',Ola:'f',Klientka:'f',Pani:'f',B:'f',Tomek:'m',Jonas:'m',Kelner:'m',Klient:'m',Sprzedawca:'m',Turysta:'m',A:'m',Kasjerka:'f',Lekarz:'m',Recepcjonistka:'f',Sprzedawczyni:'f'};
 const SPK=AR?AR_COURSE.spk:PL_SPK;
+/* Lenkiški vaidmenų pavadinimai rodomi su vertimu */
+const PL_ROLE={Kelner:'padavėjas',Klient:'klientas',Klientka:'klientė',Sprzedawca:'pardavėjas',Sprzedawczyni:'pardavėja',Kasjerka:'kasininkė',Lekarz:'gydytojas',Recepcjonistka:'registratorė',Turysta:'turistas',Pani:'ponia'};
+const who=n=>esc(n)+(!AR&&PL_ROLE[n]?` <span style="font-weight:400;opacity:.8;text-transform:none">(${PL_ROLE[n]})</span>`:'');
 const FEM=/zosia|ewa|paulina|agnieszka|maja|anna|kasia|joanna|marta|ola|salma|zariyah|amany|laila|layla|mariam|hoda|mona|female|kobieta|women|woman/i, MAS=/krzysztof|jacek|adam|marek|jan\b|piotr|shakir|hamed|maged|majed|tarik|naayf|male|mężczyzna|\bman\b/i;
 function guessG(v){return FEM.test(v.name)&&!/\bmale/i.test(v.name.replace(/female/i,''))?'f':MAS.test(v.name)?'m':''}
 function voiceFor(g){if(!PLV.length)return null;
@@ -1097,7 +1109,7 @@ const PL_GSTEPS=[
  it:[["Poproszę ___.","kawę","kawa → Prašyčiau kavos.",["kawa","kawie"]],["Poproszę ___.","herbatę","herbata → Prašyčiau arbatos.",["herbata","herbacie"]],["Poproszę ___.","wodę","woda → Prašyčiau vandens.",["woda","wodzie"]],["Poproszę ___ z mlekiem.","kawę","kawa → Prašyčiau kavos su pienu.",["kawa","kawą"]],["Poproszę ___ i ciastko.","herbatę","herbata → Prašyčiau arbatos ir pyragaičio.",["herbata","herbatą"]]]},
 {id:"bier2",topic:"bier",from:"l5",t:"Ką? Daiktai vyr. ir bev. giminės nekinta",
  r:`<p>Vyriškosios giminės <b>daiktai</b> ir bevardė giminė galininke <b>nesikeičia</b>:</p><p><i>sok → Poproszę sok.</i> <i>ciastko → Poproszę ciastko.</i> <i>piwo → Poproszę piwo.</i></p><p>Keičiasi tik <b>-a</b> žodžiai (kawę).</p>`,
- it:[["Poproszę ___.","sok","sok → Prašyčiau sulčių.",["soka","sokiem"]],["Poproszę ___.","ciastko","ciastko → Prašyčiau pyragaičio.",["ciastkę","ciastkiem"]],["Poproszę ___.","piwo","piwo → Prašyčiau alaus.",["piwę","piwem"]],["Poproszę ___.","rachunek","rachunek → Prašyčiau sąskaitos.",["rachunka","rachunku"]],["Poproszę ___.","kawę","kawa → Prašyčiau kavos.",["kawa","kawie"]]]},
+ it:[["Poproszę ___.","sok","sok → Prašyčiau sulčių.",["soka","sokiem"]],["Poproszę ___.","ciastko","ciastko → Prašyčiau pyragaičio.",["ciastkę","ciastkiem"]],["Poproszę ___.","piwo","piwo → Prašyčiau alaus.",["piwę","piwem"]],["Poproszę ___.","rachunek","rachunek → Prašyčiau sąskaitos.",["rachunka","rachunku"]],["Poproszę ___ i sok.","kawę","kawa → Prašyčiau kavos ir sulčių.",["kawa","kawie"]]]},
 {id:"bier3",topic:"bier",from:"l8",t:"Ką? Gyvi vyriškosios: brat → brata",
  r:`<p>Vyriškosios giminės <b>gyvi</b> (žmonės, gyvūnai) galininke gauna <b>-a</b>:</p><p><i>brat → Mam brata.</i> <i>syn → Mam syna.</i> <i>pies → Mam psa.</i></p><p>Moteriškieji – kaip žinai: <i>siostra → siostrę</i>.</p>`,
  it:[["Mam ___.","brata","brat → Turiu brolį.",["brat","bratem"]],["Mam ___.","psa","pies → Turiu šunį.",["pies","psem"]],["Mam ___ i córkę.","syna","syn → Turiu sūnų ir dukrą.",["syn","synem"]],["Mam ___.","siostrę","siostra → Turiu seserį.",["siostra","siostry"]],["Masz ___?","brata","brat → Ar turi brolį?",["brat","bratem"]],["Mam syna i ___.","córkę","córka → Turiu sūnų ir dukrą.",["córka","córki"]]]},
@@ -1159,11 +1171,11 @@ const PL_GSTEPS=[
  it:[["Jest ___.","ósma","8:00 → Aštunta valanda.",["ósmej","osiem"]],["Pociąg jest o ___.","dziewiątej","9:00 → Traukinys devintą.",["dziewiąta","dziewięć"]],["Kino jest o ___.","siódmej","7:00 → Kinas septintą.",["siódma","siedem"]],["Jest wpół do ___.","dziewiątej","8:30 → Pusė devynių.",["ósmej","dziewiąta"]],["Autobus jest ___ pięć minut.","za","Autobusas po penkių minučių.",["po","o"]],["Autobus jest o ___.","ósmej","8:00 → Autobusas aštuntą.",["ósma","osiem"]]]},
 {id:"kiedy3",topic:"kiedy",from:"l22",t:"Nuo … iki: od … do",
  r:`<p><b>od</b> … <b>do</b> = nuo … iki, po jų – kilmininkas: <i>od siódmej do dziesiątej</i>, <i>od poniedziałku do piątku</i>.</p>`,
- it:[["Śniadanie jest od siódmej ___ dziesiątej.","do","Pusryčiai nuo septintos iki dešimtos.",["od","o"]],["Pracuję ___ ósmej do szesnastej.","od","Dirbu nuo aštuntos iki šešioliktos.",["do","o"]],["Pracuję od ___ do piątku.","poniedziałku","poniedziałek → Dirbu nuo pirmadienio iki penktadienio.",["poniedziałek","poniedziałkiem"]],["Pokój na dwie ___.","noce","noc → Kambarys dviem naktims.",["noc","nocy"]]]},
+ it:[["Śniadanie jest od siódmej ___ dziesiątej.","do","Pusryčiai nuo septintos iki dešimtos.",["od","o"]],["Pracuję ___ ósmej do szesnastej.","od","Dirbu nuo aštuntos iki šešioliktos.",["do","o"]],["Pracuję od ___ do piątku.","poniedziałku","poniedziałek → Dirbu nuo pirmadienio iki penktadienio.",["poniedziałek","poniedziałkiem"]],["Śniadanie jest ___ siódmej do dziesiątej.","od","Pusryčiai nuo septintos iki dešimtos.",["do","o"]],["Pracuję od poniedziałku do ___.","piątku","piątek → Dirbu nuo pirmadienio iki penktadienio.",["piątek","piątkiem"]],["Kino jest od siódmej do ___.","dziewiątej","9:00 → Kinas nuo septintos iki devintos.",["dziewiąta","dziewięć"]]]},
 
 {id:"ruch1",topic:"ruch",from:"l7",t:"Į kairę ar kairėje",
  r:`<p><b>w lewo / w prawo</b> – į kairę / į dešinę (kryptis).<br><b>po lewej / po prawej</b> – kairėje / dešinėje (vieta).</p>`,
- it:[["Prosto, potem ___ lewo.","w","Tiesiai, paskui į kairę.",["po","na"]],["Kiosk jest ___ prawej.","po","Kioskas dešinėje.",["w","na"]],["Proszę iść ___ prawo.","w","Eikite į dešinę.",["po","na"]],["Przystanek jest ___ lewej.","po","Stotelė kairėje.",["w","na"]],["Dziękuję! – Nie ma za ___.","co","Ačiū! – Nėra už ką.",["to","nic"]]]},
+ it:[["Prosto, potem ___ lewo.","w","Tiesiai, paskui į kairę.",["po","na"]],["Kiosk jest ___ prawej.","po","Kioskas dešinėje.",["w","na"]],["Proszę iść ___ prawo.","w","Eikite į dešinę.",["po","na"]],["Przystanek jest ___ lewej.","po","Stotelė kairėje.",["w","na"]],["Dworzec jest ___ prawej.","po","Stotis dešinėje.",["w","na"]]]},
 {id:"ruch2",topic:"ruch",from:"l16",t:"Eiti ar važiuoti: idę, jadę",
  r:`<p><b>iść</b> – eiti pėsčiomis: idę, idziesz, idzie, idziemy, idą.<br><b>jechać</b> – važiuoti: jadę, jedziesz, jedzie, jedziemy, jadą.</p><p>Lietuviškai „einu į darbą“ sakome net važiuodami, o lenkiškai renkamės pagal tai, kaip judame.</p>`,
  it:[["Ja ___ do pracy pieszo.","idę","iść → Einu į darbą pėsčiomis.",["jadę","idzie"]],["Jutro ___ do Krakowa pociągiem.","jadę","jechać → (aš) Rytoj važiuoju į Krakovą traukiniu.",["idę","jedzie"]],["Dokąd ___?","idziesz","iść → (tu, pėsčiomis) Kur eini?",["idę","jedzie"]],["Ola ___ do Warszawy samochodem.","jedzie","jechać → Ola važiuoja į Varšuvą automobiliu.",["idzie","jadę"]],["___ do kina?","Idziemy","iść → (mes, pėsčiomis) Einam į kiną?",["Jedziemy","Idę"]],["Oni ___ autobusem.","jadą","jechać → Jie važiuoja autobusu.",["idą","jedzie"]]]},
@@ -1189,7 +1201,7 @@ const PL_GSTEPS=[
  it:[["Jutro ___ w pracy.","będę","(aš) Rytoj būsiu darbe.",["będzie","byłem"]],["Co ___ robić w sobotę?","będziesz","(tu) Ką veiksi šeštadienį?",["będę","będzie"]],["Jutro Ola ___ w domu.","będzie","Rytoj Ola bus namie.",["będę","była"]],["Wczoraj byłem w domu, a jutro ___ w biurze.","będę","Vakar buvau namie, o rytoj būsiu biure.",["byłem","jestem"]],["W sobotę ___ pracować.","będę","(aš) Šeštadienį dirbsiu.",["będzie","byłem"]],["Jutro ___ ciepło.","będzie","Rytoj bus šilta.",["było","jest"]]]},
 {id:"przysz2",topic:"przysz",from:"l24",t:"Padarysiu: zrobię, kupię, pojadę",
  r:`<p>Baigtam veiksmui ateityje – priešdėlinis veiksmažodis esamojo laiko forma, kaip lietuvių „padarysiu“: <i>zrobię, kupię, pojadę, zadzwonię</i>.</p><p>Palygink: <i>robię</i> (darau) – <i>zrobię</i> (padarysiu) – <i>zrobiłem</i> (padariau).</p>`,
- it:[["Jutro ___ do ciebie.","zadzwonię","(aš) Rytoj tau paskambinsiu.",["dzwonię","zadzwoniłem"]],["Latem ___ nad morze.","pojadę","(aš) Vasarą nuvažiuosiu prie jūros.",["jadę","pojechałem"]],["Jutro ___ bilet.","kupię","(aš) Rytoj nupirksiu bilietą.",["kupiłem","kupować"]],["Wieczorem ___ kolację.","zrobię","(aš) Vakare pagaminsiu vakarienę.",["robię","zrobiłem"]]]}
+ it:[["Jutro ___ do ciebie.","zadzwonię","(aš) Rytoj tau paskambinsiu.",["dzwonię","zadzwoniłem"]],["Latem ___ nad morze.","pojadę","(aš) Vasarą nuvažiuosiu prie jūros.",["jadę","pojechałem"]],["Jutro ___ bilet.","kupię","(aš) Rytoj nupirksiu bilietą.",["kupiłem","kupować"]],["Wieczorem ___ kolację.","zrobię","(aš) Vakare pagaminsiu vakarienę.",["robię","zrobiłem"]],["Jutro ___ do Krakowa.","pojadę","(aš) Rytoj nuvažiuosiu į Krakovą.",["jadę","pojechałem"]],["W sobotę ___ nowy telewizor.","kupię","(aš) Šeštadienį nupirksiu naują televizorių.",["kupiłem","kupić"]]]}
 ];
 const PL_STAGES=[
 {t:"Garsai ir pirmi žodžiai",focus:"Skaitome lenkiškai, pasisveikiname, prisistatome ir klausiame.",lessons:["l1","l2","l3","l11"],
@@ -1212,10 +1224,14 @@ const PL_STAGES=[
  speak:["Apibūdink, ką šiandien vilki: spalvos ir drabužiai.","Užsiregistruok viešbutyje: Mam rezerwację na nazwisko…","Papasakok savo savaitgalį: Pojechałem/Pojechałam…, Spotkałem/Spotkałam…","Papasakok, ką veiksi kitą savaitę: Będę…, Pojadę…"]}
 ];
 const GRAMMAR=AR?AR_COURSE.grammar:PL_GRAMMAR, STAGES=AR?AR_COURSE.stages:PL_STAGES;
-/* Arabų kurse žingsniai sudaromi automatiškai: tema × pamoka, kurioje jos užduotys */
-function autoSteps(){const out=[];for(const g of GRAMMAR){const A=[];const add=(from,it)=>{if(it.length)A.push({id:g.id+'_'+(A.length+1),topic:g.id,from,r:'',it,opt:g.opt})};
-    add(g.from,(g.items||[]).slice());for(const l of LESSONS)add(l.id,(l.gr||[]).filter(x=>x[4]===g.id));
-    A.forEach((s,i)=>s.t=g.t+(A.length>1?` · ${i+1} dalis`:''));out.push(...A)}return out}
+/* Arabų kurse žingsniai sudaromi automatiškai iš pamokų užduočių pagal temą */
+function autoSteps(){const out=[];for(const g of GRAMMAR){const P=[];if((g.items||[]).length)P.push({from:g.from,it:g.items.slice()});
+    for(const l of LESSONS){const it=(l.gr||[]).filter(x=>x[4]===g.id);if(it.length)P.push({from:l.id,it})}
+    /* Gretimų pamokų užduotis jungiam, kol žingsnyje bus bent 3 (žingsnis su 1–2 užduotimis nieko neišmoko).
+       Žingsnis atsiveria su pirmąja grupės pamoka; likutis pridedamas prie paskutinio žingsnio */
+    const A=[];let cur=null;for(const p of P){if(!cur)cur={from:p.from,it:[]};cur.it.push(...p.it);if(cur.it.length>=3){A.push(cur);cur=null}}
+    if(cur){if(A.length)A[A.length-1].it.push(...cur.it);else A.push(cur)}
+    A.forEach((x,k)=>out.push({id:g.id+'-'+(k+1),topic:g.id,from:x.from,r:'',it:x.it,opt:g.opt,t:g.t+(A.length>1?` · ${k+1} dalis`:'')}))}return out}
 const GSTEPS=AR?autoSteps():PL_GSTEPS;
 GSTEPS.forEach(s=>s.it.forEach(x=>x[4]=s.id)); // x[4] – žingsnio id
 for(const g of GRAMMAR){const f=GSTEPS.filter(s=>s.topic===g.id).sort((a,b)=>ORDER.indexOf(a.from)-ORDER.indexOf(b.from))[0];if(f)g.from=f.from}
@@ -1223,10 +1239,11 @@ const TASKS=[
  {id:"rv",n:"Kartok",m:5,h:"Visų ankstesnių pamokų žodžiai ir sakiniai. Pirmiausia kartojimas, tada nauja medžiaga."},
  {id:"gr",n:"Gramatika",m:5,h:"Naujas žingsnis – viena taisyklė: atpažink, pasirink, parašyk pats. Išmokti žingsniai grįžta su intervalais, kaip žodžiai."},
  {id:"dlg",n:"Dialogas",m:4,h:"Paklausyk viso dialogo, tada šešėliuok: po sakinį garsiai kartu. Paskui vaidmenų žaidimas: atsakai už vieną pašnekovą."},
- {id:"ex",n:"Pratybos",m:10,h:"Žodžiai, gramatika, klausymas ir diktantas. Pamoka išmokta nuo 70% iš pirmo karto."},
+ {id:"ex",n:"Pratybos",m:10,h:"Žodžiai, gramatika, klausymas ir diktantas. Pamoka išmokta nuo 80% iš pirmo karto."},
  {id:"speak",n:"Kalbėk garsiai",m:3,h:""}
 ];
-function dkey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+/* Mokymosi diena prasideda DAY_START valandą (kaip ir kortelių terminai), todėl po vidurnakčio dar tęsiasi vakarykštė */
+function dkey(d){d=d||new Date(Date.now()-DAY_START*36e5);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function dBetween(a,b){const pa=a.split("-").map(Number),pb=b.split("-").map(Number);return Math.round((Date.UTC(pb[0],pb[1]-1,pb[2])-Date.UTC(pa[0],pa[1]-1,pa[2]))/DAY)}
 function doneT(){return S.daily[dkey()]||[]}
 function markT(id,on=true){const k=dkey(),a=new Set(S.daily[k]||[]);on?a.add(id):a.delete(id);S.daily[k]=[...a];save()}
@@ -1247,7 +1264,7 @@ function todayLesson(){const L=stage().lessons.map(lessonById),n=nextNew();
   const D=L.filter(l=>S.done[l.id]);if(!D.length)return n;
   const need=D.filter(l=>exDays(l.id)<2);return (need.length?need:D).slice().sort((a,b)=>lastEx(a.id).localeCompare(lastEx(b.id)))[0]}
 function stageDone(){return stage().lessons.every(id=>S.done[id])}
-function streakDays(){let n=0;const d=new Date();if(!(S.daily[dkey(d)]||[]).length)d.setDate(d.getDate()-1);while((S.daily[dkey(d)]||[]).length){n++;d.setDate(d.getDate()-1)}return n}
+function streakDays(){let n=0;const d=new Date(Date.now()-DAY_START*36e5);if(!(S.daily[dkey(d)]||[]).length)d.setDate(d.getDate()-1);while((S.daily[dkey(d)]||[]).length){n++;d.setDate(d.getDate()-1)}return n}
 function stageHead(){const day=Math.min(14,stageDay());return `<div class="head"><span class="eyebrow">${S.stage+1} etapas iš ${STAGES.length} · ${day}-a diena iš 14</span><h1>${esc(stage().t)}</h1><p class="muted">${esc(stage().focus)}</p></div>`}
 function strip(){let h='<div class="strip" aria-label="Etapo 14 dienų">';for(let i=0;i<14;i++){const d=new Date(S.stageStart+"T12:00:00");d.setDate(d.getDate()+i);const k=dkey(d),n=(S.daily[k]||[]).length;
   h+=`<span class="${n>=3?'on':n?'half':''} ${k===dkey()?'today':''}" title="${k}"></span>`}return h+'</div>'}
@@ -1266,10 +1283,11 @@ function recs(){const out=[],due=dueCards().length,l=todayLesson(),day=stageDay(
   {const G=goalsOf(S.stage);if(G.every(g=>g.ok||!g.auto)&&G.some(g=>!g.ok))out.push(["Tikslai","Appso vertinami tikslai pasiekti. Liko kalbėjimo tikslai: pasakyk garsiai ir pažymėk skiltyje „Tikslai“."]);else if(G.every(g=>g.ok))out.push(["Tikslai","Visi etapo tikslai pasiekti! Skiltyje „Tikslai“ gali pereiti į kitą etapą."])}
   if(day>14&&!stageDone())out.push(["Tempas",`Etapas trunka jau ${day-1} d. Tai normalu: tvirtas pagrindas vėliau sutaupo laiko.`]);
   if(!PLV.length&&'speechSynthesis' in window)out.push(["Balsas",T.noVoice]);
+  if(Object.keys(S.cards).length>=30&&(!S.backup||dBetween(S.backup,today)>=7))out.push(["Kopija","Pažanga saugoma tik šiame telefone. Kartą per savaitę pasidaryk kopiją: Daugiau → Pažanga → Atsisiųsti kopiją."]);
   return out}
 function taskState(t){const dn=doneT();if(dn.includes(t.id))return true;if(t.id==='gr'&&(nextStep()||!gramPool().length))return false;if(t.id==='gr'&&!gramDue().length&&Object.keys(S.gq).length)return true;if(t.id==='rv'&&!dueCards().length){const st=new Date();st.setHours(0,0,0,0);if(Object.values(S.cards).some(c=>(c.t||0)<st.getTime()))return true}return false}
 /* ===== Tikslai: žodžius, pratybas, gramatiką ir testą vertina appsas, kalbėjimą garsiai pažymi pats ===== */
-const KNOWN_BOX=3; // žodis išmoktas, kai atsakytas teisingai su vis ilgesne pertrauka (po 1 ir 2 dienų)
+const KNOWN_BOX=4; // žodis išmoktas, kai atsakytas teisingai su vis ilgesne pertrauka (po 1, 2 ir 4 dienų)
 /* Vienodas žodžio statusas visur (tikslai, kartojimas, žodynas): moku – nuo KNOWN_BOX lygio */
 function wLvl(pl){const c=S.cards[pl];return !c?-1:c.b>=KNOWN_BOX?2:c.b>=1?1:0}
 const LVL_NAME={'-1':'dar nepradėtas',0:'naujas / sunkus',1:'mokausi',2:'moku'};
@@ -1323,7 +1341,7 @@ function renderToday(){
 let confirmNext=false;
 function renderGoals(){
   const G=goalsOf(S.stage),all=G.every(g=>g.ok),last=S.stage===STAGES.length-1,day=stageDay();
-  let h=`<div class="head"><span class="eyebrow">${S.stage+1} etapo tikslai</span><h1>Ką turiu mokėti</h1><p class="muted">Į kitą etapą pereini, kai pasieki visus tikslus. Žodį „moku“, kai kartojime jį teisingai atsakai kelis kartus su vis ilgesne pertrauka (po 1 ir po 2 dienų). Pasirinkimo užduotys žodį tik supažindina, todėl per vieną dieną žodžių „prisirinkti“ nepavyks. Etapo teste yra ir ankstesnių etapų žodžių, kad sena medžiaga nepasimirštų.</p></div>
+  let h=`<div class="head"><span class="eyebrow">${S.stage+1} etapo tikslai</span><h1>Ką turiu mokėti</h1><p class="muted">Į kitą etapą pereini, kai pasieki visus tikslus. Žodį „moku“, kai kartojime jį teisingai atsakai kelis kartus su vis ilgesne pertrauka (po 1, 2 ir 4 dienų). Pasirinkimo užduotys žodį tik supažindina, todėl per vieną dieną žodžių „prisirinkti“ nepavyks. Etapo teste yra ir ankstesnių etapų žodžių, kad sena medžiaga nepasimirštų.</p></div>
   <h2>Vertina appsas</h2>`;
   G.filter(g=>g.auto).forEach(g=>{h+=`<div class="goal ${g.ok?'ok':''}"><span class="gchk" aria-hidden="true"></span><div style="flex:1;min-width:0"><div>${esc(g.t)}</div><div class="gbar"><i style="width:${Math.min(100,Math.round(g.pct*100))}%"></i></div><small class="muted">${g.ok?'Pasiekta ✓ · ':''}${esc(g.prog)}</small>
     ${g.words?`<details class="wb"><summary>Kuriuos moku, kuriuos dar ne?</summary>${wordsBreakdown(g.words)}</details>`:''}
@@ -1469,9 +1487,9 @@ function renderLesson(){
   ${l.tip?`<div class="note">${l.tip}</div>`:''}
   ${LS.length?`<div class="row"><span class="muted" style="font-size:.9rem">Gramatikos žingsniai:</span>${LS.map(s=>`<button class="btn small" data-step="${s.id}">${stepPassed(s)?'✓':stepOpen(s)?'📘':'🔒'} ${esc(s.t)}</button>`).join('')}</div>`:''}
   ${l.dialog.length?`<div class="card stack"><div class="row" style="justify-content:space-between"><h2>Dialogas</h2><div class="row"><button class="btn small" id="hideLt">${S.hideLt?'Rodyti vertimą':'Slėpti vertimą'}</button><button class="btn small primary" id="playAll">▶ Visas</button></div></div>
-   <div class="dlg ${S.hideLt?'hidelt':''}" id="dlg">${l.dialog.map((d,i)=>`<div class="bub ${sp.indexOf(d[0])%2?'r':''}" data-i="${i}" data-say="${esc(d[1])}" data-g="${SPK[d[0]]||(sp.indexOf(d[0])%2?'f':'m')}"><div class="who">${esc(d[0])}</div><div class="pl">${tw(d[1])}</div><div class="lt">${esc(d[2])}</div></div>`).join('')}</div>
+   <div class="dlg ${S.hideLt?'hidelt':''}" id="dlg">${l.dialog.map((d,i)=>`<div class="bub ${sp.indexOf(d[0])%2?'r':''}" data-i="${i}" data-say="${esc(d[1])}" data-g="${SPK[d[0]]||(sp.indexOf(d[0])%2?'f':'m')}"><div class="who">${who(d[0])}</div><div class="pl">${tw(d[1])}</div><div class="lt">${esc(d[2])}</div></div>`).join('')}</div>
    <p class="muted" style="font-size:.85rem">Bakstelėk sakinį, kad išgirstum. Bakstelėk dar kartą: lėčiau.</p>
-   <div class="row"><span class="muted" style="font-size:.9rem">🎭 Vaidmenų žaidimas, būk:</span>${sp.map(s=>`<button class="btn small" data-role="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`:''}
+   <div class="row"><span class="muted" style="font-size:.9rem">🎭 Vaidmenų žaidimas, būk:</span>${sp.map(s=>`<button class="btn small" data-role="${esc(s)}">${who(s)}</button>`).join('')}</div></div>`:''}
   <div class="card"><h2 style="margin-bottom:6px">Žodžiai</h2><div class="words">${l.words.map(w=>`<div class="w">${sayBtn(w[0])}<div class="tx"><div class="pl">${tw(w[0])}</div><div class="lt">${esc(w[1])}</div></div></div>`).join('')}</div></div>
   <button class="btn primary wide" id="startEx">Pratybos (~${buildEx(l).length} užduočių)</button>
   <button class="btn wide" id="addAll">Įtraukti žodžius į kartojimą</button>`;
@@ -1581,7 +1599,7 @@ function renderEx(){
   else if(it.t==='dict'){h+=`<p class="qsub">Diktantas: parašyk, ką girdi</p><button class="say bigsay" data-say="${esc(it.say)}" data-g="${it.g||''}" aria-label="Klausyti">${SAY_ICON}</button>
     <p class="qsub" style="font-size:.85rem">Bakstelėk du kartus – lėčiau</p>${inputBox()}${PK()}
     <button class="btn primary wide" id="chk">Tikrinti</button><button class="btn small" id="dunno" style="align-self:center">Nežinau</button>`}
-  else if(it.t==='role'){h+=`<p class="qsub">🎭 Tu esi <b>${esc(it.sp)}</b>. Atsakyk ${T.inLang}${SR?' – parašyk arba pasakyk':''}</p><div class="dlg">
+  else if(it.t==='role'){h+=`<p class="qsub">🎭 Tu esi <b>${who(it.sp)}</b>. Atsakyk ${T.inLang}${SR?' – parašyk arba pasakyk':''}</p><div class="dlg">
     ${it.prev?`<div class="bub" data-say="${esc(it.prev[1])}" data-g="${SPK[it.prev[0]]||''}"><div class="who">${esc(it.prev[0])}</div><div class="pl">${tw(it.prev[1])}</div><div class="lt">${esc(it.prev[2])}</div></div>`:''}
     <div class="bub r"><div class="who">${esc(it.sp)} (tu)</div><div class="pl">${esc(it.lt)}</div></div></div>
     ${inputBox()}${PK()}<div class="row" style="justify-content:center"><button class="btn primary" id="chk" style="flex:1">Tikrinti</button>${micBtn()}</div><button class="btn small" id="dunno" style="align-self:center">Nežinau</button>`}
@@ -1612,8 +1630,8 @@ function renderEx(){
   if(it.t==='type'){const a=$('ans');a.focus();bindKeys(a);
     const go=()=>{if(EX.answered)return;const v=a.value;if(!v.trim())return;
       if(norm(v)===norm(it.w.pl)||AR&&flat(v)===flat(it.w.pl))answer(true,it.w.pl);
-      else if(AR&&checkAns(v,it.w,'pl'))answer(true,it.w.pl,T.almost);
-      else if(flat(v)===flat(it.w.pl))answer(true,it.w.pl,T.almost);
+      else if(AR&&checkAns(v,it.w,'pl'))answer(true,it.w.pl,T.almost,true);
+      else if(flat(v)===flat(it.w.pl))answer(true,it.w.pl,T.almost,true); // be ženkliukų: įskaitoma, bet lygio nekelia (kaip kartojime)
       else answer(false,it.w.pl)};
     $('chk').onclick=go;a.onkeydown=e=>{if(e.key==='Enter')go()};$('dunno').onclick=()=>{if(!EX.answered)answer(false,it.w.pl)}}
   if(it.t==='gtype'){const a=$('ans');a.focus();bindKeys(a);
@@ -1636,21 +1654,21 @@ function renderEx(){
 }
 /* Žodžio lygis pratybose: pasirinkimas ir klausymas naują žodį pakelia tik iki 1 lygio, toliau kelia tik įrašytas atsakymas.
    Kiekviena rūšis (pasirinkimas, rašymas) kelia lygį tik pirmą kartą per sesiją, klaida numeta lygį tik vieną kartą. Išsaugom iškart */
-function exGrade(it,ok){const w=it.w.pl,typed=it.t==='type',gk=w+(typed?'|t':'|c'),id=EX.l.id,lid=id==='mix'||id==='test'||id.startsWith('g:')||id.startsWith('st:')?undefined:id;
+function exGrade(it,ok,almost){const w=it.w.pl,typed=it.t==='type',gk=w+(typed?'|t':'|c'),id=EX.l.id,lid=id==='mix'||id==='test'||id.startsWith('g:')||id.startsWith('st:')?undefined:id;
   if(!ok){grade(w,0,lid,{drop:EX.lapsed.has(w)?0:2});EX.lapsed.add(w);EX.graded.add(gk)}
-  else if(!EX.graded.has(gk)){EX.graded.add(gk);grade(w,2,lid,typed?{}:{cap:1})}
+  else if(!EX.graded.has(gk)){EX.graded.add(gk);grade(w,almost?1:2,lid,typed?{}:{cap:1})}
   save()}
-function answer(ok,right,hint){
-  const it=EX.items[EX.i];EX.answered=true;
+function answer(ok,right,hint,almost){
+  const it=EX.items[EX.i];EX.answered=true;const av=$('ans')?$('ans').value:'';
   const isG=['gram','grec','gtype'].includes(it.t);
   if(isG&&!(it.k in EX.first))gGrade(it.x,ok); // pirmas bandymas nustato gramatikos užduoties kitą terminą
   if(!(it.k in EX.first))EX.first[it.k]=ok; // rezultatas: kiekvienos užduoties (ir rašymo) pirmas bandymas, pakartojimas nebeskaičiuojamas
   if(ok)EX.ok++;else{EX.bad++;if(!EX.retried.has(EX.i)){EX.retried.add(EX.items.length);EX.items.push(it.t==='order'?{...it,tiles:shuffle(it.tiles)}:{...it,opts:it.opts&&shuffle(it.opts)})}}
-  if(it.w)exGrade(it,ok);
+  if(it.w)exGrade(it,ok,almost);
   const say=it.w?it.w.pl:it.say||it.line[1],tr=it.w?(it.t!=='mc'?it.w.lt:''):isG?it.lt:it.lt||(it.line&&it.line[2])||'';
   const tp=isG&&!ok?stepById(it.step):null;
   $('fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b class="h">${ok?pick(T.praise):'Ne visai'}</b>
-   ${hint?`<span>${esc(hint)}</span>`:''}${!ok||hint||it.t!=='mc'?`<div class="row">${sayBtn(say).replace('class="say ','data-g="'+(it.g||'')+'" class="say ')}<span><b>${tw(right)}</b>${tr?' · '+esc(tr):''}</span></div>`:''}
+   ${hint?`<span>${esc(hint)}</span>`:''}${!ok||hint||it.t!=='mc'?`<div class="row">${sayBtn(say).replace('class="say ','data-g="'+(it.g||'')+'" class="say ')}<span><b>${!AR&&!isG&&av.trim()&&(!ok||hint)?diffHtml(av,right):tw(right)}</b>${tr?' · '+esc(tr):''}</span></div>`:''}
    ${tp?`<span class="muted" style="font-size:.9rem">Taisyklė: <a href="#" id="fbr">„${esc(tp.t)}“</a>${tp.r?` – ${tp.r.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,160)}…`:''}</span>`:''}
    <button class="btn primary wide" id="next">Toliau</button></div>`;
   if(!ok||!['mc','listen','lmc'].includes(it.t))speak(say,{g:it.g});
@@ -1666,7 +1684,7 @@ function finishEx(){EX.done=true;const vals=Object.values(EX.first),pct=Math.rou
   else if(id.startsWith('st:')){const t=id.slice(3);S.gstep[t]=Math.max(S.gstep[t]||0,pct);markT('gr')}
   else if(id.startsWith('g:')){const t=id.slice(2);S.gram[t]=Math.max(S.gram[t]||0,pct);markT('gr')}
   else{markT('ex');if(id!=='mix'){S.last[id]=pct;(S.hist[id]=S.hist[id]||[]).push({d:dkey(),p:pct});EX.l.words.forEach(w=>addCard(w[0],id));
-    if(pct>=70){if(!S.done[id])S.doneD[id]=dkey();S.done[id]=Math.max(S.done[id]||0,pct);
+    if(pct>=80){if(!S.done[id])S.doneD[id]=dkey();S.done[id]=Math.max(S.done[id]||0,pct);
       if(id!=='custom')lessonSents(EX.l).forEach(x=>addCard(x.pl,id))}}} // išmokus pamoką, į kartojimą patenka ir dialogo sakiniai
   markDay(EX.ok)}
 function renderExEnd(){const l=EX.l,pct=EX.pct,id=l.id,role=EX.mode==='role';
@@ -1675,7 +1693,7 @@ function renderExEnd(){const l=EX.l,pct=EX.pct,id=l.id,role=EX.mode==='role';
     :id.startsWith('st:')?(pct>=80?(nextStep()?'Žingsnis įveiktas! Kitas žingsnis jau laukia.':'Žingsnis įveiktas!'):'Žingsniui reikia 80%. Dar kartą perskaityk taisyklę ir bandyk vėl.')
     :id.startsWith('g:')?(pct>=80?'Tema išmokta.':'Temai reikia 80%. Dar kartą perskaityk paaiškinimą ir bandyk vėl.')
     :id==='gday'?'Užduotys grįš pagal tai, kaip sekėsi: suklydus – rytoj, mokant – vis rečiau.'
-    :id==='mix'?'':`Pamokos žodžiai įtraukti į kartojimą${pct>=70?', o dialogo sakiniai – į sakinių korteles':''}. ${pct<70?'Pamoka laikoma išmokta nuo 70%.':''}`;
+    :id==='mix'?'':`Pamokos žodžiai įtraukti į kartojimą${pct>=80?', o dialogo sakiniai – į sakinių korteles':''}. ${pct<80?'Pamoka laikoma išmokta nuo 80%.':''}`;
   app.innerHTML=`<div class="head" style="text-align:center;padding-top:30px"><span class="eyebrow">${esc(role?l.t+' · vaidmenys':l.t)}</span><h1>${pct>=90?T.e90:pct>=70?T.e70:'Dar pasimankštink 💪'}</h1></div>
   <div class="stats"><div class="stat"><b>${pct}%</b><small>iš pirmo karto</small></div><div class="stat"><b>${EX.ok}</b><small>teisingai</small></div><div class="stat"><b>${streakNow()}</b><small>dienų iš eilės</small></div></div>
   ${note?`<p class="muted" style="text-align:center">${esc(note)}</p>`:''}
@@ -1692,7 +1710,7 @@ function renderReview(){
   app.innerHTML=`<div class="head"><span class="eyebrow">Kartojimas su intervalais</span><h1>Kartoti</h1>
    <p class="muted">Čia kartojami visų jau išmoktų pamokų žodžiai ir dialogų sakiniai. Kuriuos žinai, grįžta vis rečiau: po 1, 2, 4, 8, 16… dienų. Kuriuos pamiršti, grįžta greitai. Atsakymą visada pateiki pats: rašai arba sakai.</p></div>
   <div class="stats"><div class="stat"><b>${boxes[0]}</b><small>nauji / sunkūs</small></div><div class="stat"><b>${boxes[1]}</b><small>mokausi</small></div><div class="stat"><b>${boxes[2]}</b><small>moku</small></div></div>
-  <p class="muted" style="font-size:.88rem;margin-top:-4px">„Moku“ – žodis pasiekė ${KNOWN_BOX} lygį: kartojime atsakytas teisingai su vis ilgesne pertrauka (po 1 ir po 2 dienų). Kiekvieno žodžio būklę matysi „Žodyne“ ir „Tiksluose“.</p>
+  <p class="muted" style="font-size:.88rem;margin-top:-4px">„Moku“ – žodis pasiekė ${KNOWN_BOX} lygį: kartojime atsakytas teisingai su vis ilgesne pertrauka (po 1, 2 ir 4 dienų). Kiekvieno žodžio būklę matysi „Žodyne“ ir „Tiksluose“.</p>
   ${due.length?`<button class="btn primary wide" id="rv">Kartoti dabar (${Math.max(due.length,Math.min(RV_MIN,total))} žodž.)</button>${due.length<RV_MIN&&total>due.length?`<p class="muted" style="font-size:.88rem;margin-top:-4px">${due.length} laiku kartotini + silpniausi iš jau matytų${PLV.length?' (juos išgirsi ir įrašysi)':''}</p>`:''}`:`<div class="card"><b>Šiandien viskas pakartota ✓</b><p class="muted">${total?`Rytoj laukia ${soon} žodž.`:'Pradėk nuo pamokos: jos žodžiai atsiras čia.'}</p></div>`}
   ${!due.length&&total>=5?`<button class="btn primary wide" id="rv">Papildomas kartojimas (${Math.min(RV_MIN,total)} žodž.)</button>`:''}
   ${gramPool().length?`<button class="btn wide" id="gday">Gramatikos kartojimas${gramDue().length?` (${Math.min(gramDue().length,G_DAY)} laiku)`:''}</button>`:''}
@@ -1709,9 +1727,13 @@ function startReview(){const d=dueCards().slice(0,30);const ex=d.length<RV_MIN?s
 /* Kryptis: naujas žodis – girdi/matai lenkiškai ir rašai reikšmę; pažįstamas – matai lietuviškai ir rašai lenkiškai;
    papildomas (dar ne laikas kartoti) – išgirsti ir įrašai lenkiškai, kad ir jis ko nors išmokytų */
 /* Sakinio kortelė: naujas – diktantas (girdi ir rašai), pažįstamas – matai lietuviškai ir rašai ar pasakai lenkiškai */
-function rvDir(k){const c=card(k)||{b:0},w=wordInfo(k);
-  if(w&&w.s)return (c.b<2||RV.extra.has(k))&&PLV.length&&!(RV.again.has(k)&&RV.i>=RV.base)?'dict':'spl';
-  if(RV.again.has(k)&&RV.i>=RV.base)return 'pl';if(RV.extra.has(k)&&PLV.length)return 'hear';return c.b>=2?'pl':'lt'}
+/* Arabų kurse kai kurie žodžiai rašomi vienodai (izzayyak / izzayyik, miyya / mayya): balsas jų neskiria, todėl iš klausos jų neklausiam */
+let AMB=null;
+function ambAr(k){if(!AR)return false;if(!AMB){AMB=new Map();const I=index();for(const x of [...I.words.keys(),...I.sent.keys()]){const a=normAr(arOf(x));if(a)AMB.set(a,(AMB.get(a)||new Set()).add(flat(x)))}}
+  const s=AMB.get(normAr(arOf(k)));return !!s&&s.size>1}
+function rvDir(k){const c=card(k)||{b:0},w=wordInfo(k),hear=PLV.length&&!ambAr(k);
+  if(w&&w.s)return (c.b<2||RV.extra.has(k))&&hear&&!(RV.again.has(k)&&RV.i>=RV.base)?'dict':'spl';
+  if(RV.again.has(k)&&RV.i>=RV.base)return 'pl';if(RV.extra.has(k)&&hear)return 'hear';return c.b>=2?'pl':'lt'}
 /* Klaida numeta 2 lygius, papildomame kartojime 1, o antra to paties žodžio klaida sesijoje lygio nebemažina.
    Suklydus žodis grįžta sesijos gale, bet teisingas pakartojimas lygio nebekelia */
 function rvFinish(k,g){const drop=RV.lapsed.has(k)?0:RV.extra.has(k)?1:2;if(g===0)RV.lapsed.add(k);
@@ -1740,7 +1762,7 @@ const flatLt=s=>norm(s).replace(/[ąčęėįšųūž]/g,c=>LTMAP[c]);
 function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>1)return 2;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
   for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
 function ltAlts(lt){const base=lt.replace(/\([^)]*\)/g,' ');const out=new Set([flatLt(base),flatLt(lt)]);
-  base.split(/[,/;]| ar /).forEach(x=>{const f=flatLt(x);if(f)out.add(f)});return [...out].filter(Boolean)}
+  base.split(/[,/;?]| ar /).forEach(x=>{const f=flatLt(x);if(f)out.add(f)});return [...out].filter(Boolean)}
 function checkAns(v,w,dir){ // grąžina 2 teisingai, 1 beveik, 0 neteisingai
   if(dir==='pl'){if(norm(v)===norm(w.pl)||AR&&flat(v)===flat(w.pl))return 2;const a=flat(v),b=flat(w.pl);if(a===b||(b.length>=5&&lev(a,b)<=1))return 1;return 0}
   const a=flatLt(v),alts=ltAlts(w.lt);if(alts.includes(a))return 2;if(alts.some(x=>x.length>=5&&lev(a,x)<=1))return 1;return 0}
@@ -1758,9 +1780,9 @@ function renderRv(){
    ${dir!=='lt'&&!R?PK():''}
    ${R?`<div class="fb ${R.g===2?'good':'bad'}"><b class="h">${R.g===2?pick(T.praiseRv):R.g===1?'Beveik!':R.skip?'Nieko tokio':'Ne visai'}</b>
       ${R.g===1?`<span>${dir==='lt'?'Nedidelė rašybos klaida.':T.almostRv}</span>`:''}
-      <div class="row">${sayBtn(w.pl).replace('class="say ','data-g="'+(w.s?SPK[w.sp]||'':'')+'" class="say ')}<span><b>${tw(w.pl)}</b> · ${esc(w.lt)}</span></div>
+      <div class="row">${sayBtn(w.pl).replace('class="say ','data-g="'+(w.s?SPK[w.sp]||'':'')+'" class="say ')}<span><b>${!AR&&R.g<2&&!R.skip&&dir!=='lt'?diffHtml(R.v,w.pl):tw(w.pl)}</b> · ${esc(w.lt)}</span></div>
       ${w.s?'':ctxBlock(w)}
-      ${R.g===0&&!R.skip&&(dir==='lt'||dir==='spl')?`<button class="btn small" id="iwas" style="align-self:flex-start">Mano atsakymas irgi teisingas</button>`:''}
+      ${R.g===0&&!R.skip&&(dir==='lt'||dir==='spl'||dir==='pl')?`<button class="btn small" id="iwas" style="align-self:flex-start">Mano atsakymas irgi teisingas</button>`:''}
       <button class="btn primary wide" id="next">Toliau</button></div>`
    :`<div class="row"><button class="btn primary" id="chk" style="flex:1">Tikrinti</button>${dir==='spl'||dir==='pl'?micBtn():''}</div><button class="btn small" id="dunno" style="align-self:center">Nežinau</button>`}`;
   $('rvX').onclick=()=>{RV=null;render()};
@@ -1811,7 +1833,9 @@ function renderSettings(){
   <div class="card stack"><h2>Išvaizda</h2><div class="row">${[['auto','Kaip telefone'],['light','Šviesi'],['dark','Tamsi']].map(([v,n])=>`<button class="btn small ${S.theme===v?'primary':''}" data-th="${v}">${n}</button>`).join('')}</div></div>
   <div class="card stack"><h2>Įdiegti telefone</h2><p><b>Android (Chrome):</b> meniu ⋮ → „Įdiegti programą“ arba „Pridėti prie pradžios ekrano“.</p><p><b>iPhone (Safari):</b> mygtukas „Bendrinti“ → „Į pradžios ekraną“.</p><p class="muted">Įdiegus veikia ir be interneto.</p></div>
   <div class="card stack"><h2>Pažanga</h2><p class="muted" style="font-size:.92rem">Pažanga saugoma tik šiame telefone. Galima nusikopijuoti ir perkelti į kitą įrenginį.</p>
-   <div class="row"><button class="btn small" id="exp">Kopijuoti pažangą</button><button class="btn small" id="imp">Įkelti pažangą</button><button class="btn small" id="rst">Pradėti iš naujo</button></div></div>
+   <div class="row"><button class="btn small primary" id="expF">Atsisiųsti kopiją</button><button class="btn small" id="impF">Įkelti iš failo</button><input type="file" id="impI" accept=".json,application/json,text/plain" hidden></div>
+   <div class="row"><button class="btn small" id="exp">Kopijuoti kaip tekstą</button><button class="btn small" id="imp">Įklijuoti tekstą</button><button class="btn small" id="rst">Pradėti iš naujo</button></div>
+   <p class="muted" style="font-size:.85rem">${S.backup?`Paskutinė kopija: ${S.backup}.`:'Kopijos dar nedarei.'} Kopija galioja tik šiam kursui (${esc(COURSES.find(c=>c.id===CID).name)}).</p></div>
   <details class="card"><summary>Kaip šis appsas moko (ir kodėl)</summary><div class="stack" style="margin-top:10px;font-size:.95rem">
    <p><b>Aktyvus prisiminimas.</b> Atsakymą pateiki pats: rašai, sakai, sudėlioji. Tai vienas veiksmingiausių mokymosi būdų (Dunlosky ir kt., 2013).</p>
    <p><b>Išdėstytas kartojimas.</b> Kortelės grįžta po 1, 2, 4, 8… dienų, o nauja pamoka ateina kas ~2 dienas. Trumpai, bet kasdien.</p>
@@ -1825,8 +1849,17 @@ function renderSettings(){
   if($('vc'))$('vc').onchange=e=>{S.voice=e.target.value;save()};if($('vm'))$('vm').onchange=e=>{S.voiceM=e.target.value;save()};if($('vf'))$('vf').onchange=e=>{S.voiceF=e.target.value;save()};
   $('rt').oninput=e=>{S.rate=+e.target.value;$('rtv').textContent=S.rate.toFixed(2);save()};
   app.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();renderSettings()});
-  $('exp').onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('Nukopijuota. Įklijuok kitame įrenginyje.')}catch(e){prompt('Nukopijuok:',t)}};
-  $('imp').onclick=()=>{const t=prompt('Įklijuok nukopijuotą pažangą:');if(!t)return;try{const o=JSON.parse(t);if(!o.cards)throw 0;S=Object.assign(fresh(),o);migrate();save();applyTheme();toast('Pažanga įkelta');render()}catch(e){toast('Netinkamas tekstas')}};
+  /* Kopijoje įrašom kursą: lenkų pažangos į arabų kursą (ir atvirkščiai) įkelti neleidžiam */
+  const dump=()=>{S.backup=dkey();save();return JSON.stringify({...S,course:CID})};
+  const load=t=>{let o;try{o=JSON.parse(t);if(!o||!o.cards)throw 0}catch(e){toast('Netinkama kopija');return}
+    const ks=Object.keys(o.cards),I=index(),own=new Set((o.custom||[]).map(w=>w[0]));
+    if(o.course?o.course!==CID:ks.length&&!ks.some(k=>I.words.has(k)||I.sent.has(k)||own.has(k))){toast('Tai kito kurso pažanga. Perjunk kursą ir įkelk ten.');return}
+    delete o.course;S=Object.assign(fresh(),o);IDX=null;migrate();save();applyTheme();toast('Pažanga įkelta');render()};
+  $('exp').onclick=async()=>{const t=dump();try{await navigator.clipboard.writeText(t);toast('Nukopijuota. Įklijuok kitame įrenginyje.')}catch(e){prompt('Nukopijuok:',t)}};
+  $('imp').onclick=()=>{const t=prompt('Įklijuok nukopijuotą pažangą:');if(t)load(t)};
+  $('expF').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));a.download=`${KEY}-${dkey()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);toast('Kopija atsisiųsta');renderSettings()};
+  $('impF').onclick=()=>$('impI').click();
+  $('impI').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(load).catch(()=>toast('Nepavyko perskaityti failo'))};
   $('rst').onclick=()=>{if(!confirm('Ištrinti visą pažangą ir savo žodžius?'))return;S=fresh();S.stageStart=dkey();save();applyTheme();render()};
   $('upd').onclick=checkUpdate;
   app.querySelectorAll('[data-crs]').forEach(b=>b.onclick=()=>{if(b.dataset.crs!==CID)switchCourse(b.dataset.crs)});
