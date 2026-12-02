@@ -607,7 +607,7 @@ text:{key:'arabu-kalba-v1',title:'Arabų kalba (Egiptas)',tts:'ar-EG',voiceRe:/^
 </script>
 <script>
 "use strict";
-const VERSION='1.11.0';   // ⚠️ keičiant – padidinti čia ir version.json
+const VERSION='1.11.1';   // ⚠️ keičiant – padidinti čia ir version.json
 /* ===== Kursas: lenkų (pl) arba egiptiečių arabų (ar). Kiekvieno kurso pažanga – atskirame localStorage rakte ===== */
 const CKEY='kalba-kursas';
 // Pasirinkimas galioja tik šiam atidarymui (sessionStorage): kiekvieną kartą atidarius appsą – lenkų kalba
@@ -979,7 +979,7 @@ const PL_GRAMMAR=[
  <tr><td>vyr. g. gyvi <b>+ -a</b></td><td>brat → mam brata; pies → mam psa</td></tr>
  <tr><td>vyr. g. negyvi</td><td>nekinta: mam samochód, poproszę sok</td></tr>
  <tr><td>bevardė giminė</td><td>nekinta: lubię piwo, poproszę ciastko</td></tr></table>
- <p>Svarbu: lietuviškai sakome „prašyčiau kavos“ (kilmininkas), o lenkiškai <i>poproszę kawę</i> (galininkas).</p>
+ <p>Svarbu: lietuviškai sakome „prašyčiau kavos“ (kilmininkas), o lenkiškai užsisakant įprasta <i>poproszę kawę</i> (galininkas). Išgirsi ir <i>poproszę wody, kawy</i> (truputį, šiek tiek) – tai irgi taisyklinga.</p>
  <p>Įvardis <i>ta</i> galininke virsta <b>tę</b>: <i>Mogę przymierzyć tę kurtkę?</i></p>`},
 {id:"dop",t:"Kilmininkas: ko?",from:"l5",
  ex:`<p>Kilmininkas atsako į klausimą <b>ko?</b> (kogo? czego?). Vartojamas beveik kaip lietuviškai:</p>
@@ -1094,13 +1094,13 @@ const PL_GSTEPS=[
 
 {id:"bier1",topic:"bier",from:"l5",t:"Ką? Moteriškoji giminė: kawa → kawę",
  r:`<p>Kai daiktas yra veiksmo objektas (ką?), pvz. po <i>poproszę</i> (prašyčiau), moteriškosios giminės <b>-a</b> virsta <b>-ę</b>:</p><p><i>kawa → Poproszę kawę.</i> <i>woda → Poproszę wodę.</i></p><p>Kol kas tik tiek: viena galūnė.</p>`,
- it:[["Poproszę ___.","kawę","kawa → Prašyčiau kavos.",["kawa","kawy"]],["Poproszę ___.","herbatę","herbata → Prašyčiau arbatos.",["herbata","herbaty"]],["Poproszę ___.","wodę","woda → Prašyčiau vandens.",["woda","wody"]],["Poproszę ___ z mlekiem.","kawę","kawa → Prašyčiau kavos su pienu.",["kawa","kawą"]],["Poproszę ___ i ciastko.","herbatę","herbata → Prašyčiau arbatos ir pyragaičio.",["herbata","herbatą"]]]},
+ it:[["Poproszę ___.","kawę","kawa → Prašyčiau kavos.",["kawa","kawie"]],["Poproszę ___.","herbatę","herbata → Prašyčiau arbatos.",["herbata","herbacie"]],["Poproszę ___.","wodę","woda → Prašyčiau vandens.",["woda","wodzie"]],["Poproszę ___ z mlekiem.","kawę","kawa → Prašyčiau kavos su pienu.",["kawa","kawą"]],["Poproszę ___ i ciastko.","herbatę","herbata → Prašyčiau arbatos ir pyragaičio.",["herbata","herbatą"]]]},
 {id:"bier2",topic:"bier",from:"l5",t:"Ką? Daiktai vyr. ir bev. giminės nekinta",
  r:`<p>Vyriškosios giminės <b>daiktai</b> ir bevardė giminė galininke <b>nesikeičia</b>:</p><p><i>sok → Poproszę sok.</i> <i>ciastko → Poproszę ciastko.</i> <i>piwo → Poproszę piwo.</i></p><p>Keičiasi tik <b>-a</b> žodžiai (kawę).</p>`,
- it:[["Poproszę ___.","sok","sok → Prašyčiau sulčių.",["soka","soki"]],["Poproszę ___.","ciastko","ciastko → Prašyčiau pyragaičio.",["ciastkę","ciastka"]],["Poproszę ___.","piwo","piwo → Prašyčiau alaus.",["piwę","piwa"]],["Poproszę ___.","rachunek","rachunek → Prašyčiau sąskaitos.",["rachunka","rachunku"]],["Poproszę ___.","kawę","kawa → Prašyčiau kavos.",["kawa","kawy"]]]},
+ it:[["Poproszę ___.","sok","sok → Prašyčiau sulčių.",["soka","sokiem"]],["Poproszę ___.","ciastko","ciastko → Prašyčiau pyragaičio.",["ciastkę","ciastkiem"]],["Poproszę ___.","piwo","piwo → Prašyčiau alaus.",["piwę","piwem"]],["Poproszę ___.","rachunek","rachunek → Prašyčiau sąskaitos.",["rachunka","rachunku"]],["Poproszę ___.","kawę","kawa → Prašyčiau kavos.",["kawa","kawie"]]]},
 {id:"bier3",topic:"bier",from:"l8",t:"Ką? Gyvi vyriškosios: brat → brata",
  r:`<p>Vyriškosios giminės <b>gyvi</b> (žmonės, gyvūnai) galininke gauna <b>-a</b>:</p><p><i>brat → Mam brata.</i> <i>syn → Mam syna.</i> <i>pies → Mam psa.</i></p><p>Moteriškieji – kaip žinai: <i>siostra → siostrę</i>.</p>`,
- it:[["Mam ___.","brata","brat → Turiu brolį.",["brat","bratem"]],["Mam ___.","psa","pies → Turiu šunį.",["pies","psy"]],["Mam ___ i córkę.","syna","syn → Turiu sūnų ir dukrą.",["syn","synem"]],["Mam ___.","siostrę","siostra → Turiu seserį.",["siostra","siostry"]],["Masz ___?","brata","brat → Ar turi brolį?",["brat","bratem"]],["Mam syna i ___.","córkę","córka → Turiu sūnų ir dukrą.",["córka","córki"]]]},
+ it:[["Mam ___.","brata","brat → Turiu brolį.",["brat","bratem"]],["Mam ___.","psa","pies → Turiu šunį.",["pies","psem"]],["Mam ___ i córkę.","syna","syn → Turiu sūnų ir dukrą.",["syn","synem"]],["Mam ___.","siostrę","siostra → Turiu seserį.",["siostra","siostry"]],["Masz ___?","brata","brat → Ar turi brolį?",["brat","bratem"]],["Mam syna i ___.","córkę","córka → Turiu sūnų ir dukrą.",["córka","córki"]]]},
 {id:"bier4",topic:"bier",from:"l17",t:"Ką? Užsisakant restorane",
  r:`<p>Ta pati taisyklė su naujais žodžiais: <b>-a → -ę</b> (<i>zupę, sałatkę</i>), gyvūnas <b>+a</b> (<i>kurczaka</i>), daiktai nekinta.</p><p><i>Pierogi</i> yra daugiskaita ir nekinta: <i>Polecam pierogi.</i></p>`,
  it:[["Poproszę ___.","zupę","zupa → Prašyčiau sriubos.",["zupa","zupą"]],["Poproszę ___.","sałatkę","sałatka → Prašyčiau salotų.",["sałatka","sałatką"]],["Poproszę ___.","kurczaka","kurczak → Prašyčiau vištienos.",["kurczak","kurczakiem"]],["Polecam ___.","pierogi","pierogi → Rekomenduoju pierogus.",["pierogów","pierogami"]],["Poproszę ___ z cytryną.","herbatę","herbata → Prašyčiau arbatos su citrina.",["herbata","herbatą"]]]},
@@ -1373,7 +1373,14 @@ function bindMic(input,target,go){const b=$('mic');if(!b)return;b.onclick=async(
 function levFull(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 /* Arabų kurse atpažintas tekstas būna arabiškas: lyginam su arabišku raštu, atlaidžiau (tarmė, rašyba) */
 function checkAr(heard,t){const b=normAr(arOf(t)),a=normAr(heard);if(!b)return 0;if(a===b)return 2;return levFull(a.replace(/ /g,''),b.replace(/ /g,''))<=Math.max(1,Math.floor(b.length/5))?1:0}
-function checkSent(v,t){if(norm(v)===norm(t)||AR&&flat(v)===flat(t))return 2;const a=flat(v),b=flat(t);if(a===b)return 1;return levFull(a,b)<=Math.max(1,Math.floor(b.length/10))?1:0}
+function checkSent(v,t){if(norm(v)===norm(t)||AR&&flat(v)===flat(t))return 2;const a=flat(v),b=flat(t);if(a===b)return 1;
+  if(AR)return levFull(a,b)<=Math.max(1,Math.floor(b.length/10))?1:0; // transliteracija – atlaidžiai
+  /* Lenkiškai lyginam žodis po žodžio: galūnė dažnai ir yra gramatika (kawa / kawę, brat / brata), todėl atleidžiam tik
+     vienos raidės klaidą ilgesnio žodžio viduje (galas turi sutapti), ir ne daugiau kaip vieną tokį žodį iš keturių */
+  const A=a.split(' '),B=b.split(' ');if(A.length!==B.length)return 0;let typos=0;
+  for(let i=0;i<B.length;i++){const x=A[i],y=B[i];if(x===y)continue;
+    if(y.length>=5&&x.slice(-2)===y.slice(-2)&&levFull(x,y)<=1)typos++;else return 0}
+  return typos<=Math.max(1,Math.floor(B.length/4))?1:0}
 const PK=()=>AR?'':`<div class="pk">${'ąćęłńóśźż'.split('').map(c=>`<button data-k="${c}">${c}</button>`).join('')}</div>`;
 function bindKeys(a){app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const s=a.selectionStart??a.value.length,e=a.selectionEnd??s;a.value=a.value.slice(0,s)+b.dataset.k+a.value.slice(e);a.focus();a.setSelectionRange(s+1,s+1)})}
 
@@ -1611,7 +1618,9 @@ function renderEx(){
     $('chk').onclick=go;a.onkeydown=e=>{if(e.key==='Enter')go()};$('dunno').onclick=()=>{if(!EX.answered)answer(false,it.w.pl)}}
   if(it.t==='gtype'){const a=$('ans');a.focus();bindKeys(a);
     const go=()=>{if(EX.answered)return;const v=a.value;if(!v.trim())return;
-      if(norm(v)===norm(it.x[1]))answer(true,it.say);else if(flat(v)===flat(it.x[1]))answer(true,it.say,T.almost);else answer(false,it.say)};
+      if(norm(v)===norm(it.x[1])||AR&&flat(v)===flat(it.x[1]))answer(true,it.say);
+      else if(flat(v)===flat(it.x[1]))answer(false,it.say,'Beveik: skiriasi tik raidė su ženkliuku (ą, ę, ó…). Gramatikoje ji keičia formą, todėl reikia tiksliai.'); // pracuję ≠ pracuje, rybą ≠ ryba
+      else answer(false,it.say)};
     $('chk').onclick=go;a.onkeydown=e=>{if(e.key==='Enter')go()};$('dunno').onclick=()=>{if(!EX.answered)answer(false,it.say)}}
   if(it.t==='dict'||it.t==='role'){const a=$('ans');if(it.t==='dict')a.focus();bindKeys(a);
     const go=spoken=>{if(EX.answered)return;const v=a.value;if(!v.trim())return;const s=checkSent(v,it.say);
@@ -1703,9 +1712,12 @@ function startReview(){const d=dueCards().slice(0,30);const ex=d.length<RV_MIN?s
 function rvDir(k){const c=card(k)||{b:0},w=wordInfo(k);
   if(w&&w.s)return (c.b<2||RV.extra.has(k))&&PLV.length&&!(RV.again.has(k)&&RV.i>=RV.base)?'dict':'spl';
   if(RV.again.has(k)&&RV.i>=RV.base)return 'pl';if(RV.extra.has(k)&&PLV.length)return 'hear';return c.b>=2?'pl':'lt'}
-/* Klaida numeta 2 lygius, papildomame kartojime 1, o antra to paties žodžio klaida sesijoje lygio nebemažina */
+/* Klaida numeta 2 lygius, papildomame kartojime 1, o antra to paties žodžio klaida sesijoje lygio nebemažina.
+   Suklydus žodis grįžta sesijos gale, bet teisingas pakartojimas lygio nebekelia */
 function rvFinish(k,g){const drop=RV.lapsed.has(k)?0:RV.extra.has(k)?1:2;if(g===0)RV.lapsed.add(k);
-  grade(k,g,undefined,{drop});RV.n++;if(g===2)RV.ok=(RV.ok||0)+1;if(g===0&&!RV.again.has(k)){RV.again.add(k);RV.q.push(k)}save()}
+  const c=S.cards[k];
+  if(g>0&&RV.lapsed.has(k)&&c){c.ok++;c.due=dueAfter(1)} // šioje sesijoje jau suklysta: pakartojimas (atsakymą ką tik matei) lygio nekelia, žodis grįžta rytoj
+  else grade(k,g,undefined,{drop});RV.n++;if(g===2)RV.ok=(RV.ok||0)+1;if(g===0&&!RV.again.has(k)){RV.again.add(k);RV.q.push(k)}save()}
 /* Sakinys prie kortelės: dialogo replika su šiuo žodžiu, pirma iš tos pačios pamokos. Jei tikslios formos nėra,
    ieškom linksniuotos tos pačios pamokos replikoje (kawa → kawę, siostra → siostrę, mieszkać → mieszkam) */
 const CTX=Object.create(null);
@@ -1768,7 +1780,7 @@ function renderDict(){
   const list=allWords().filter(w=>!q||flat(w.pl).includes(flat(q))||norm(w.lt).includes(norm(q))||AR&&normAr(q)&&normAr(arOf(w.pl)).includes(normAr(q)));
   app.innerHTML=`<div class="head"><span class="eyebrow">${allWords().length} žodž.</span><h1>Žodynas</h1></div>
   <input class="ans search" id="q" placeholder="Ieškoti ${T.inLang} ar lietuviškai" value="${esc(q)}" autocapitalize="off">
-  <div class="card"><div class="words" id="wl">${list.slice(0,300).map(w=>{const c=card(w.pl);return `<div class="w">${sayBtn(w.pl)}<div class="tx"><div class="pl">${tw(w.pl)}</div><div class="lt">${esc(w.lt)}</div></div>${c?`<span class="wtag l${wLvl(w.pl)}" title="${esc(wHint(w.pl))}">${LVL_NAME[wLvl(w.pl)]}</span>`:''}</div>`}).join('')||'<p class="muted">Nieko nerasta</p>'}</div></div>
+  <div class="card"><div class="words" id="wl">${list.map(w=>{const c=card(w.pl);return `<div class="w">${sayBtn(w.pl)}<div class="tx"><div class="pl">${tw(w.pl)}</div><div class="lt">${esc(w.lt)}</div></div>${c?`<span class="wtag l${wLvl(w.pl)}" title="${esc(wHint(w.pl))}">${LVL_NAME[wLvl(w.pl)]}</span>`:''}</div>`}).join('')||'<p class="muted">Nieko nerasta</p>'}</div></div>
   <details class="card" ${S.custom.length?'':'open'}><summary>➕ Pridėti savo žodžių</summary>
    <div class="stack" style="margin-top:10px"><p class="muted" style="font-size:.92rem">Vienas žodis eilutėje: <b>${T.inLang} = lietuviškai</b> (tinka ir „-“ arba tabuliacija).</p>
    <textarea id="cw" placeholder="${T.customEx}"></textarea>
