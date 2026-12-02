@@ -11,7 +11,7 @@ self.addEventListener('fetch',e=>{
   if(u.pathname.endsWith('version.json'))return;           // versiją visada tikrinam tinkle
   const sameOrigin=u.origin===location.origin, font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if(!sameOrigin&&!font)return;
-  const cached=()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(sameOrigin?caches.match('./index.html'):undefined));
+  const cached=()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(sameOrigin&&e.request.mode==='navigate'?caches.match('./index.html'):undefined)); // puslapio kopija – tik naršymo užklausoms, ne scenarijams
   const net=fetch(e.request);
   e.waitUntil(net.then(r=>{if(r&&(r.ok||r.type==='opaque')){const cp=r.clone();return caches.open(CACHE).then(c=>c.put(e.request,cp))}}).catch(()=>{}));
   // Lėtas ryšys: po WAIT ms rodom kopiją, jei ji yra; tinklo atsakymas vis tiek atnaujina talpyklą kitam kartui

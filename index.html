@@ -251,7 +251,6 @@ try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.pars
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!save.warned){save.warned=1;toast('Nepavyko išsaugoti pažangos: naršyklės saugykla pilna arba išjungta')}}updBadge()}
 function applyTheme(){if(S.theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=S.theme}
 applyTheme();
-if(!S.stageStart){const d=new Date();S.stageStart=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function markDay(n){const d=dkey();S.xp[d]=(S.xp[d]||0)+n;save()}
 function streakNow(){return streakDays()}
 
@@ -284,7 +283,7 @@ function stepOpen(s){const p=stepPrev(s);return stepReady(s)&&(!p||stepPassed(p)
 function stepOrder(){return GSTEPS.slice().sort((a,b)=>ORDER.indexOf(a.from)-ORDER.indexOf(b.from)||GSTEPS.indexOf(a)-GSTEPS.indexOf(b))}
 function nextStep(){return stepOrder().find(s=>!s.opt&&stepOpen(s)&&!stepPassed(s))}
 function lessonSteps(l){return GSTEPS.filter(s=>s.from===l.id)}
-function lessonGr(l){return lessonSteps(l).filter(s=>!s.opt).flatMap(s=>s.it)}
+function lessonGr(l){return AR?GSTEPS.filter(s=>!s.opt).flatMap(s=>s.it).filter(x=>x.src===l.id):lessonSteps(l).filter(s=>!s.opt).flatMap(s=>s.it)} // arabų kurse žingsnis jungia kelias pamokas, todėl imam pagal užduoties pamoką
 function topicOpen(g){return stepsOf(g.id).some(stepOpen)}
 function lessonTopics(l){return [...new Set(lessonSteps(l).map(s=>s.topic))].map(topicById).filter(Boolean)}
 
@@ -308,16 +307,26 @@ function grade(pl,g,lid,o={}){
 }
 /* 1.6: terminas – kalendorinė diena. Senus terminus (atsakymo valanda minus 1 val.) perkeliam į tos dienos pradžią */
 /* 1.8: nauja kurso seka (6 etapai po 4 pamokas). Etapas – tas, kuriame pirma dar neišmokta pamoka */
-function migrate(){const now=Date.now();
+function migrate(){const now=Date.now();if(!S.stageStart)S.stageStart=dkey();
   if(!(S.sched>=2)){for(const c of Object.values(S.cards))if(c.due>now+36e5)c.due=dayStart(c.due);S.sched=2}
   if(S.sched<3){S.doneD=S.doneD||{};for(const id of Object.keys(S.done)){const h=(S.hist[id]||[]).find(x=>x.p>=70);S.doneD[id]=S.doneD[id]||(h?h.d:'2000-01-01')}
     const first=ORDER.find(id=>!S.done[id]),ns=first?lessonStage(first):STAGES.length-1;
     if(ns!==S.stage){S.stage=ns;S.stageStart=dkey()}S.sg={};S.test=S.test||{};S.gram=S.gram||{};S.sched=3}
   if(S.sched<4){S.gstep=S.gstep||{};for(const s of GSTEPS)if((S.gram[s.topic]||0)>=80&&stepReady(s))S.gstep[s.id]=Math.max(S.gstep[s.id]||0,S.gram[s.topic]);S.sched=4} // 1.11: išmokta tema – išmokti jos atsivėrę žingsniai
-  if(S.sched<5){if(AR)for(const s of GSTEPS)if(s.it.every(x=>(S.gq[gKey(x)]||{}).b>=1))S.gstep[s.id]=Math.max(S.gstep[s.id]||0,80);S.sched=5} // 1.12: arabų kurso žingsniai sugrupuoti iš naujo – įveiktas tas, kurio visos užduotys jau atsakytos
-  if(S.sched<6){if(AR){const ren={"harr":"haarr","mish harr":"mish haarr","batatis":"bataatis","bakshiish":"ba'shiish","ti'tarah eeh?":"ti'tirih eeh?","'aashit iidak!":"tislam iidak!","mumkin tsallahu?":"mumkin hadd yisallahu?"};
-      for(const o of [S.cards,S.notes||{}])for(const k in ren)if(k in o){if(!(ren[k] in o))o[ren[k]]=o[k];delete o[k]}
-      for(const k of Object.keys(S.gq)){const n=k.replace(/\bharr\b/g,'haarr');if(n!==k){if(!(n in S.gq))S.gq[n]=S.gq[k];delete S.gq[k]}}}S.sched=6} // 1.13: pataisyta kelių arabiškų žodžių transkripcija – pažanga perkeliama naujiems raktams
+  /* 1.13: pataisyti keli žodžiai ir sakiniai – pažanga perkeliama naujiems raktams (iš dviejų kortelių lieka aukštesnio lygio). Daroma prieš žingsnių perskaičiavimą */
+  if(S.sched<6){const mv=(o,a,b)=>{if(!o||!(a in o))return;if(!(b in o)||(o[a].b||0)>(o[b].b||0))o[b]=o[a];delete o[a]};
+    const ren=AR?{"harr":"haarr","mish harr":"mish haarr","batatis":"bataatis","bakshiish":"ba'shiish","ti'tarah eeh?":"ti'tirih eeh?","'aashit iidak!":"tislam iidak!","mumkin tsallahu?":"mumkin hadd yisallahu?",
+      "w beed? w batatis?":"w beed? w bataatis?","batatis aywa, beed la'.":"bataatis aywa, beed la'.","il-akl da harr?":"il-akl da haarr?","'ayza mish harr, min fadlak. w min gheer basal.":"'ayza mish haarr, min fadlak. w min gheer basal.",
+      "ana ga'aan awi! ana bahibb il-akl il-harr.":"ana ga'aan awi! ana bahibb il-akl il-haarr.","laziiz awi! 'aashit iidak!":"laziiz awi! tislam iidak!","ahlan wa sahlan! owda raqam talatmiyya w khamsa.":"ahlan wa sahlan! owda raqam tultumiyya w khamsa.",
+      "w it-takyiif mish shaghghaal… mumkin tsallahu?":"w it-takyiif mish shaghghaal… mumkin hadd yisallahu?"}
+     :{"Jutro będzie ciepło i słońce.":"Jutro będzie ciepło. Będzie słońce!","Na pewno! Chcę się dobrze nauczyć.":"Na pewno! Chcę się dobrze nauczyć polskiego."};
+    for(const k in ren){mv(S.cards,k,ren[k]);mv(S.notes,k,ren[k])}
+    for(const k of Object.keys(S.gq||{})){const n=AR?k.replace(/\bharr\b/g,'haarr'):k.replace(/^Kino jest o/,'Film jest o');if(n!==k)mv(S.gq,k,n)}}
+  /* 1.12: arabų kurso žingsniai sugrupuoti iš naujo – įveiktas tas, kurio visi senieji žingsniai buvo įveikti arba visos užduotys jau atsakytos */
+  if(S.sched<5){if(AR)for(const s of GSTEPS){const o=(s.old||[]).map(id=>S.gstep[id]||0);
+      if(o.length&&o.every(p=>p>=80))S.gstep[s.id]=Math.max(S.gstep[s.id]||0,Math.min(...o));
+      else if(s.it.every(x=>(S.gq[gKey(x)]||{}).b>=1))S.gstep[s.id]=Math.max(S.gstep[s.id]||0,80)}}
+  if(S.sched<6)S.sched=6;
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function dueCards(){const now=Date.now();return Object.entries(S.cards).filter(([k,c])=>c.due<=now&&wordInfo(k)).sort((a,b)=>a[1].due-b[1].due).map(([k])=>k)}
 function wordInfo(pl){const I=index();return I.words.get(pl)||I.sent.get(pl)}
@@ -357,11 +366,12 @@ const GRAMMAR=AR?AR_COURSE.grammar:PL_GRAMMAR, STAGES=AR?AR_COURSE.stages:PL_STA
 /* Arabų kurse žingsniai sudaromi automatiškai iš pamokų užduočių pagal temą */
 function autoSteps(){const out=[];for(const g of GRAMMAR){const P=[];if((g.items||[]).length)P.push({from:g.from,it:g.items.slice()});
     for(const l of LESSONS){const it=(l.gr||[]).filter(x=>x[4]===g.id);if(it.length)P.push({from:l.id,it})}
+    P.forEach((p,i)=>{p.old=g.id+'_'+(i+1);p.it.forEach(x=>x.src=p.from)}); // old – žingsnio id iki 1.12 (migracijai), src – užduoties pamoka
     /* Gretimų pamokų užduotis jungiam, kol žingsnyje bus bent 3 (žingsnis su 1–2 užduotimis nieko neišmoko).
        Žingsnis atsiveria su pirmąja grupės pamoka; likutis pridedamas prie paskutinio žingsnio */
-    const A=[];let cur=null;for(const p of P){if(!cur)cur={from:p.from,it:[]};cur.it.push(...p.it);if(cur.it.length>=3){A.push(cur);cur=null}}
-    if(cur){if(A.length)A[A.length-1].it.push(...cur.it);else A.push(cur)}
-    A.forEach((x,k)=>out.push({id:g.id+'-'+(k+1),topic:g.id,from:x.from,r:'',it:x.it,opt:g.opt,t:g.t+(A.length>1?` · ${k+1} dalis`:'')}))}return out}
+    const A=[];let cur=null;for(const p of P){if(!cur)cur={from:p.from,it:[],old:[]};cur.it.push(...p.it);cur.old.push(p.old);if(cur.it.length>=3){A.push(cur);cur=null}}
+    if(cur){if(A.length){A[A.length-1].it.push(...cur.it);A[A.length-1].old.push(...cur.old)}else A.push(cur)}
+    A.forEach((x,k)=>out.push({id:g.id+'-'+(k+1),topic:g.id,from:x.from,r:'',it:x.it,old:x.old,opt:g.opt,t:g.t+(A.length>1?` · ${k+1} dalis`:'')}))}return out}
 const GSTEPS=AR?autoSteps():PL_GSTEPS;
 GSTEPS.forEach(s=>s.it.forEach(x=>x[4]=s.id)); // x[4] – žingsnio id
 for(const g of GRAMMAR){const f=GSTEPS.filter(s=>s.topic===g.id).sort((a,b)=>ORDER.indexOf(a.from)-ORDER.indexOf(b.from))[0];if(f)g.from=f.from}
@@ -378,7 +388,7 @@ function dBetween(a,b){const pa=a.split("-").map(Number),pb=b.split("-").map(Num
 function doneT(){return S.daily[dkey()]||[]}
 function markT(id,on=true){const k=dkey(),a=new Set(S.daily[k]||[]);on?a.add(id):a.delete(id);S.daily[k]=[...a];save()}
 function stage(){return STAGES[S.stage]}
-function stageDay(){return dBetween(S.stageStart,dkey())+1}
+function stageDay(){return Math.max(1,dBetween(S.stageStart,dkey())+1)}
 function exDays(id){return new Set((S.hist[id]||[]).filter(h=>h.p>=80).map(h=>h.d)).size} // kiek skirtingų dienų pratybos ≥80%
 function lastEx(id){const h=S.hist[id]||[];return h.length?h[h.length-1].d:''}
 /* ===== Tempas: nauja pamoka ne dažniau kaip kas NEW_GAP dienas ir tik kai pakartoti žodžiai.
@@ -629,7 +639,7 @@ function renderLesson(){
   app.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{VIEW={tab:'lessons',step:b.dataset.step,from:'l:'+l.id};render();scrollTo(0,0)});
   app.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>startRole(l,b.dataset.role));
   if($('hideLt'))$('hideLt').onclick=()=>{S.hideLt=!S.hideLt;save();$('dlg').classList.toggle('hidelt',S.hideLt);$('hideLt').textContent=S.hideLt?'Rodyti vertimą':'Slėpti vertimą'};
-  if($('playAll'))$('playAll').onclick=async()=>{const me=playAll.id=(playAll.id||0)+1;speechSynthesis.cancel();
+  if($('playAll'))$('playAll').onclick=async()=>{const me=playAll.id=(playAll.id||0)+1;if('speechSynthesis' in window)speechSynthesis.cancel();
     for(const b of app.querySelectorAll('#dlg .bub')){if(playAll.id!==me||!document.body.contains(b))break;b.classList.add('now');await speak(b.dataset.say,{queue:true,g:b.dataset.g});b.classList.remove('now');await new Promise(r=>setTimeout(r,350))}if(playAll.id===me&&document.body.contains($('dlg'))){markT('dlg');toast('Dialogas išklausytas ✓')}};
 }
 function playAll(){}
@@ -971,7 +981,7 @@ function renderRv(){
   const nx=()=>{RV.res=null;RV.i++;if('speechSynthesis' in window)speechSynthesis.cancel();render()};
   $('next').onclick=nx;$('next').focus();
   if($('iwas'))$('iwas').onclick=()=>{ // atšaukiam klaidą: žodis neturi grįžti
-    const old=JSON.parse(RV.res.snap);if(old)S.cards[k]=old;else delete S.cards[k];RV.q.splice(RV.q.lastIndexOf(k),1);RV.again.delete(k);RV.lapsed.delete(k);grade(k,2);RV.ok=(RV.ok||0)+1;save();nx()};
+    const old=JSON.parse(RV.res.snap);if(old)S.cards[k]=old;else delete S.cards[k];{const j=RV.q.lastIndexOf(k);if(j>RV.i)RV.q.splice(j,1)}RV.again.delete(k);RV.lapsed.delete(k);grade(k,2);RV.ok=(RV.ok||0)+1;save();nx()};
 }
 
 /* ===== Žodynas + savi žodžiai ===== */
@@ -1013,7 +1023,7 @@ function renderSettings(){
   <div class="card stack"><h2>Pažanga</h2><p class="muted" style="font-size:.92rem">Pažanga saugoma tik šiame telefone. Galima nusikopijuoti ir perkelti į kitą įrenginį.</p>
    <div class="row"><button class="btn small primary" id="expF">Atsisiųsti kopiją</button><button class="btn small" id="impF">Įkelti iš failo</button><input type="file" id="impI" accept=".json,application/json,text/plain" hidden></div>
    <div class="row"><button class="btn small" id="exp">Kopijuoti kaip tekstą</button><button class="btn small" id="imp">Įklijuoti tekstą</button><button class="btn small" id="rst">Pradėti iš naujo</button></div>
-   <p class="muted" style="font-size:.85rem">${S.backup?`Paskutinė kopija: ${S.backup}.`:'Kopijos dar nedarei.'} Kopija galioja tik šiam kursui (${esc(COURSES.find(c=>c.id===CID).name)}).</p></div>
+   <p class="muted" style="font-size:.85rem">${S.backup?`Paskutinė kopija: ${esc(S.backup)}.`:'Kopijos dar nedarei.'} Kopija galioja tik šiam kursui (${esc(COURSES.find(c=>c.id===CID).name)}).</p></div>
   <details class="card"><summary>Kaip šis appsas moko (ir kodėl)</summary><div class="stack" style="margin-top:10px;font-size:.95rem">
    <p><b>Aktyvus prisiminimas.</b> Atsakymą pateiki pats: rašai, sakai, sudėlioji. Tai vienas veiksmingiausių mokymosi būdų (Dunlosky ir kt., 2013).</p>
    <p><b>Išdėstytas kartojimas.</b> Kortelės grįžta po 1, 2, 4, 8… dienų, o nauja pamoka ateina kas ~2 dienas. Trumpai, bet kasdien.</p>
@@ -1032,7 +1042,15 @@ function renderSettings(){
   const load=t=>{let o;try{o=JSON.parse(t);if(!o||!o.cards)throw 0}catch(e){toast('Netinkama kopija');return}
     const ks=Object.keys(o.cards),I=index(),own=new Set((o.custom||[]).map(w=>w[0]));
     if(o.course?o.course!==CID:ks.length&&!ks.some(k=>I.words.has(k)||I.sent.has(k)||own.has(k))){toast('Tai kito kurso pažanga. Perjunk kursą ir įkelk ten.');return}
-    delete o.course;S=Object.assign(fresh(),o);IDX=null;migrate();save();applyTheme();toast('Pažanga įkelta');render()};
+    delete o.course;const old=S;
+    try{const n=Object.assign(fresh(),o),f=fresh(); // tipus sutvarkom prieš naudodami: kopija gali būti sugadinta ar svetima
+      for(const k in f)if(f[k]&&typeof f[k]==='object'&&(!n[k]||typeof n[k]!=='object'||Array.isArray(n[k])!==Array.isArray(f[k])))n[k]=f[k];
+      for(const k of ['done','last','gstep','gram','test'])if(n[k])for(const i in n[k])n[k][i]=Math.max(0,Math.min(100,+n[k][i]||0));
+      for(const k in n.cards){const c=n.cards[k];if(!c||typeof c!=='object'){delete n.cards[k];continue}for(const i of ['b','due','ok','bad','t'])c[i]=+c[i]||0;c.b=Math.max(0,Math.min(IV.length-1,Math.round(c.b)))}
+      if(!/^\d{4}-\d\d-\d\d$/.test(n.backup||''))delete n.backup;if(!/^\d{4}-\d\d-\d\d$/.test(n.stageStart||''))n.stageStart='';
+      n.rate=Math.max(.5,Math.min(1.2,+n.rate||f.rate));n.stage=Math.max(0,Math.min(STAGES.length-1,Math.round(+n.stage)||0));if(!['auto','light','dark'].includes(n.theme))n.theme='auto';
+      S=n;IDX=null;migrate()}catch(e){S=old;IDX=null;toast('Netinkama kopija');return}
+    save();applyTheme();toast('Pažanga įkelta');render()};
   $('exp').onclick=async()=>{const t=dump();try{await navigator.clipboard.writeText(t);toast('Nukopijuota. Įklijuok kitame įrenginyje.')}catch(e){prompt('Nukopijuok:',t)}};
   $('imp').onclick=()=>{const t=prompt('Įklijuok nukopijuotą pažangą:');if(t)load(t)};
   $('expF').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));a.download=`${KEY}-${dkey()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);toast('Kopija atsisiųsta');renderSettings()};
