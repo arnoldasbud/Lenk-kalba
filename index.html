@@ -182,17 +182,17 @@ nav.tabs .badge{position:absolute;top:5px;left:calc(50% + 6px);background:var(--
   <button role="tab" data-v="dict" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Žodynas</button>
   <button role="tab" data-v="settings" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Daugiau</button>
 </nav>
-<script src="data-pl.js"></script><script src="data-ar.js"></script>
+<script src="data-pl.js?v=1.13.0"></script><script src="data-ar.js?v=1.13.0"></script>
 <script>
 "use strict";
-const VERSION='1.13.0';   // ⚠️ keičiant – padidinti čia ir version.json
+const VERSION='1.13.0';   // ⚠️ keičiant – padidinti čia, version.json, sw.js (V ir CACHE) ir ?v= prie data-*.js aukščiau (tikrina npm test)
 /* ===== Kursas: lenkų (pl) arba egiptiečių arabų (ar). Kiekvieno kurso pažanga – atskirame localStorage rakte ===== */
 const CKEY='kalba-kursas';
-// Pasirinkimas galioja tik šiam atidarymui (sessionStorage): kiekvieną kartą atidarius programėlę – lenkų kalba
-const CID=(()=>{try{return sessionStorage.getItem(CKEY)==='ar'?'ar':'pl'}catch(e){return 'pl'}})();
+// Atsidaro tas kursas, kuriuo mokytasi paskutinį kartą (localStorage); sessionStorage – šio atidarymo pasirinkimas
+const CID=(()=>{try{return (sessionStorage.getItem(CKEY)||localStorage.getItem(CKEY))==='ar'?'ar':'pl'}catch(e){return 'pl'}})();
 const AR=CID==='ar';
 const COURSES=[{id:'pl',flag:'🇵🇱',name:'Lenkų kalba'},{id:'ar',flag:'🇪🇬',name:'Egiptiečių arabų'}];
-function switchCourse(id){try{sessionStorage.setItem(CKEY,id)}catch(e){}location.reload()}
+function switchCourse(id){try{sessionStorage.setItem(CKEY,id);localStorage.setItem(CKEY,id)}catch(e){}location.reload()}
 /* ===== Aktyvaus kurso duomenys ir tekstai ===== */
 const LESSONS=AR?AR_COURSE.lessons:PL_LESSONS;
 const T=AR?AR_COURSE.text:{
@@ -702,7 +702,8 @@ function numAr(n){if(n===0)return {tr:AR_N1[0][0],ar:AR_N1[0][1]};const p=[],h=M
   return {tr:p.map(x=>x[0]).join(' w '),ar:p[0][1]+p.slice(1).map(x=>' و'+x[1]).join('')}}
 /* Ką sako balsas ir ką rodom po atsakymo: price – su valiuta; ar – arabiškas raštas (balsui), tr – transliteracija */
 function numSay(n,price){if(!AR)return {say:numPl(n)+(price?' '+zlPl(n):''),show:numPl(n)+(price?' '+zlPl(n):'')};
-  const a=numAr(n);return {say:a.ar+(price?' جنيه':''),show:a.ar+(price?' جنيه':'')+' · '+a.tr+(price?' gineeh':'')}}
+  const a=numAr(n);if(price&&n>=100&&n%100===0&&n!==200){a.tr=a.tr.replace(/miyya$/,'miit');a.ar=a.ar.replace(/مية$/,'ميت')} // prieš daiktavardį: miit gineeh, tultumiit gineeh
+  return {say:a.ar+(price?' جنيه':''),show:a.ar+(price?' جنيه':'')+' · '+a.tr+(price?' gineeh':'')}}
 const NUM_L=AR?['a4','a5']:['l4','l12']; // pamokos: skaičiai; didesni skaičiai ir kainos
 const NUM_R=[['0–10',0,10],['11–99',11,99],['100–999',100,999],['Kainos',1,999,1]];
 const numOpen=r=>!!S.done[NUM_L[0]]&&(r===0||!!S.done[NUM_L[1]]);
@@ -857,7 +858,7 @@ function finishEx(){EX.done=true;const vals=Object.values(EX.first),pct=Math.rou
   else if(id==='gday')markT('gr');
   else if(id.startsWith('st:')){const t=id.slice(3);S.gstep[t]=Math.max(S.gstep[t]||0,pct);markT('gr')}
   else if(id.startsWith('g:')){const t=id.slice(2);S.gram[t]=Math.max(S.gram[t]||0,pct);markT('gr')}
-  else{markT('ex');if(id!=='mix'&&id!=='num'){S.last[id]=pct;(S.hist[id]=S.hist[id]||[]).push({d:dkey(),p:pct});EX.l.words.forEach(w=>addCard(w[0],id));
+  else{markT(id==='num'?'num':'ex');if(id!=='mix'&&id!=='num'){S.last[id]=pct;(S.hist[id]=S.hist[id]||[]).push({d:dkey(),p:pct});EX.l.words.forEach(w=>addCard(w[0],id));
     if(pct>=80){if(!S.done[id])S.doneD[id]=dkey();S.done[id]=Math.max(S.done[id]||0,pct);
       if(id!=='custom')lessonSents(EX.l).forEach(x=>addCard(x.pl,id))}}} // išmokus pamoką, į kartojimą patenka ir dialogo sakiniai
   markDay(EX.ok)}

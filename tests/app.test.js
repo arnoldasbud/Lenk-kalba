@@ -160,3 +160,13 @@ test('hardWords: ≥4 klaidos, dar neišmoktas, tik žodžiai', () => {
   assert.deepEqual(PL.hardWords(), [w[1], w[0]]);
   S.cards = keep;
 });
+
+test('versija sutampa visose vietose', () => {
+  const fs = require('fs'), path = require('path');
+  const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  const html = rd('index.html'), sw = rd('sw.js');
+  const v = html.match(/const VERSION='([^']+)'/)[1];
+  assert.equal(JSON.parse(rd('version.json')).version, v);
+  assert.equal(sw.match(/const V='([^']+)'/)[1], v);
+  assert.deepEqual([...html.matchAll(/data-(?:pl|ar)\.js\?v=([\d.]+)/g)].map(m => m[1]), [v, v]);
+});
