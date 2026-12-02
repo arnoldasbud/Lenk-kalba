@@ -2,18 +2,22 @@
 
 Lenkų kalbos programėlė pradedantiesiems lietuviams, nuo nulio iki A1 lygio (CEFR).
 
-**Antras kursas – egiptiečių arabų kalba kelionėms.** Perjungiama mygtuku „Šiandien“ skiltyje arba Nustatymuose → Kursas. Atidarius appsą visada rodoma lenkų kalba. Kiekvieno kurso pažanga saugoma atskirai (`lenku-kalba-v1` ir `arabu-kalba-v1`). Arabų kurse: 16 pamokų, 4 etapai (pasisveikinimai ir skaičiai; kainos, derybos, kioskas, laikas; kavinė, restoranas, maistas; taksi, kelias, viešbutis, vaistinė), ~250 žodžių ir frazių arabiškai su lotyniška transliteracija, dialogai, 10 gramatikos temų ir neprivalomas raidynas (4 temos su skaitymo pratybomis). Rašoma transliteracija (atlaidžiai: be apostrofų, dvigubų raidžių), balsas ir balso atpažinimas ar-EG. Pamokose pastabos apie Tuniso tarmę ir prancūzų kalbą.
+**Antras kursas – egiptiečių arabų kalba kelionėms.** Perjungiama mygtuku „Šiandien“ skiltyje arba skiltyje „Daugiau“ → Kursas. Atidarius appsą visada rodoma lenkų kalba. Kiekvieno kurso pažanga saugoma atskirai (`lenku-kalba-v1` ir `arabu-kalba-v1`). Arabų kurse: 16 pamokų, 4 etapai (pasisveikinimai ir skaičiai; kainos, derybos, kioskas, laikas; kavinė, restoranas, maistas; taksi, kelias, viešbutis, vaistinė), ~250 žodžių ir frazių arabiškai su lotyniška transliteracija, dialogai, 13 gramatikos temų ir neprivalomas raidynas (4 temos su skaitymo pratybomis). Rašoma transliteracija (atlaidžiai: be apostrofų, dvigubų raidžių), balsas ir balso atpažinimas ar-EG. Pamokose pastabos apie Tuniso tarmę ir prancūzų kalbą.
 
 **Kursas:** 24 pamokos, 6 etapai po 4 pamokas (~2 savaitės etapui), ~370 žodžių. Kiekvienoje pamokoje gyvas dialogas, žodžiai, trumpa pastaba ir gramatikos užduotys.
 
-**Gramatika:** atskiras skyrius (Pamokos → Gramatika), 14 temų lietuviškai, suskaidytų į 45 mažus žingsnius (~255 užduotys). Kiekvienas žingsnis – viena taisyklė (pvz., galininkas: pirma vyr. g. negyvi, tada moteriška giminė, tada gyvi, tada po neiginio – kilmininkas). Žingsnis atsiveria, kai pradėta jo pamoka ir įveiktas ankstesnis tos temos žingsnis (≥80%). Žingsnio pratybos eina nuo atpažinimo prie gamybos: kuris sakinys teisingas → pasirink formą → parašyk pats → sumaišyta su ankstesniais žingsniais. Kasdienis kartojimas su intervalais, kuo geriau moki – tuo daugiau rašai pats. Visus žingsnius įveikus – temos testas, etapo teste – ir gramatikos rašymo užduotys. Remiamasi: Norris & Ortega (2000) – aiškus taisyklės paaiškinimas + praktika veiksmingiausi; VanPatten – apdorojimo mokymas (pirma suprasti formą sakinyje); DeKeyser – įgūdžių įgijimas (deklaratyvios žinios → praktika → automatizavimas); kaitaliojimas (interleaving) ir išdėstytas kartojimas (spacing).
+**Gramatika:** atskiras skyrius (Pamokos → Gramatika), 14 temų lietuviškai, suskaidytų į 45 mažus žingsnius (~260 užduočių). Kiekvienas žingsnis – viena taisyklė (pvz., galininkas: pirma vyr. g. negyvi, tada moteriška giminė, tada gyvi, tada po neiginio – kilmininkas). Žingsnis atsiveria, kai pradėta jo pamoka ir įveiktas ankstesnis tos temos žingsnis (≥80%). Žingsnio pratybos eina nuo atpažinimo prie gamybos: kuris sakinys teisingas → pasirink formą → parašyk pats → sumaišyta su ankstesniais žingsniais. Kasdienis kartojimas su intervalais, kuo geriau moki – tuo daugiau rašai pats. Visus žingsnius įveikus – temos testas, etapo teste – ir gramatikos rašymo užduotys. Remiamasi: Norris & Ortega (2000) – aiškus taisyklės paaiškinimas + praktika veiksmingiausi; VanPatten – apdorojimo mokymas (pirma suprasti formą sakinyje); DeKeyser – įgūdžių įgijimas (deklaratyvios žinios → praktika → automatizavimas); kaitaliojimas (interleaving) ir išdėstytas kartojimas (spacing).
 
 **Pratybos:** pasirinkti vertimą, atpažinti iš klausos, suprasti sakinį iš klausos, gramatikos formos, parašyti lenkiškai, sudėlioti sakinį, įrašyti praleistą žodį, diktantas. Vaidmenų žaidimas: atsakai už vieną dialogo pašnekovą raštu arba balsu (balso atpažinimas pl-PL, kur naršyklė palaiko).
 
 **Kartojimas:** žodžiai, dialogų sakiniai ir gramatikos užduotys (kasdienė užduotis „Gramatika“) kartojami su intervalais (1, 2, 4, 8, 16… dienų). Sakinių kortelės: naujos – diktantas, pažįstamos – parašyk ar pasakyk lenkiškai.
 
+**Papildomai:** skaičių ir kainų diktantas (skiltis „Kartoti“, atsiranda išmokus skaičių pamoką): programėlė pasako skaičių, tu įrašai skaitmenimis. Sunkių žodžių sąrašas: žodžiai, kuriuose suklysta 4 ir daugiau kartų, su sakiniu iš dialogo ir vieta savo užuominai. Testai: `npm test` (Node, be priklausomybių).
+
 **Progresija ir tikslai:**
 - nauja pamoka atsiranda ne dažniau kaip kas 2 dienas ir tik pakartojus šiandienos korteles;
+- žodis „moku“ – kai kartojime atsakytas teisingai po 1, 2 ir 4 dienų pertraukų; atsakymas be ženkliukų įskaitomas, bet lygio nekelia;
+- pamoka išmokta nuo 80% iš pirmo karto;
 - į kitą etapą – kai kiekvienos pamokos 80% žodžių „moku“, pratybos ≥80% dviem dienomis, etapo gramatikos žingsniai ≥80%, etapo testas ≥80% (jame ir ankstesnių etapų žodžiai) ir pažymėti kalbėjimo tikslai.
 
 ## Kuo remiasi
@@ -27,4 +31,4 @@ Garsas: telefono kalbos sintezė (lenkiškas balsas pl-PL, arabiškas ar-EG arba
 
 Atidaryti: https://arnoldasbud.github.io/Lenk-kalba/
 
-Viskas viename `index.html` faile, be priklausomybių (arabų kurso turinys – atskirame `<script>` bloke `AR_COURSE`). Pažanga saugoma naršyklėje (localStorage). Veikia be interneto (`sw.js`). Versija keičiama `index.html` (`VERSION`) ir `version.json`.
+Programa – viename `index.html` faile, be bibliotekų ir be build žingsnio; kurso turinys atskirai: lenkų – `data-pl.js`, arabų – `data-ar.js` (šriftai – iš Google Fonts, be interneto rodomas sisteminis šriftas). Pažanga saugoma naršyklėje (localStorage), kopiją galima atsisiųsti kaip failą (Daugiau → Pažanga). Veikia be interneto (`sw.js`). Versija keičiama `index.html` (`VERSION`), `version.json` ir `sw.js` (`CACHE`).
