@@ -317,11 +317,12 @@ function migrate(){const now=Date.now();if(!S.stageStart)S.stageStart=dkey();
   if(S.sched<6){const mv=(o,a,b)=>{if(!o||!(a in o))return;if(!(b in o)||(o[a].b||0)>(o[b].b||0))o[b]=o[a];delete o[a]};
     const ren=AR?{"harr":"haarr","mish harr":"mish haarr","batatis":"bataatis","bakshiish":"ba'shiish","ti'tarah eeh?":"ti'tirih eeh?","'aashit iidak!":"tislam iidak!","mumkin tsallahu?":"mumkin hadd yisallahu?",
       "w beed? w batatis?":"w beed? w bataatis?","batatis aywa, beed la'.":"bataatis aywa, beed la'.","il-akl da harr?":"il-akl da haarr?","'ayza mish harr, min fadlak. w min gheer basal.":"'ayza mish haarr, min fadlak. w min gheer basal.",
-      "ana ga'aan awi! ana bahibb il-akl il-harr.":"ana ga'aan awi! ana bahibb il-akl il-haarr.","laziiz awi! 'aashit iidak!":"laziiz awi! tislam iidak!","ahlan wa sahlan! owda raqam talatmiyya w khamsa.":"ahlan wa sahlan! owda raqam tultumiyya w khamsa.",
+      "ana ga'aan awi! ana bahibb il-akl il-harr.":"ana ga'aan awi! ana bahibb il-akl il-haarr.","laziiz awi! 'aashit iidak!":"laziiz awi! tislam iidak!","ahlan wa sahlan! owda raqam talatmiyya w khamsa.":"ahlan wa sahlan! ooda raqam tultumiyya w khamsa.",
       "w it-takyiif mish shaghghaal… mumkin tsallahu?":"w it-takyiif mish shaghghaal… mumkin hadd yisallahu?"}
      :{"Jutro będzie ciepło i słońce.":"Jutro będzie ciepło. Będzie słońce!","Na pewno! Chcę się dobrze nauczyć.":"Na pewno! Chcę się dobrze nauczyć polskiego."};
     for(const k in ren){mv(S.cards,k,ren[k]);mv(S.notes,k,ren[k])}
-    for(const k of Object.keys(S.gq||{})){const n=AR?k.replace(/\bharr\b/g,'haarr'):k.replace(/^Kino jest o/,'Film jest o');if(n!==k)mv(S.gq,k,n)}}
+    const fix=k=>AR?k.replace(/\bharr\b/g,'haarr').replace(/owd(?=a|iti)/g,'ood').replace(/(^|[\s(])ahwa\b/g,"$1'ahwa"):k.replace(/^Kino jest o/,'Film jest o'); // ir bendri rašybos pakeitimai: haarr, ooda, 'ahwa
+    for(const o of [S.cards,S.notes,S.gq])for(const k of Object.keys(o||{})){const n=fix(k);if(n!==k)mv(o,k,n)}}
   /* 1.12: arabų kurso žingsniai sugrupuoti iš naujo – įveiktas tas, kurio visi senieji žingsniai buvo įveikti arba visos užduotys jau atsakytos */
   if(S.sched<5){if(AR)for(const s of GSTEPS){const o=(s.old||[]).map(id=>S.gstep[id]||0);
       if(o.length&&o.every(p=>p>=80))S.gstep[s.id]=Math.max(S.gstep[s.id]||0,Math.min(...o));

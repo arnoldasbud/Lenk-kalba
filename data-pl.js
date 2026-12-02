@@ -117,7 +117,7 @@ const PL_LESSONS=[
  words:[["która jest godzina?","kelinta valanda?"],["godzina","valanda"],["minuta","minutė"],["pierwsza","pirma (valanda)"],["druga","antra (valanda)"],["trzecia","trečia (valanda)"],["ósma","aštunta (valanda)"],["dziewiąta","devinta (valanda)"],["o dziewiątej","devintą (valandą)"],["wpół do","pusė (8:30 = wpół do dziewiątej)"],["pół godziny","pusvalandis"],["za pięć minut","po penkių minučių"],["po południu","po pietų"],["pociąg","traukinys"],["jeszcze","dar"],["spokojnie","ramiai"]],
  dialog:[["Ania","Przepraszam, która jest godzina?","Atsiprašau, kelinta valanda?"],["Tomek","Jest wpół do dziewiątej.","Pusė devynių."],["Ania","Oj! Pociąg jest o dziewiątej!","Oi! Traukinys devintą!"],["Tomek","Spokojnie, masz jeszcze pół godziny.","Ramiai, dar turi pusvalandį."],["Ania","A o której jest autobus na dworzec?","O kelintą autobusas į stotį?"],["Tomek","Za pięć minut. Tam, na przystanku.","Po penkių minučių. Ten, stotelėje."],["Ania","Dziękuję!","Ačiū!"]]},
 
-{id:"l7",t:"Mieste",d:"Kelio klausimas, transportas",
+{id:"l7",t:"Mieste",d:"Klausiame kelio, transportas",
  tip:`<p><b>W lewo</b> = į kairę (kryptis), <b>po lewej</b> = kairėje (vieta). Taip pat <b>w prawo</b> ir <b>po prawej</b>.</p>
  <p>Kai kas nors padėkoja, atsakoma <b>nie ma za co</b> (nėra už ką).</p>`,
  words:[["dworzec","stotis"],["przystanek","stotelė"],["ulica","gatvė"],["prosto","tiesiai"],["w lewo","į kairę"],["w prawo","į dešinę"],["potem","paskui"],["daleko","toli"],["blisko","arti"],["tutaj","čia"],["tam","ten"],["autobus","autobusas"],["tramwaj","tramvajus"],["bilet","bilietas"],["pieszo","pėsčiomis"],["nie ma za co","nėra už ką"],["kiosk","kioskas"]],

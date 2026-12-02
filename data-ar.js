@@ -21,8 +21,8 @@ lessons:[
  <p><b>Tunise</b> sveikinasi <i>'asleema</i> (labas), <i>labess?</i> (kaip sekasi?) ir dažnai prancūziškai: <i>bonjour, ça va?</i></p>`,
  words:[["ahlan","labas, sveikas","أهلاً"],["ahlan wa sahlan","sveiki atvykę","أهلاً وسهلاً"],["is-salaamu 'aleekum","sveiki (taika jums)","السلام عليكم"],["wa 'aleekum is-salaam","ir jums taika (atsakymas)","وعليكم السلام"],["sabaah il-kheer","labas rytas","صباح الخير"],["sabaah in-nuur","labas rytas (atsakymas)","صباح النور"],["masaa' il-kheer","labas vakaras","مساء الخير"],["masaa' in-nuur","labas vakaras (atsakymas)","مساء النور"],["izzayyak?","kaip sekasi? (vyrui)","إزيك؟"],["izzayyik?","kaip sekasi? (moteriai)","إزيك؟"],["kwayyis","gerai (sako vyras)","كويس"],["kwayyisa","gerai (sako moteris)","كويسة"],["il-hamdu lillaah","ačiū Dievui (viskas gerai)","الحمد لله"],["ma'a s-salaama","viso gero","مع السلامة"],["tisbah 'ala kheer","labos nakties (vyrui)","تصبح على خير"]],
  dialog:[["Ahmedas","sabaah il-kheer!","Labas rytas!","صباح الخير!"],["Mona","sabaah in-nuur! izzayyak?","Labas rytas! Kaip sekasi?","صباح النور! إزيك؟"],["Ahmedas","kwayyis, il-hamdu lillaah. w inti?","Gerai, ačiū Dievui. O tu?","كويس، الحمد لله. وإنتي؟"],["Mona","kwayyisa, il-hamdu lillaah.","Gerai, ačiū Dievui.","كويسة، الحمد لله."],["Ahmedas","yalla, ma'a s-salaama!","Na, viso gero!","يلا، مع السلامة!"],["Mona","ma'a s-salaama, ya Ahmad!","Viso gero, Ahmedai!","مع السلامة يا أحمد!"]],
- gr:[["sabaah il-kheer! – sabaah ___!","in-nuur","Labas rytas! – Labas rytas! (atsakymas)",["il-kheer","is-salaam"],"ats","صباح الخير! – صباح النور!"],
-     ["masaa' il-kheer! – masaa' ___!","in-nuur","Labas vakaras! – Labas vakaras! (atsakymas)",["il-kheer","ahlan"],"ats","مساء الخير! – مساء النور!"],
+ gr:[["sabaah il-kheer! – sabaah ___!","in-nuur","Labas rytas! – Labas rytas! (atsakymas)",["il-hamdu","is-salaam"],"ats","صباح الخير! – صباح النور!"],
+     ["masaa' il-kheer! – masaa' ___!","in-nuur","Labas vakaras! – Labas vakaras! (atsakymas)",["il-hamdu","ahlan"],"ats","مساء الخير! – مساء النور!"],
      ["is-salaamu 'aleekum! – wa 'aleekum ___!","is-salaam","Sveiki! – Ir jums taika!",["in-nuur","il-kheer"],"ats","السلام عليكم! – وعليكم السلام!"],
      ["ana ___, il-hamdu lillaah. (sako vyras)","kwayyis","Man gerai, ačiū Dievui.",["kwayyisa","kwayyisiin"],"gim","أنا كويس، الحمد لله."],
      ["ana ___, il-hamdu lillaah. (sako moteris)","kwayyisa","Man gerai, ačiū Dievui.",["kwayyis","kwayyisiin"],"gim","أنا كويسة، الحمد لله."]]},
@@ -136,18 +136,18 @@ lessons:[
      ["ana hina ___. (šiandien)","innaharda","Aš čia šiandien.",["bukra","imbaarih"],"time","أنا هنا النهارده."]]},
 
 {id:"a9",t:"Kavinėje",d:"Arbata, kava, cukrus",
- tip:`<p>Egipte užsisakoma taip: <b>skaičius + gėrimas</b>: <i>waahid shaay</i> (vieną arbatą), <i>itneen ahwa</i> (dvi kavas).</p>
- <p>Turkiška kava (<i>ahwa</i>) užsisakoma pagal cukrų: <i>saada</i> – be cukraus, <i>mazbuut</i> – vidutiniškai saldi, <i>ziyaada</i> – saldi.</p>
+ tip:`<p>Egipte užsisakoma taip: <b>skaičius + gėrimas</b>: <i>waahid shaay</i> (vieną arbatą), <i>itneen 'ahwa</i> (dvi kavas).</p>
+ <p>Turkiška kava (<i>'ahwa</i>) užsisakoma pagal cukrų: <i>saada</i> – be cukraus, <i>mazbuut</i> – vidutiniškai saldi, <i>ziyaada</i> – saldi.</p>
  <p><b>Su</b> – <b>bi-</b>: <i>shaay bi-na'naa'</i> (arbata su mėtomis), <i>bi-laban</i> (su pienu). <b>Be</b> – <b>min gheer</b>: <i>min gheer sukkar</i>.</p>
  <p>Mandagiai „jūs“ – <i>hadritak</i> (vyrui), <i>hadritik</i> (moteriai). Padavėjas atsakys <i>haadir</i> – „bus padaryta“.</p>
  <p><b>Tunise:</b> kava – <i>qahwa</i> arba <i>café</i>, arbata – <i>tey</i> (dažnai su pinijų riešutais).</p>`,
- words:[["ahwa","kava; kavinė","قهوة"],["shaay","arbata","شاي"],["waahid shaay","vieną arbatą","واحد شاي"],["bi-na'naa'","su mėtomis","بنعناع"],["bi-laban","su pienu","بلبن"],["sukkar","cukrus","سكر"],["min gheer sukkar","be cukraus","من غير سكر"],["shwayya","truputį","شوية"],["mazbuut","vidutiniškai saldi (kava)","مظبوط"],["saada","be cukraus (kava)","سادة"],["'asiir manga","mangų sultys","عصير مانجة"],["'asiir lamuun","citrinų gėrimas","عصير لمون"],["kubbaaya","stiklinė","كوباية"],["tishrab eeh?","ką gersi? (vyrui)","تشرب إيه؟"],["haadir","gerai, bus padaryta","حاضر"]],
- dialog:[["Padavėjas","ahlan wa sahlan! tishrab eeh?","Sveiki atvykę! Ką gersite?","أهلاً وسهلاً! تشرب إيه؟"],["Turistas","waahid shaay bi-na'naa', min fadlak.","Vieną arbatą su mėtomis, prašau.","واحد شاي بنعناع من فضلك."],["Padavėjas","sukkar?","Cukraus?","سكر؟"],["Turistas","aywa, sukkar shwayya.","Taip, truputį cukraus.","أيوه، سكر شوية."],["Padavėjas","w hadritik, ya madaam?","O jūs, ponia?","وحضرتك يا مدام؟"],["Turistė","ahwa mazbuut, w 'asiir manga.","Vidutiniškai saldžią kavą ir mangų sulčių.","قهوة مظبوط، وعصير مانجة."],["Padavėjas","haadir!","Bus padaryta!","حاضر!"]],
+ words:[["'ahwa","kava; kavinė","قهوة"],["shaay","arbata","شاي"],["waahid shaay","vieną arbatą","واحد شاي"],["bi-na'naa'","su mėtomis","بنعناع"],["bi-laban","su pienu","بلبن"],["sukkar","cukrus","سكر"],["min gheer sukkar","be cukraus","من غير سكر"],["shwayya","truputį","شوية"],["mazbuut","vidutiniškai saldi (kava)","مظبوط"],["saada","be cukraus (kava)","سادة"],["'asiir manga","mangų sultys","عصير مانجة"],["'asiir lamuun","citrinų gėrimas","عصير لمون"],["kubbaaya","stiklinė","كوباية"],["tishrab eeh?","ką gersi? (vyrui)","تشرب إيه؟"],["haadir","gerai, bus padaryta","حاضر"]],
+ dialog:[["Padavėjas","ahlan wa sahlan! tishrab eeh?","Sveiki atvykę! Ką gersite?","أهلاً وسهلاً! تشرب إيه؟"],["Turistas","waahid shaay bi-na'naa', min fadlak.","Vieną arbatą su mėtomis, prašau.","واحد شاي بنعناع من فضلك."],["Padavėjas","sukkar?","Cukraus?","سكر؟"],["Turistas","aywa, sukkar shwayya.","Taip, truputį cukraus.","أيوه، سكر شوية."],["Padavėjas","w hadritik, ya madaam?","O jūs, ponia?","وحضرتك يا مدام؟"],["Turistė","'ahwa mazbuut, w 'asiir manga.","Vidutiniškai saldžią kavą ir mangų sulčių.","قهوة مظبوط، وعصير مانجة."],["Padavėjas","haadir!","Bus padaryta!","حاضر!"]],
  gr:[["___ shaay, min fadlak. (vieną)","waahid","Vieną arbatą, prašau.",["itneen","ana"],"num","واحد شاي من فضلك."],
-     ["___ ahwa, min fadlak. (dvi)","itneen","Dvi kavas, prašau.",["waahid","talaata"],"num","اتنين قهوة من فضلك."],
+     ["___ 'ahwa, min fadlak. (dvi)","itneen","Dvi kavas, prašau.",["waahid","talaata"],"num","اتنين قهوة من فضلك."],
      ["shaay min ___ sukkar","gheer","Arbata be cukraus",["fadlak","bass"],"bi","شاي من غير سكر"],
      ["shaay ___-na'naa'","bi","Arbata su mėtomis",["min","wi"],"bi","شاي بنعناع"],
-     ["ana ___ ahwa. (sako moteris)","'ayza","Aš noriu kavos.",["'aayiz","mish"],"ayiz","أنا عايزة قهوة."]]},
+     ["ana ___ 'ahwa. (sako moteris)","'ayza","Aš noriu kavos.",["'aayiz","mish"],"ayiz","أنا عايزة قهوة."]]},
 
 {id:"a10",t:"Restorane",d:"Staliukas, meniu, sąskaita",
  tip:`<p><b>Il-</b> (arba <i>el-</i>) – artikelis, kaip anglų <i>the</i>: <i>menyu</i> → <i>il-menyu</i>. Prieš kai kurias raides (t, d, s, sh, r, z, n…) jis susilieja: <i>is-sukkar, ish-shaay, ir-rihla</i>. Tai vadinama „saulės raidėmis“.</p>
@@ -179,7 +179,7 @@ lessons:[
 {id:"a12",t:"Skonis ir pageidavimai",d:"Aštru, skanu, dar, užtenka",
  tip:`<p><b>Mėgstu</b> – <i>ana bahibb…</i>, <b>nemėgstu</b> – <i>mabahibbish…</i>. Neiginys čia apgaubia žodį: <b>ma-</b>…<b>-sh</b>, kaip prancūzų <i>ne… pas</i>.</p>
  <p>Būsenos keičiasi pagal lytį: vyras – <i>ga'aan</i> (alkanas), moteris – <i>ga'aana</i>; <i>'atshaan / 'atshaana</i> (ištroškęs), <i>shab'aan / shab'aana</i> (sotus).</p>
- <p>Jei nevalgai aštraus, visada sakyk <i>mish haarr, min fadlak</i>. Pagyrimas virėjui – <i>tislam iidak!</i> (tebūna sveikos tavo rankos).</p>`,
+ <p>Jei nevalgai aštraus, visada sakyk <i>mish haarr, min fadlak</i>. Gatvėje aštrų maistą dažniau vadina <i>harraa'</i>. Pagyrimas virėjui – <i>tislam iidak!</i> (tebūna sveikos tavo rankos).</p>`,
  words:[["haarr","aštrus","حار"],["mish haarr","neaštrus","مش حار"],["hilw","saldus; gražus, geras","حلو"],["maalih","sūrus","مالح"],["sukhn","karštas","سخن"],["saa'i'","šaltas","ساقع"],["ziyaada","daugiau, papildomai","زيادة"],["kifaaya","užtenka","كفاية"],["ga'aan","alkanas (vyras)","جعان"],["'atshaan","ištroškęs (vyras)","عطشان"],["shab'aan","sotus (vyras)","شبعان"],["ana bahibb…","aš mėgstu…","أنا بحب…"],["mabahibbish…","aš nemėgstu…","مبحبش…"],["min gheer basal","be svogūnų","من غير بصل"],["tislam iidak!","auksinės rankos! (pagyrimas virėjui)","تسلم إيدك!"]],
  dialog:[["Turistė","il-akl da haarr?","Ar šis maistas aštrus?","الأكل ده حار؟"],["Padavėjas","shwayya.","Truputį.","شوية."],["Turistė","'ayza mish haarr, min fadlak. w min gheer basal.","Noriu neaštraus, prašau. Ir be svogūnų.","عايزة مش حار من فضلك. ومن غير بصل."],["Padavėjas","haadir. w inta, ya basha?","Gerai. O jūs, pone?","حاضر. وإنت يا باشا؟"],["Turistas","ana ga'aan awi! ana bahibb il-akl il-haarr.","Aš labai alkanas! Mėgstu aštrų maistą.","أنا جعان أوي! أنا بحب الأكل الحار."],["Padavėjas","itfaddal. il-akl 'agabak?","Prašom. Ar patiko maistas?","اتفضل. الأكل عجبك؟"],["Turistas","laziiz awi! tislam iidak!","Labai skanu! Auksinės rankos!","لذيذ أوي! تسلم إيدك!"]],
  gr:[["ana ___ awi. (alkanas, vyras)","ga'aan","Aš labai alkanas.",["'atshaan","shab'aan"],"adj","أنا جعان أوي."],
@@ -201,7 +201,7 @@ lessons:[
      ["___ lil-mataar?","bikaam","Kiek kainuos iki oro uosto?",["imta","feen"],"q","بكام للمطار؟"],
      ["shaghghal ___-'addaad.","il","Įjunk skaitiklį.",["ish","li"],"al","شغل العداد."]]},
 
-{id:"a14",t:"Kelio klausimas",d:"Kur yra? Į dešinę, į kairę",
+{id:"a14",t:"Klausiame kelio",d:"Kur yra? Į dešinę, į kairę",
  tip:`<p><b>Feen?</b> (kur?) eina sakinio gale: <i>il-mat-haf feen?</i> – muziejus kur? Labai patogu: pasakyk vietą ir pridėk <i>feen</i>.</p>
  <p>Kryptys: <i>yimiin</i> (dešinėn), <i>shimaal</i> (kairėn), <i>'ala tuul</i> (tiesiai). Vieta: <i>ganb</i> (šalia), <i>'uddaam</i> (priešais), <i>wara</i> (už).</p>
  <p>Vyrui sakoma <i>khud yimiin</i> (suk dešinėn), moteriai – <i>khudi yimiin</i>.</p>
@@ -218,13 +218,13 @@ lessons:[
  tip:`<p><b>Turiu</b> – <i>'andi</i> (pažodžiui „pas mane“): <i>'andi hagz</i> – turiu rezervaciją, <i>'andi mushkila</i> – turiu problemą. Neturiu – <i>ma'andiish</i>.</p>
  <p>Kas neveikia: <i>mish shaghghaal</i> (vyr. g.: it-takyiif, il-wayfay), <i>mish shaghghaala</i> (mot. g.: il-lamba – lemputė).</p>
  <p>Aukštai: <i>id-door il-awwil</i> (pirmas), <i>it-taani</i> (antras), <i>it-taalit</i> (trečias).</p>`,
- words:[["'andi hagz","turiu rezervaciją","عندي حجز"],["bi-ism…","vardu…","باسم…"],["owda","kambarys","أوضة"],["muftaah","raktas","مفتاح"],["it-takyiif","kondicionierius","التكييف"],["mish shaghghaal","neveikia (vyr. g.)","مش شغال"],["il-wayfay","bevielis internetas","الواي فاي"],["il-baswerd","slaptažodis","الباسورد"],["il-fitaar","pusryčiai","الفطار"],["fuuta","rankšluostis","فوطة"],["mayya sukhna","karštas vanduo","مية سخنة"],["il-asanseer","liftas","الأسانسير"],["id-door","aukštas","الدور"],["il-hammaam","vonios kambarys, tualetas","الحمام"],["'andi mushkila","turiu problemą","عندي مشكلة"],["mumkin hadd yisallahu?","ar gali kas nors pataisyti?","ممكن حد يصلحه؟"]],
- dialog:[["Turistas","masaa' il-kheer. 'andi hagz bi-ism Jonas.","Labas vakaras. Turiu rezervaciją Jono vardu.","مساء الخير. عندي حجز باسم يوناس."],["Registratorė","ahlan wa sahlan! owda raqam tultumiyya w khamsa.","Sveiki atvykę! Kambarys numeris 305.","أهلاً وسهلاً! أوضة رقم تلتمية وخمسة."],["Turistas","il-fitaar imta?","Kada pusryčiai?","الفطار إمتى؟"],["Registratorė","min sab'a l-'ashara is-subh.","Nuo septynių iki dešimt ryto.","من سبعة لعشرة الصبح."],["Turistas","w il-baswerd bitaa' il-wayfay?","O koks wifi slaptažodis?","والباسورد بتاع الواي فاي؟"],["Registratorė","maktuub 'ala il-kart.","Užrašytas ant kortelės.","مكتوب على الكارت."],["Turistas","w it-takyiif mish shaghghaal… mumkin hadd yisallahu?","O kondicionierius neveikia… Ar gali kas nors pataisyti?","والتكييف مش شغال… ممكن حد يصلحه؟"],["Registratorė","haadir, dilwa'ti!","Žinoma, tuoj pat!","حاضر، دلوقتي!"]],
+ words:[["'andi hagz","turiu rezervaciją","عندي حجز"],["bi-ism…","vardu…","باسم…"],["ooda","kambarys","أوضة"],["muftaah","raktas","مفتاح"],["it-takyiif","kondicionierius","التكييف"],["mish shaghghaal","neveikia (vyr. g.)","مش شغال"],["il-wayfay","bevielis internetas","الواي فاي"],["il-baswerd","slaptažodis","الباسورد"],["il-fitaar","pusryčiai","الفطار"],["fuuta","rankšluostis","فوطة"],["mayya sukhna","karštas vanduo","مية سخنة"],["il-asanseer","liftas","الأسانسير"],["id-door","aukštas","الدور"],["il-hammaam","vonios kambarys, tualetas","الحمام"],["'andi mushkila","turiu problemą","عندي مشكلة"],["mumkin hadd yisallahu?","ar gali kas nors pataisyti?","ممكن حد يصلحه؟"]],
+ dialog:[["Turistas","masaa' il-kheer. 'andi hagz bi-ism Jonas.","Labas vakaras. Turiu rezervaciją Jono vardu.","مساء الخير. عندي حجز باسم يوناس."],["Registratorė","ahlan wa sahlan! ooda raqam tultumiyya w khamsa.","Sveiki atvykę! Kambarys numeris 305.","أهلاً وسهلاً! أوضة رقم تلتمية وخمسة."],["Turistas","il-fitaar imta?","Kada pusryčiai?","الفطار إمتى؟"],["Registratorė","min sab'a l-'ashara is-subh.","Nuo septynių iki dešimt ryto.","من سبعة لعشرة الصبح."],["Turistas","w il-baswerd bitaa' il-wayfay?","O koks wifi slaptažodis?","والباسورد بتاع الواي فاي؟"],["Registratorė","maktuub 'ala il-kart.","Užrašytas ant kortelės.","مكتوب على الكارت."],["Turistas","w it-takyiif mish shaghghaal… mumkin hadd yisallahu?","O kondicionierius neveikia… Ar gali kas nors pataisyti?","والتكييف مش شغال… ممكن حد يصلحه؟"],["Registratorė","haadir, dilwa'ti!","Žinoma, tuoj pat!","حاضر، دلوقتي!"]],
  gr:[["___ hagz bi-ism Jonas.","'andi","Turiu rezervaciją Jono vardu.",["ana","mish"],"poss","عندي حجز باسم يوناس."],
      ["it-takyiif ___ shaghghaal.","mish","Kondicionierius neveikia.",["la'","mafiish"],"neg","التكييف مش شغال."],
      ["il-fitaar ___? – is-saa'a sab'a.","imta","Kada pusryčiai? – Septintą.",["feen","bikaam"],"q","الفطار إمتى؟ – الساعة سبعة."],
      ["___ fuuta? (ar yra)","fiih","Ar yra rankšluostis?",["mafiish","'andi"],"fiih","فيه فوطة؟"],
-     ["___ mushkila fil-owda.","'andi","Turiu problemą kambaryje.",["mafiish","ana"],"poss","عندي مشكلة في الأوضة."]]},
+     ["___ mushkila fil-ooda.","'andi","Turiu problemą kambaryje.",["mafiish","ana"],"poss","عندي مشكلة في الأوضة."]]},
 
 {id:"a16",t:"Pagalba ir sveikata",d:"Vaistinė, gydytojas, skauda",
  tip:`<p>Vaistinė Egipte – <b>agzakhaana</b> (arba <i>saydaliyya</i>). Vaistininkai dažnai kalba angliškai ir daug vaistų parduoda be recepto.</p>
@@ -293,9 +293,9 @@ grammar:[
  <tr><td>ة</td><td>taa' marbuuta</td><td>žodžio gale <b>-a</b> (dažnai moteriška giminė)</td></tr>
  <tr><td data-say="ال">ال</td><td>alif laam</td><td>artikelis il- (el-)</td></tr>
  </table>
- <p>Pavyzdžiai: <span data-say="قهوة">قهوة</span> ahwa (kava – ق tariama kaip '), <span data-say="كبير">كبير</span> kibiir (didelis), <span data-say="فول">فول</span> fuul, <span data-say="مفتاح">مفتاح</span> muftaah (raktas), <span data-say="البحر">البحر</span> il-bahr (jūra).</p>
+ <p>Pavyzdžiai: <span data-say="قهوة">قهوة</span> 'ahwa (kava – ق tariama kaip '), <span data-say="كبير">كبير</span> kibiir (didelis), <span data-say="فول">فول</span> fuul, <span data-say="مفتاح">مفتاح</span> muftaah (raktas), <span data-say="البحر">البحر</span> il-bahr (jūra).</p>
  <p>Dabar jau gali perskaityti daugumą užrašų: <span data-say="مطعم">مطعم</span> mat'am (restoranas), <span data-say="صيدلية">صيدلية</span> saydaliyya (vaistinė).</p>`,
- items:[["___ = m","م","Kuri raidė yra m?",["ل","ك"],"abc4","م"],["___ = l","ل","Kuri raidė yra l?",["م","ف"],"abc4","ل"],["___ = f","ف","Kuri raidė yra f?",["ق","ك"],"abc4","ف"],["قهوة = ___","ahwa","kava",["kibiir","fuul"],"abc4","قهوة"],["كبير = ___","kibiir","didelis",["ahwa","muftaah"],"abc4","كبير"],["فول = ___","fuul","pupelių troškinys",["kibiir","il-bahr"],"abc4","فول"],["البحر = ___","il-bahr","jūra",["ahwa","fuul"],"abc4","البحر"],["مطعم = ___","mat'am","restoranas",["muftaah","saydaliyya"],"abc4","مطعم"]]},
+ items:[["___ = m","م","Kuri raidė yra m?",["ل","ك"],"abc4","م"],["___ = l","ل","Kuri raidė yra l?",["م","ف"],"abc4","ل"],["___ = f","ف","Kuri raidė yra f?",["ق","ك"],"abc4","ف"],["قهوة = ___","'ahwa","kava",["kibiir","fuul"],"abc4","قهوة"],["كبير = ___","kibiir","didelis",["'ahwa","muftaah"],"abc4","كبير"],["فول = ___","fuul","pupelių troškinys",["kibiir","il-bahr"],"abc4","فول"],["البحر = ___","il-bahr","jūra",["'ahwa","fuul"],"abc4","البحر"],["مطعم = ___","mat'am","restoranas",["muftaah","saydaliyya"],"abc4","مطعم"]]},
 {id:"ats",t:"Pasisveikinimai ir atsakymai",from:"a1",
  ex:`<p>Egiptiečiai į pasisveikinimą atsako „veidrodžiu“ – kartoja pradžią, bet pakeičia antrą žodį į dar gražesnį:</p>
  <table class="snd"><tr><td data-say="صباح الخير">sabaah il-kheer</td><td>→</td><td data-say="صباح النور">sabaah in-nuur</td></tr>
@@ -330,7 +330,7 @@ grammar:[
  <tr><td><b>-ik</b></td><td>tavo (moteriai)</td><td>ismik</td></tr>
  <tr><td><b>-u</b></td><td>jo</td><td>ismu</td></tr>
  <tr><td><b>-ha</b></td><td>jos</td><td>ismaha</td></tr></table>
- <p>Žodžiai su <b>-a</b> gale (<i>shanta</i> – krepšys, <i>owda</i> – kambarys) gauna <b>t</b>: <i>shantiti</i>, <i>owditi</i>.</p>
+ <p>Žodžiai su <b>-a</b> gale (<i>shanta</i> – krepšys, <i>ooda</i> – kambarys) gauna <b>t</b>: <i>shantiti</i>, <i>ooditi</i>.</p>
  <p><b>Turiu</b> – <i>'andi</i> (pažodžiui „pas mane“): <i>'andi hagz</i> (turiu rezervaciją), <i>'andi sudaa'</i> (man skauda galvą). <i>'andak?</i> – ar turi? (vyrui).</p>`},
 {id:"q",t:"Klausiamieji žodžiai",from:"a3",
  ex:`<p>Egipte klausiamasis žodis dažniausiai eina <b>sakinio gale</b>:</p>
@@ -341,7 +341,7 @@ grammar:[
  <tr><td><b>kaam?</b></td><td>kiek?</td><td>is-saa'a kaam?</td></tr>
  <tr><td><b>bikaam?</b></td><td>kiek kainuoja?</td><td>da bikaam?</td></tr>
  <tr><td><b>izzaay?</b></td><td>kaip?</td><td>izzayyak? (kaip tu?)</td></tr>
- <tr><td><b>walla</b></td><td>ar (renkantis)</td><td>shaay walla ahwa?</td></tr></table>
+ <tr><td><b>walla</b></td><td>ar (renkantis)</td><td>shaay walla 'ahwa?</td></tr></table>
  <p>Klausimas „taip / ne“ – tas pats sakinys su klausiama intonacija: <i>fiih mayya?</i> – ar yra vandens?</p>`},
 {id:"num",t:"Skaičiai ir arabiški skaitmenys",from:"a4",
  ex:`<table class="snd"><tr><td>٠ sifr</td><td>١ waahid</td><td>٢ itneen</td><td>٣ talaata</td></tr>
@@ -349,17 +349,17 @@ grammar:[
  <tr><td>٨ tamanya</td><td>٩ tis'a</td><td>١٠ 'ashara</td><td>١٠٠ miyya</td></tr></table>
  <p><b>11–19:</b> -aashar (hidaashar, itnaashar, talattaashar…). <b>Dešimtys:</b> -iin ('ishriin, talatiin, arbi'iin…).</p>
  <p><b>Vienetai pirma:</b> <i>khamsa w talatiin</i> = 35, <i>miyya w 'ishriin</i> = 120.</p>
- <p>Užsakant <b>skaičius eina pirma</b>: <i>waahid shaay</i>, <i>itneen ahwa</i>, <i>talaata koshari</i>.</p>
+ <p>Užsakant <b>skaičius eina pirma</b>: <i>waahid shaay</i>, <i>itneen 'ahwa</i>, <i>talaata koshari</i>.</p>
  <p>Du daiktai – galūnė <b>-een</b>: <i>tazkarteen</i> (du bilietai). Nuo 11 žodis vienaskaitos: <i>khamsiin gineeh</i>.</p>`},
 {id:"adj",t:"Būdvardžiai: giminė ir „labai“",from:"a6",
  ex:`<p>Būdvardis eina <b>po</b> daiktavardžio ir derinasi su gimine. Moteriškoji giminė – galūnė <b>-a</b>:</p>
  <table class="snd"><tr><td>kibiir → kibiira</td><td>didelis → didelė</td></tr><tr><td>hilw → hilwa</td><td>gražus → graži</td></tr><tr><td>mashwi → mashwiyya</td><td>keptas ant grotelių</td></tr><tr><td>ga'aan → ga'aana</td><td>alkanas → alkana</td></tr></table>
- <p>Moteriškos giminės žodžiai dažnai baigiasi <b>-a</b>: <i>hadiyya, mayya, shurba, owda</i>. Daiktų daugiskaita (<i>firaakh</i>) irgi derinama kaip moteriškoji.</p>
+ <p>Moteriškos giminės žodžiai dažnai baigiasi <b>-a</b>: <i>hadiyya, mayya, shurba, ooda</i>. Daiktų daugiskaita (<i>firaakh</i>) irgi derinama kaip moteriškoji.</p>
  <p><b>Labai</b> – <i>awi</i>, eina po būdvardžio: <i>ghaali awi</i> (labai brangu), <i>laziiz awi</i> (labai skanu).</p>
  <p><b>Taani / taanya</b> – kitas, kita: <i>haaga taanya?</i> – dar kas nors?</p>`},
 {id:"ayiz",t:"Noriu, galima, mėgstu",from:"a6",
  ex:`<p>Trys žodžiai, su kuriais pasakysi beveik viską:</p>
- <table class="snd"><tr><td><b>'aayiz / 'ayza</b></td><td>noriu (vyras / moteris)</td><td>'aayiz shaay. 'ayza ahwa.</td></tr>
+ <table class="snd"><tr><td><b>'aayiz / 'ayza</b></td><td>noriu (vyras / moteris)</td><td>'aayiz shaay. 'ayza 'ahwa.</td></tr>
  <tr><td><b>mumkin…?</b></td><td>ar galima…?</td><td>mumkin il-hisaab? mumkin adfa' bil-kart?</td></tr>
  <tr><td><b>bahibb</b></td><td>mėgstu</td><td>ana bahibb il-akl il-masri.</td></tr></table>
  <p><i>Mumkin</i> skamba mandagiau nei <i>'aayiz</i>. Paprasčiausia: <i>mumkin</i> + daiktas: <i>mumkin mayya?</i> – ar galima vandens?</p>
@@ -374,7 +374,7 @@ grammar:[
  <p><i>imbaarih</i> (vakar) – <i>innaharda</i> (šiandien) – <i>bukra</i> (rytoj). <i>Is-subh</i> (ryte), <i>bil-leel</i> (vakare).</p>
  <p>Po, prieš: <i>ba'd il-akl</i> (po valgio), <i>'abl il-akl</i> (prieš valgį). Nuo… iki: <i>min sab'a l-'ashara</i>.</p>`},
 {id:"bi",t:"Su ir be: bi-, min gheer",from:"a9",
- ex:`<p><b>Bi-</b> (su) prisijungia prie žodžio: <i>shaay bi-na'naa'</i> (su mėtomis), <i>ahwa bi-laban</i> (su pienu), <i>bil-kart</i> (kortele).</p>
+ ex:`<p><b>Bi-</b> (su) prisijungia prie žodžio: <i>shaay bi-na'naa'</i> (su mėtomis), <i>'ahwa bi-laban</i> (su pienu), <i>bil-kart</i> (kortele).</p>
  <p><b>Min gheer</b> – be: <i>min gheer sukkar</i>, <i>min gheer basal</i>, <i>min gheer talg</i> (be ledo).</p>
  <p><b>Li-</b> – kam, iki: <i>tarabeeza li-itneen</i> (staliukas dviem), <i>bikaam lil-mataar?</i> (kiek iki oro uosto?).</p>
  <p>Kaina: <i>bi-</i> + skaičius: <i>da b-'ishriin</i> – tai už dvidešimt.</p>`},
@@ -400,7 +400,7 @@ stages:[
  speak:["Perskaityk garsiai 5 kainas iš savo čekių arabiškai (pvz. khamsa w 'ishriin gineeh).","Suvaidink derybas: paklausk kainos, pasakyk ghaali awi ir pasiūlyk pusę.","Paklausk kioske: fiih mayya sa''a? fiih kriim shams?","Pasakyk, kelinta dabar valanda, ir kada rytoj keliesi."]},
 {t:"Maistas ir gėrimai",focus:"Kavinė, restoranas, gatvės maistas ir skoniai.",lessons:["a9","a10","a11","a12"],
  say:["Užsisakau gėrimą: kiek, su kuo ir kiek cukraus","Restorane paprašau staliuko, rekomendacijos ir sąskaitos","Pasakau, ko nenoriu (neaštraus, be svogūnų) ir ką mėgstu"],
- speak:["Užsisakyk garsiai: waahid shaay bi-na'naa' w itneen ahwa mazbuut.","Paprašyk staliuko dviem ir sąskaitos.","Įvardink arabiškai 6 patiekalus, kuriuos norėtum paragauti.","Pasakyk, ką mėgsti ir ko nemėgsti: ana bahibb…, mabahibbish…"]},
+ speak:["Užsisakyk garsiai: waahid shaay bi-na'naa' w itneen 'ahwa mazbuut.","Paprašyk staliuko dviem ir sąskaitos.","Įvardink arabiškai 6 patiekalus, kuriuos norėtum paragauti.","Pasakyk, ką mėgsti ir ko nemėgsti: ana bahibb…, mabahibbish…"]},
 {t:"Keliaujame",focus:"Taksi, kelio klausimas, viešbutis ir pagalba.",lessons:["a13","a14","a15","a16"],
  say:["Pasakau taksistui, kur nuvežti, ir susitariu dėl kainos","Paklausiu kelio ir suprantu: tiesiai, dešinėn, kairėn","Viešbutyje užsiregistruoju ir pasakau, kas neveikia","Vaistinėje pasakau, kas skauda"],
  speak:["Pasakyk taksistui: waddiini il-fundu', bikaam?","Paaiškink kelią nuo savo namų iki parduotuvės arabiškai.","Užsiregistruok viešbutyje: 'andi hagz bi-ism…","Pasakyk, kas tau skauda, ir paprašyk pagalbos."]}
