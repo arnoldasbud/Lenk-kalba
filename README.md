@@ -29,4 +29,4 @@ Garsas: telefono kalbos sintezė (lenkiškas balsas pl-PL, arabiškas ar-EG arba
 
 Atidaryti: https://arnoldasbud.github.io/Lenk-kalba/
 
-Viskas viename `index.html` faile, be bibliotekų (šriftai – iš Google Fonts, be interneto rodomas sisteminis šriftas; arabų kurso turinys – atskirame `<script>` bloke `AR_COURSE`). Pažanga saugoma naršyklėje (localStorage), kopiją galima atsisiųsti kaip failą (Daugiau → Pažanga). Veikia be interneto (`sw.js`). Versija keičiama `index.html` (`VERSION`), `version.json` ir `sw.js` (`CACHE`).
+Programa – viename `index.html` faile, be bibliotekų ir be build žingsnio; kurso turinys atskirai: lenkų – `data-pl.js`, arabų – `data-ar.js` (šriftai – iš Google Fonts, be interneto rodomas sisteminis šriftas). Pažanga saugoma naršyklėje (localStorage), kopiją galima atsisiųsti kaip failą (Daugiau → Pažanga). Veikia be interneto (`sw.js`). Versija keičiama `index.html` (`VERSION`), `version.json` ir `sw.js` (`CACHE`).

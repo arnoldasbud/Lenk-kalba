@@ -1,0 +1,119 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { load } = require('./helpers');
+
+const PL = load('pl');
+const AR = load('ar');
+const DAY = 864e5;
+
+test('checkSent (lenkų)', () => {
+  const c = (v, t) => PL.checkSent(v, t);
+  assert.equal(c('Poproszę kawę z mlekiem', 'Poproszę kawę z mlekiem.'), 2);
+  assert.equal(c('Poprosze kawe z mlekiem', 'Poproszę kawę z mlekiem.'), 1);
+  assert.equal(c('Poproszę kawę z mlekiem', 'Poproszę kawę z mlekiem. Dziękuję'), 0, 'skirtingas žodžių skaičius');
+  // vienos raidės klaida 5+ raidžių žodyje, tos pačios paskutinės dvi raidės
+  assert.equal(c('Poprozę kawę z mlekiem', 'Poproszę kawę z mlekiem.'), 1);
+  // klaidingas galūnės linksnis
+  assert.equal(c('Poproszę kawa z mlekiem', 'Poproszę kawę z mlekiem.'), 0);
+  assert.equal(c('Mieszkam w Kowno a ty', 'Mieszkam w Kownie. A ty?'), 0);
+  assert.equal(c('mam brat i siostre', 'Mam brata i siostrę.'), 0);
+});
+
+test('checkAns', () => {
+  const w = { pl: 'dziękuję', lt: 'ačiū' };
+  assert.equal(PL.checkAns('dziękuję', w, 'pl'), 2);
+  assert.equal(PL.checkAns('dziekuje', w, 'pl'), 1);
+  const q = { pl: 'co?', lt: 'kas? ką? (apie daiktą)' };
+  assert.equal(PL.checkAns('kas', q, 'lt'), 2);
+  assert.equal(PL.checkAns('ką', q, 'lt'), 2);
+  assert.equal(PL.checkAns('niekas', q, 'lt'), 0);
+});
+
+function card(A, b, dueOffset) {
+  A.S.cards = {};
+  A.addCard('kawa', 'l5');
+  A.S.cards.kawa.b = b;
+  A.S.cards.kawa.due = Date.now() + dueOffset;
+  return A.S.cards.kawa;
+}
+
+test('grade', () => {
+  let c = card(PL, 3, -1000);
+  PL.grade('kawa', 2);
+  assert.equal(c.b, 4);
+  assert.ok(c.due > Date.now() + 12 * 36e5, 'terminas ateityje');
+
+  c = card(PL, 3, 3 * DAY);
+  const due = c.due;
+  PL.grade('kawa', 2);
+  assert.equal(c.b, 3, 'dar ne laikas: lygis nekyla');
+  assert.equal(c.due, due);
+
+  c = card(PL, 5, -1000);
+  PL.grade('kawa', 0);
+  assert.equal(c.b, 3, 'klaida: -2 lygiai');
+
+  c = card(PL, 3, -1000);
+  PL.grade('kawa', 1);
+  assert.equal(c.b, 3, 'g=1 nekelia lygio');
+  c = card(PL, 0, -1000);
+  PL.grade('kawa', 1);
+  assert.ok(c.b <= 1, 'g=1 nekelia aukščiau nei max(1, dabartinis)');
+});
+
+test('rvFinish: pakartojimas po klaidos lygio nekelia', () => {
+  const c = card(PL, 3, -1000);
+  PL.RV = { q: ['kawa'], i: 0, base: 1, n: 0, ok: 0, again: new Set(), lapsed: new Set(), extra: new Set(), res: null };
+  PL.rvFinish('kawa', 0);
+  const after = c.b;
+  assert.equal(after, 1);
+  PL.rvFinish('kawa', 2);
+  assert.equal(c.b, after, 'lygis nepakilo');
+  assert.ok(c.due > Date.now(), 'terminas ateityje');
+});
+
+test('diffHtml pabraukia tik paskutinę raidę', () => {
+  const h = PL.diffHtml('pracuje', 'pracuję');
+  assert.match(h, /^pracuj<[^>]+>ę<\/[^>]+>$/);
+});
+
+for (const [name, A, ar] of [['lenkų', PL, false], ['arabų', AR, true]]) {
+  test(`duomenų vientisumas (${name})`, () => {
+    const ids = new Set(A.LESSONS.map(l => l.id));
+    assert.equal(ids.size, A.LESSONS.length, 'pamokų id unikalūs');
+
+    const seen = new Set();
+    for (const l of A.LESSONS) for (const w of l.words) {
+      assert.ok(!seen.has(w[0]), 'dubliuotas žodis: ' + w[0]);
+      seen.add(w[0]);
+    }
+
+    const count = new Map();
+    for (const s of A.STAGES) for (const id of s.lessons) count.set(id, (count.get(id) || 0) + 1);
+    for (const id of ids) assert.equal(count.get(id), 1, `pamoka ${id} turi būti lygiai viename etape`);
+    for (const id of count.keys()) assert.ok(ids.has(id), 'etapas nurodo neegzistuojančią pamoką ' + id);
+
+    for (const l of A.LESSONS) for (const d of l.dialog) assert.ok(A.SPK[d[0]], `${l.id}: nėra SPK įrašo ${d[0]}`);
+
+    for (const s of A.GSTEPS) {
+      assert.ok(ids.has(s.from), `${s.id}: from ${s.from} neegzistuoja`);
+      assert.ok(s.it.length >= 3, `${s.id}: mažiau nei 3 užduotys`);
+      for (const x of s.it) {
+        assert.equal((x[0].match(/___/g) || []).length, 1, `${s.id}: ${x[0]} turi turėti vieną ___`);
+        assert.ok(x[3].length >= 2, `${s.id}: ${x[0]} mažiau nei 2 klaidingi variantai`);
+        assert.ok(!x[3].includes(x[1]), `${s.id}: ${x[0]} atsakymas tarp klaidingų`);
+        assert.equal(new Set([x[1], ...x[3]]).size, x[3].length + 1, `${s.id}: ${x[0]} variantai nesiskiria`);
+      }
+    }
+    for (const g of A.GRAMMAR) if (g.from) assert.ok(ids.has(g.from), `tema ${g.id}: from ${g.from} neegzistuoja`);
+
+    if (ar) {
+      const script = /[؀-ۿ]/;
+      for (const l of A.LESSONS) {
+        for (const w of l.words) assert.ok(script.test(w[2] || ''), `${l.id}: žodis be arabiško rašto: ${w[0]}`);
+        for (const d of l.dialog) assert.ok(script.test(d[3] || ''), `${l.id}: replika be arabiško rašto: ${d[1]}`);
+      }
+    }
+  });
+}
