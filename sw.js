@@ -1,7 +1,7 @@
 // Lenkų kalba – offline talpykla.
 // Su internetu imam naujausią failą (ir atnaujinam talpyklą), be interneto arba kai tinklas neatsako per kelias sekundes – iš talpyklos.
-const V='1.13.0'; // ta pati versija kaip index.html: data-*.js prašomi su ?v=, kad kodas ir turinys visada būtų tos pačios laidos
-const CACHE='lenku-v16';
+const V='1.14.0'; // ta pati versija kaip index.html: data-*.js prašomi su ?v=, kad kodas ir turinys visada būtų tos pačios laidos
+const CACHE='lenku-v17';
 const FILES=['./','./index.html','./data-pl.js?v='+V,'./data-ar.js?v='+V,'./manifest.webmanifest','./icon.svg'];
 const WAIT=4000; // kiek laukiam tinklo, kol rodom kopiją
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
