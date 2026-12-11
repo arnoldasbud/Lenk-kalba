@@ -108,6 +108,35 @@ for (const [name, A, ar] of [['lenkų', PL, false], ['arabų', AR, true]]) {
     }
     for (const g of A.GRAMMAR) if (g.from) assert.ok(ids.has(g.from), `tema ${g.id}: from ${g.from} neegzistuoja`);
 
+    // Skaitymas ir klausymas: kiekviename etape po vieną, klausimai su teisinga eilute
+    const tids = new Set();
+    A.STAGES.forEach((s, si) => {
+      assert.ok(s.read && s.listen, `${si + 1} etapas: reikia skaitymo ir klausymo`);
+      for (const x of [s.read, s.listen]) {
+        assert.ok(!tids.has(x.id), 'dubliuotas teksto id ' + x.id);
+        tids.add(x.id);
+        const L = x.kind === 'read' ? x.text : x.lines;
+        assert.ok(L.length >= 5, `${x.id}: per trumpas tekstas`);
+        if (x.kind === 'listen') for (const d of L) assert.ok(A.SPK[d[0]], `${x.id}: nėra SPK įrašo ${d[0]}`);
+        assert.ok(x.q.length >= 4, `${x.id}: mažiau nei 4 klausimai`);
+        for (const q of x.q) {
+          assert.ok(q[2].length >= 2, `${x.id}: ${q[0]} mažiau nei 2 klaidingi`);
+          assert.ok(!q[2].includes(q[1]), `${x.id}: ${q[0]} atsakymas tarp klaidingų`);
+          assert.equal(new Set([q[1], ...q[2]]).size, q[2].length + 1, `${x.id}: ${q[0]} variantai nesiskiria`);
+          assert.ok(Number.isInteger(q[3]) && q[3] >= 0 && q[3] < L.length, `${x.id}: ${q[0]} neteisinga eilutė ${q[3]}`);
+        }
+        const it = A.buildText(x);
+        assert.equal(it.filter(i => i.t === 'rq').length, x.q.length);
+        assert.ok(it.every(i => i.t !== 'rq' || i.opts.includes(i.right)));
+        if (ar) {
+          const script = /[؀-ۿ]/;
+          for (const r of L) { const t = x.kind === 'read' ? r[0] : r[1]; assert.ok(A.arOf(t), `${x.id}: be arabiško rašto: ${t}`); }
+          for (const w of x.gl || []) assert.ok(script.test(w[2] || ''), `${x.id}: žodis be arabiško rašto: ${w[0]}`);
+        }
+      }
+    });
+    assert.equal(A.TEXTS.length, A.STAGES.length * 2);
+
     if (ar) {
       const script = /[؀-ۿ]/;
       for (const l of A.LESSONS) {
@@ -117,6 +146,25 @@ for (const [name, A, ar] of [['lenkų', PL, false], ['arabų', AR, true]]) {
     }
   });
 }
+
+test('lenkų kurso lygiai: A1 etapai, po jų A2', () => {
+  const lv = PL.STAGES.map(s => s.lvl);
+  assert.ok(lv.every(Boolean), 'kiekvienas etapas turi lygį');
+  assert.deepEqual([...lv].sort(), lv, 'lygiai eina didėjimo tvarka');
+  assert.ok(lv.includes('A2'));
+});
+
+test('etapo tikslai: skaitymas ir klausymas įskaitomas nuo 80%', () => {
+  const S = PL.S, keep = S.rd;
+  const g = () => PL.goalsOf(0).find(x => x.texts);
+  S.rd = {};
+  assert.equal(g().ok, false);
+  S.rd = { r1: 80, k1: 79 };
+  assert.equal(g().ok, false);
+  S.rd = { r1: 80, k1: 100 };
+  assert.equal(g().ok, true);
+  S.rd = keep;
+});
 
 test('numPl ir zlPl (skaičių diktantas)', () => {
   const w = { 0: 'zero', 7: 'siedem', 12: 'dwanaście', 21: 'dwadzieścia jeden', 22: 'dwadzieścia dwa', 100: 'sto', 112: 'sto dwanaście', 115: 'sto piętnaście', 345: 'trzysta czterdzieści pięć', 999: 'dziewięćset dziewięćdziesiąt dziewięć' };

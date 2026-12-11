@@ -25,7 +25,7 @@ function load(course) {
     window: {}, location: { protocol: 'file:', reload() {} }, navigator: {}, scrollTo() {}, console, setTimeout, clearTimeout,
   };
   const code = read('data-pl.js') + '\n' + read('data-ar.js') + '\n' + appCode().replace('"use strict";', '') + `
-;return {LESSONS,GSTEPS,GRAMMAR,STAGES,SPK,flat,norm,allWords,checkSent,checkAns,grade,rvFinish,addCard,diffHtml,ltAlts,numPl,zlPl,numAr,numSay,hardWords,buildNum,
+;return {LESSONS,GSTEPS,GRAMMAR,STAGES,SPK,TEXTS,buildText,arOf,goalsOf,flat,norm,allWords,checkSent,checkAns,grade,rvFinish,addCard,diffHtml,ltAlts,numPl,zlPl,numAr,numSay,hardWords,buildNum,
   get S(){return S}, get RV(){return RV}, set RV(v){RV=v}};`;
   return new Function(...Object.keys(sandbox), code)(...Object.values(sandbox));
 }
